@@ -18,23 +18,35 @@ export default function LayoutAdmin() {
 
   useEffect(() => {
     let ativo = true
+    let rodada = 0
     async function verificar(s: Session | null) {
       if (!ativo) return
+      const minha = ++rodada
       setSessao(s)
       if (!s) {
         setEstado('sem-login')
         return
       }
-      setEstado((await souAdmin()) ? 'ok' : 'sem-permissao')
+      // se a conferência travar (sinal fraco, sessão renovando), tenta de novo sozinho
+      const ok = await Promise.race([souAdmin(), new Promise<null>((r) => setTimeout(() => r(null), 8000))])
+      if (!ativo || minha !== rodada) return
+      if (ok === null) {
+        const { data } = await supabase.auth.getSession()
+        return verificar(data.session)
+      }
+      setEstado(ok ? 'ok' : 'sem-permissao')
     }
-    supabase.auth.getSession().then(({ data }) => verificar(data.session))
-    const { data: sub } = supabase.auth.onAuthStateChange((_e, s) => verificar(s))
+    // Importante: não chamar o Supabase direto dentro do onAuthStateChange
+    // (trava a biblioteca enquanto ela renova o login). Por isso o setTimeout.
+    const { data: sub } = supabase.auth.onAuthStateChange((evento, s) => {
+      if (evento === 'TOKEN_REFRESHED') return setSessao(s)
+      setTimeout(() => verificar(s), 0)
+    })
     return () => {
       ativo = false
       sub.subscription.unsubscribe()
     }
   }, [])
-
 
   async function sair() {
     await supabase.auth.signOut()
