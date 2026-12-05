@@ -66,34 +66,45 @@ export function VideosVitrine({ videos, titulo }: { videos: VideoComProduto[]; t
               i === ativo ? 'scale-100' : 'scale-[0.86] opacity-80'
             }`}
           >
-            {/* só o vídeo do meio toca (e só quando a fileira aparece na tela); os outros mostram a capa.
-                Isso evita baixar todos os vídeos de uma vez. */}
-            {v.capa_url ? (
-              <img src={v.capa_url} alt="" loading="lazy" className="absolute inset-0 w-full h-full object-cover" />
-            ) : (
-              i !== ativo && (
-                // vídeo sem capa: mostra o primeiro quadro (baixa só um pedacinho)
-                <video src={`${v.video_url}#t=0.1`} muted playsInline preload="metadata" className="absolute inset-0 w-full h-full object-cover" />
-              )
-            )}
-            {i === ativo && visivel && (
-              <video
-                src={v.video_url}
-                poster={v.capa_url ?? undefined}
-                muted
-                loop
-                autoPlay
-                playsInline
-                preload="auto"
-                className="absolute inset-0 w-full h-full object-cover"
-              />
-            )}
+            <VideoCartao url={v.video_url} capa={v.capa_url} tocando={i === ativo && visivel} />
             {v.produto ? <MiniCartao p={v.produto} /> : (v.nome || v.preco) ? <MiniCartaoManual v={v} /> : null}
           </button>
         ))}
       </div>
       {aberto !== null && <StoriesTelaCheia videos={videos} inicio={aberto} onFechar={() => setAberto(null)} />}
     </section>
+  )
+}
+
+/* Um único vídeo por cartão: o do meio toca, os outros ficam parados no primeiro quadro
+   (sem sumir nem ficar cinza ao trocar). Só o do meio baixa o vídeo inteiro. */
+function VideoCartao({ url, capa, tocando }: { url: string; capa: string | null; tocando: boolean }) {
+  const ref = useRef<HTMLVideoElement>(null)
+  useEffect(() => {
+    const v = ref.current
+    if (!v) return
+    if (tocando) {
+      v.muted = true
+      const p = v.play()
+      if (p && typeof p.catch === 'function') p.catch(() => undefined)
+    } else {
+      v.pause()
+    }
+  }, [tocando])
+  return (
+    <>
+      {capa && <img src={capa} alt="" loading="lazy" className="absolute inset-0 w-full h-full object-cover" />}
+      <video
+        ref={ref}
+        src={`${url}#t=0.1`}
+        poster={capa ?? undefined}
+        muted
+        loop
+        playsInline
+        preload={tocando ? 'auto' : capa ? 'none' : 'metadata'}
+        className="absolute inset-0 w-full h-full object-cover"
+      />
+    </>
   )
 }
 
