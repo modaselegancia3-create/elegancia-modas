@@ -101,6 +101,7 @@ function VideoCartao({ url, capa, tocando }: { url: string; capa: string | null;
         muted
         loop
         playsInline
+        autoPlay={tocando}
         preload={tocando ? 'auto' : capa ? 'none' : 'metadata'}
         className="absolute inset-0 w-full h-full object-cover"
       />
