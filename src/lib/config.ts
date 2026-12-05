@@ -25,6 +25,10 @@ export type Config = {
   endereco: string | null
   horario: string | null
   cnpj: string | null
+  frete_fixo: number | null
+  frete_gratis_acima: number | null
+  retirada_ativa: boolean
+  retirada_texto: string | null
   avisos_ativo: boolean
   banners_ativo: boolean
   filtro_tamanho_ativo: boolean
@@ -76,6 +80,10 @@ export const CONFIG_PADRAO: Config = {
   endereco: null,
   horario: null,
   cnpj: null,
+  frete_fixo: 0,
+  frete_gratis_acima: null,
+  retirada_ativa: true,
+  retirada_texto: 'Retirar na loja em Pontalina-GO',
   avisos_ativo: true,
   banners_ativo: true,
   filtro_tamanho_ativo: true,

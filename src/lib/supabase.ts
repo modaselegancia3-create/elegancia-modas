@@ -9,4 +9,7 @@ if (!url || !key) {
   console.error('Faltam VITE_SUPABASE_URL e VITE_SUPABASE_ANON_KEY nas variáveis de ambiente')
 }
 
+export const SUPABASE_URL = url
+export const SUPABASE_KEY = key
+
 export const supabase = createClient(url || 'http://localhost', key || 'sem-chave')

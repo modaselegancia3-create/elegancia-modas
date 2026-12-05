@@ -78,29 +78,22 @@ export default function Sacola() {
 
         <aside className="bg-cream p-6 flex flex-col gap-4 h-fit md:sticky md:top-28">
           <h2 className="font-serif text-2xl">Resumo</h2>
-          <div className="flex justify-between text-sm">
-            <span>Subtotal</span>
-            <span>{dinheiro(subtotal)}</span>
-          </div>
           <div className="flex justify-between text-sm text-muted">
             <span>Frete</span>
             <span>calculado no próximo passo</span>
           </div>
           <div className="border-t border-[#DDD3C3] pt-4 flex justify-between">
-            <span>Total</span>
+            <span>Subtotal</span>
             <strong className="font-medium">{dinheiro(subtotal)}</strong>
           </div>
           <span className="text-xs text-muted -mt-2">ou {parcelas(subtotal, config.parcelas_sem_juros)}</span>
-          <button
-            type="button"
-            disabled
-            className="min-h-[54px] bg-ink text-white text-xs tracking-[0.16em] uppercase disabled:bg-[#8F887E]"
+          <Link
+            to="/finalizar"
+            className="min-h-[54px] bg-ink text-white text-xs tracking-[0.16em] uppercase inline-flex items-center justify-center"
           >
             Finalizar compra
-          </button>
-          <p className="text-xs text-muted text-center">
-            O pagamento com Mercado Pago entra na Etapa 3.
-          </p>
+          </Link>
+          <p className="text-xs text-muted text-center">Pix, cartão em até 18x ou boleto pelo Mercado Pago.</p>
           <Link to="/" className="text-xs text-center underline">
             Continuar comprando
           </Link>

@@ -17,6 +17,9 @@
 6. `supabase/06_videos.sql` (opções dos vídeos)
 7. `supabase/07_selecao.sql` (peças escolhidas nas vitrines e % do outlet)
 8. `supabase/08_tamanhos.sql` (tamanhos do filtro escolhidos no painel)
+9. `supabase/09_checkout.sql` (pedidos e Mercado Pago — já aplicado)
+
+Funções do servidor (Supabase Edge Functions): `supabase/functions/checkout` e `supabase/functions/pagamento`. Segredo necessário: `MP_ACCESS_TOKEN`.
 
 ## Painel
 Endereço: /admin — login com o usuário criado no Supabase.

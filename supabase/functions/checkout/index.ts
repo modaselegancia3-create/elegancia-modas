@@ -1,0 +1,200 @@
+// Cria o pedido e a preferência de pagamento no Mercado Pago (Checkout Pro).
+// Os preços e o estoque são conferidos aqui no servidor, nunca confiando no navegador.
+import { createClient } from 'npm:@supabase/supabase-js@2'
+
+const CORS = {
+  'Access-Control-Allow-Origin': '*',
+  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
+  'Access-Control-Allow-Methods': 'POST, OPTIONS',
+}
+const json = (d: unknown, status = 200) =>
+  new Response(JSON.stringify(d), { status, headers: { ...CORS, 'Content-Type': 'application/json' } })
+
+const SITE_PADRAO = 'https://elegancia-modas.pages.dev'
+function siteValido(o: unknown): string {
+  const extra = (Deno.env.get('SITE_URL') ?? '').replace(/\/+$/, '')
+  if (typeof o === 'string') {
+    const s = o.replace(/\/+$/, '')
+    if (/^https:\/\/([a-z0-9-]+\.)*elegancia-modas\.pages\.dev$/i.test(s) || (extra && s === extra)) return s
+  }
+  return extra || SITE_PADRAO
+}
+
+const hojeBR = () => new Date().toLocaleDateString('en-CA', { timeZone: 'America/Sao_Paulo' })
+function precoFinal(p: { preco: number; preco_promocional: number | null; promo_inicio: string | null; promo_fim: string | null }) {
+  const promo = Number(p.preco_promocional)
+  if (!promo || promo <= 0 || promo >= Number(p.preco)) return Number(p.preco)
+  const h = hojeBR()
+  if (p.promo_inicio && h < p.promo_inicio) return Number(p.preco)
+  if (p.promo_fim && h > p.promo_fim) return Number(p.preco)
+  return promo
+}
+const so = (v: unknown) => String(v ?? '').replace(/\D/g, '')
+const txt = (v: unknown, max = 120) => String(v ?? '').trim().slice(0, max)
+const r2 = (n: number) => Math.round(n * 100) / 100
+
+Deno.serve(async (req) => {
+  if (req.method === 'OPTIONS') return new Response('ok', { headers: CORS })
+  if (req.method !== 'POST') return json({ erro: 'Método não permitido' }, 405)
+
+  const token = Deno.env.get('MP_ACCESS_TOKEN')
+  if (!token) return json({ erro: 'Pagamento ainda não configurado na loja.' }, 503)
+
+  let b: any
+  try {
+    b = await req.json()
+  } catch {
+    return json({ erro: 'Dados inválidos.' }, 400)
+  }
+
+  // ---------- dados da cliente ----------
+  const nome = txt(b?.cliente?.nome)
+  const email = txt(b?.cliente?.email).toLowerCase()
+  const telefone = so(b?.cliente?.telefone).slice(0, 13)
+  const cpf = so(b?.cliente?.cpf)
+  if (nome.split(' ').filter(Boolean).length < 2) return json({ erro: 'Informe nome e sobrenome.' }, 400)
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json({ erro: 'E-mail inválido.' }, 400)
+  if (telefone.length < 10) return json({ erro: 'WhatsApp inválido.' }, 400)
+  if (cpf && cpf.length !== 11) return json({ erro: 'CPF inválido.' }, 400)
+
+  const sb = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!, {
+    auth: { persistSession: false },
+  })
+  const { data: cfg } = await sb
+    .from('configuracoes')
+    .select('nome_loja, frete_fixo, frete_gratis_acima, retirada_ativa, parcelas_sem_juros')
+    .eq('id', 1)
+    .maybeSingle()
+
+  const entrega = b?.entrega === 'retirada' && cfg?.retirada_ativa ? 'retirada' : 'envio'
+  let endereco: Record<string, string> | null = null
+  if (entrega === 'envio') {
+    const e = b?.endereco ?? {}
+    endereco = {
+      cep: so(e.cep).slice(0, 8),
+      rua: txt(e.rua),
+      numero: txt(e.numero, 20),
+      complemento: txt(e.complemento, 80),
+      bairro: txt(e.bairro, 80),
+      cidade: txt(e.cidade, 80),
+      uf: txt(e.uf, 2).toUpperCase(),
+    }
+    if (endereco.cep.length !== 8 || !endereco.rua || !endereco.numero || !endereco.bairro || !endereco.cidade || endereco.uf.length !== 2) {
+      return json({ erro: 'Confira o endereço de entrega.' }, 400)
+    }
+  }
+
+  // ---------- itens (preço e estoque conferidos aqui) ----------
+  const pedidos: { varianteId: string; quantidade: number }[] = Array.isArray(b?.itens) ? b.itens.slice(0, 50) : []
+  const ids = [...new Set(pedidos.map((i) => String(i.varianteId)))].filter((id) => /^[0-9a-f-]{36}$/i.test(id))
+  if (!ids.length) return json({ erro: 'Sua sacola está vazia.' }, 400)
+
+  const { data: vars, error: eVar } = await sb
+    .from('variantes')
+    .select('id, cor, tamanho, estoque, produto:produtos(id, nome, slug, ativo, preco, preco_promocional, promo_inicio, promo_fim, fotos:produto_fotos(url, ordem))')
+    .in('id', ids)
+  if (eVar) {
+    console.error(eVar)
+    return json({ erro: 'Não foi possível conferir as peças.' }, 500)
+  }
+
+  const itens: any[] = []
+  for (const id of ids) {
+    const q = pedidos.filter((i) => String(i.varianteId) === id).reduce((t, i) => t + Math.max(0, Math.floor(Number(i.quantidade) || 0)), 0)
+    if (q <= 0) continue
+    const v: any = vars?.find((x: any) => x.id === id)
+    const p = v?.produto
+    if (!v || !p || !p.ativo) return json({ erro: 'Uma das peças não está mais disponível. Confira sua sacola.' }, 409)
+    if (v.estoque < q) {
+      return json({ erro: `${p.nome} (${v.cor}, ${v.tamanho}): só ${v.estoque} em estoque. Ajuste a sacola.` }, 409)
+    }
+    const foto = [...(p.fotos ?? [])].sort((a: any, b: any) => a.ordem - b.ordem)[0]?.url ?? null
+    itens.push({ produto_id: p.id, variante_id: v.id, nome: p.nome, cor: v.cor, tamanho: v.tamanho, foto_url: foto, preco_unit: r2(precoFinal(p)), quantidade: q })
+  }
+  if (!itens.length) return json({ erro: 'Sua sacola está vazia.' }, 400)
+
+  const subtotal = r2(itens.reduce((t, i) => t + i.preco_unit * i.quantidade, 0))
+  const gratis = cfg?.frete_gratis_acima && subtotal >= Number(cfg.frete_gratis_acima)
+  const frete = entrega === 'envio' && !gratis ? r2(Number(cfg?.frete_fixo) || 0) : 0
+  const total = r2(subtotal + frete)
+
+  // ---------- grava o pedido ----------
+  const { data: ped, error: ePed } = await sb
+    .from('pedidos')
+    .insert({
+      nome,
+      email,
+      telefone,
+      cpf: cpf || null,
+      endereco,
+      entrega,
+      subtotal,
+      frete,
+      total,
+      frete_servico: entrega === 'retirada' ? 'Retirada na loja' : frete ? 'Envio' : 'Frete grátis',
+      observacao: txt(b?.observacao, 500) || null,
+    })
+    .select('id, numero')
+    .single()
+  if (ePed || !ped) {
+    console.error(ePed)
+    return json({ erro: 'Não foi possível criar o pedido.' }, 500)
+  }
+  const { error: eItens } = await sb.from('pedido_itens').insert(itens.map((i) => ({ ...i, pedido_id: ped.id })))
+  if (eItens) {
+    console.error(eItens)
+    await sb.from('pedidos').delete().eq('id', ped.id)
+    return json({ erro: 'Não foi possível criar o pedido.' }, 500)
+  }
+
+  // ---------- preferência no Mercado Pago ----------
+  const site = siteValido(b?.origem)
+  const base = Deno.env.get('SUPABASE_URL')!.replace(/\/+$/, '')
+  const partes = nome.split(' ').filter(Boolean)
+  const pref = {
+    items: [
+      ...itens.map((i) => ({
+        id: i.variante_id,
+        title: `${i.nome} · ${i.cor} · ${i.tamanho}`.slice(0, 250),
+        quantity: i.quantidade,
+        unit_price: i.preco_unit,
+        currency_id: 'BRL',
+        ...(i.foto_url ? { picture_url: i.foto_url } : {}),
+      })),
+      ...(frete > 0 ? [{ id: 'frete', title: 'Frete', quantity: 1, unit_price: frete, currency_id: 'BRL' }] : []),
+    ],
+    payer: {
+      name: partes[0],
+      surname: partes.slice(1).join(' '),
+      email,
+      phone: { area_code: telefone.slice(-11, -9), number: telefone.slice(-9) },
+      ...(cpf ? { identification: { type: 'CPF', number: cpf } } : {}),
+    },
+    external_reference: ped.id,
+    notification_url: `${base}/functions/v1/pagamento`,
+    back_urls: {
+      success: `${site}/pedido/${ped.id}`,
+      pending: `${site}/pedido/${ped.id}`,
+      failure: `${site}/pedido/${ped.id}`,
+    },
+    auto_return: 'approved',
+    statement_descriptor: 'ELEGANCIA',
+    payment_methods: { installments: 18 },
+    metadata: { pedido_numero: ped.numero },
+  }
+
+  const resp = await fetch('https://api.mercadopago.com/checkout/preferences', {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json', 'X-Idempotency-Key': ped.id },
+    body: JSON.stringify(pref),
+  })
+  const mp = await resp.json().catch(() => ({}))
+  if (!resp.ok || !mp.init_point) {
+    console.error('MP preferência', resp.status, JSON.stringify(mp))
+    await sb.from('pedidos').update({ status: 'cancelado', observacao: 'Falha ao abrir pagamento' }).eq('id', ped.id)
+    return json({ erro: 'O Mercado Pago não respondeu. Tente de novo em instantes.' }, 502)
+  }
+  await sb.from('pedidos').update({ mp_preference_id: mp.id }).eq('id', ped.id)
+
+  return json({ pedido: ped.id, numero: ped.numero, url: mp.init_point })
+})

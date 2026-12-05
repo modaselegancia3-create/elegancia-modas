@@ -5,7 +5,7 @@ import { supabase } from '../../lib/supabase'
 import { souAdmin } from '../../lib/admin'
 import Login from '../../pages/admin/Login'
 import { useAppPainel } from './AppPainel'
-import { IcLoja, IcLista, IcMais, IcPecas, IcPincel, IcSair } from './IconesAdmin'
+import { IcLoja, IcLista, IcMais, IcPecas, IcPedidos, IcPincel, IcSair } from './IconesAdmin'
 
 type Estado = 'carregando' | 'sem-login' | 'sem-permissao' | 'ok'
 
@@ -74,8 +74,9 @@ export default function LayoutAdmin() {
   }
 
   const abas = [
+    { to: '/admin/pedidos', end: false, label: 'Pedidos', Icone: IcPedidos },
     { to: '/admin', end: true, label: 'Peças', Icone: IcPecas },
-    { to: '/admin/peca/nova', end: false, label: 'Nova peça', Icone: IcMais },
+    { to: '/admin/peca/nova', end: false, label: 'Nova', Icone: IcMais },
     { to: '/admin/aparencia', end: false, label: 'Aparência', Icone: IcPincel },
     { to: '/admin/categorias', end: false, label: 'Categorias', Icone: IcLista },
   ]
@@ -125,7 +126,7 @@ export default function LayoutAdmin() {
       {/* menu inferior no celular */}
       <nav
         aria-label="Seções do painel"
-        className="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white border-t border-line grid grid-cols-4"
+        className="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white border-t border-line grid grid-cols-5"
         style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
       >
         {abas.map(({ to, end, label, Icone }) => (

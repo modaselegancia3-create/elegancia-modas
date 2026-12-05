@@ -16,6 +16,9 @@ import Inicio from './pages/Inicio'
 import NaoEncontrado from './pages/NaoEncontrado'
 import Produto from './pages/Produto'
 import Sacola from './pages/Sacola'
+import Finalizar from './pages/Finalizar'
+import Pedido from './pages/Pedido'
+import Pedidos from './pages/admin/Pedidos'
 
 function Loja() {
   return (
@@ -28,6 +31,8 @@ function Loja() {
           <Route path="/categorias" element={<Categorias />} />
           <Route path="/produto/:slug" element={<Produto />} />
           <Route path="/sacola" element={<Sacola />} />
+          <Route path="/finalizar" element={<Finalizar />} />
+          <Route path="/pedido/:id" element={<Pedido />} />
           <Route path="/conta" element={<Conta />} />
           <Route path="*" element={<NaoEncontrado />} />
         </Routes>
@@ -46,6 +51,7 @@ export default function App() {
         <Route path="/admin/login" element={<Login />} />
         <Route path="/admin" element={<LayoutAdmin />}>
           <Route index element={<Pecas />} />
+          <Route path="pedidos" element={<Pedidos />} />
           <Route path="peca/nova" element={<PecaEditar key="nova" />} />
           <Route path="peca/:id" element={<PecaEditar />} />
           <Route path="aparencia" element={<Aparencia />} />

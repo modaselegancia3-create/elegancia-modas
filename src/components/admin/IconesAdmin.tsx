@@ -50,3 +50,9 @@ export const IcBusca = ({ className = 'w-5 h-5' }: P) => (
     <path d="M20 20l-3.5-3.5" />
   </svg>
 )
+export const IcPedidos = ({ className = 'w-5 h-5' }: P) => (
+  <svg className={className} viewBox="0 0 24 24" {...base} aria-hidden="true">
+    <path d="M6 7h12l-1 13H7z" />
+    <path d="M9 7a3 3 0 0 1 6 0" />
+  </svg>
+)

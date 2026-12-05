@@ -257,6 +257,10 @@ export default function Aparencia() {
           cnpj: c.cnpj || null,
           sobre_texto: c.sobre_texto || null,
           parcelas_sem_juros: Math.min(12, Math.max(1, Number(c.parcelas_sem_juros) || 1)),
+          frete_fixo: Math.max(0, Number(c.frete_fixo) || 0),
+          frete_gratis_acima: Number(c.frete_gratis_acima) > 0 ? Number(c.frete_gratis_acima) : null,
+          retirada_ativa: c.retirada_ativa,
+          retirada_texto: c.retirada_texto || null,
       }
       let { error } = await supabase.from('configuracoes').update(dados).eq('id', 1)
       if (error && /filtro_tamanhos/.test(error.message)) {
@@ -712,6 +716,39 @@ export default function Aparencia() {
           Parcelas sem juros
           <input className={campo} type="number" min={1} max={12} value={c.parcelas_sem_juros} onChange={(e) => set('parcelas_sem_juros', Number(e.target.value))} />
         </label>
+        <div className="border-t border-line pt-4 flex flex-col gap-4">
+          <span className="text-sm font-medium">Entrega</span>
+          <label className={rotulo}>
+            Valor do frete (R$)
+            <input
+              className={campo}
+              inputMode="decimal"
+              defaultValue={c.frete_fixo ? String(c.frete_fixo).replace('.', ',') : ''}
+              onBlur={(e) => set('frete_fixo', numeroBR(e.target.value) ?? 0)}
+              placeholder="0,00 = frete grátis"
+            />
+          </label>
+          <label className={rotulo}>
+            Frete grátis a partir de (R$)
+            <input
+              className={campo}
+              inputMode="decimal"
+              defaultValue={c.frete_gratis_acima ? String(c.frete_gratis_acima).replace('.', ',') : ''}
+              onBlur={(e) => set('frete_gratis_acima', numeroBR(e.target.value))}
+              placeholder="Deixe vazio se não tiver"
+            />
+          </label>
+          <label className="flex items-center gap-3 min-h-[44px] text-sm">
+            <input type="checkbox" className="w-5 h-5 accent-ink" checked={c.retirada_ativa} onChange={(e) => set('retirada_ativa', e.target.checked)} />
+            Permitir retirar na loja (sem frete)
+          </label>
+          {c.retirada_ativa && (
+            <label className={rotulo}>
+              Texto da retirada
+              <input className={campo} value={c.retirada_texto ?? ''} onChange={(e) => set('retirada_texto', e.target.value)} />
+            </label>
+          )}
+        </div>
         <label className={rotulo}>
           Texto sobre a loja (rodapé)
           <textarea className={`${campo} min-h-[80px]`} value={c.sobre_texto ?? ''} onChange={(e) => set('sobre_texto', e.target.value)} />
