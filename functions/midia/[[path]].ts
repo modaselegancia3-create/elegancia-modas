@@ -3,9 +3,14 @@
 // e depois nunca mais saem do Supabase.
 import { baseSupabase, responderR2, UM_ANO, type Env } from '../../funcoes-comum/r2'
 
-type Ctx = { request: Request; params: { path?: string | string[] }; env: Env }
+type Ctx = { request: Request; params: { path?: string | string[] }; env: Env; waitUntil: (p: Promise<unknown>) => void }
+declare class FixedLengthStream {
+  constructor(n: number)
+  readable: ReadableStream
+  writable: WritableStream
+}
 
-export const onRequest = async ({ request, params, env }: Ctx): Promise<Response> => {
+export const onRequest = async ({ request, params, env, waitUntil }: Ctx): Promise<Response> => {
   if (request.method !== 'GET' && request.method !== 'HEAD') return new Response('Método não permitido', { status: 405 })
   const partes = Array.isArray(params.path) ? params.path : [params.path ?? '']
   const chave = partes.map((p) => decodeURIComponent(p)).join('/')
@@ -17,15 +22,41 @@ export const onRequest = async ({ request, params, env }: Ctx): Promise<Response
     const obj = await env.MIDIA.get(chave, { range: request.headers, onlyIf: request.headers })
     if (obj) return responderR2(obj, request)
 
-    // ainda não está no R2: copia do Supabase (uma vez só)
-    const o = await fetch(origem)
-    if (!o.ok) return new Response('Não encontrado', { status: 404 })
-    const dados = await o.arrayBuffer()
-    const tipo = o.headers.get('Content-Type') || 'application/octet-stream'
-    await env.MIDIA.put(chave, dados, { httpMetadata: { contentType: tipo, cacheControl: `public, max-age=${UM_ANO}, immutable` } })
-    const novo = await env.MIDIA.get(chave, { range: request.headers })
-    if (novo) return responderR2(novo, request)
-    return new Response(dados, { headers: { 'Content-Type': tipo, 'Cache-Control': `public, max-age=${UM_ANO}, immutable` } })
+    // Ainda não está no R2: entrega direto do Supabase (respeitando o trecho pedido, que o
+    // iPhone exige para vídeo) e, em segundo plano, copia o arquivo inteiro para o R2.
+    const cabec = new Headers()
+    const range = request.headers.get('Range')
+    if (range) cabec.set('Range', range)
+    const o = await fetch(origem, { headers: cabec })
+    if (!o.ok && o.status !== 206) return new Response('Não encontrado', { status: 404 })
+
+    const midia = env.MIDIA
+    waitUntil(
+      (async () => {
+        try {
+          if (await midia.head(chave)) return
+          const inteiro = await fetch(origem)
+          const tam = Number(inteiro.headers.get('Content-Length') || 0)
+          if (!inteiro.ok || !inteiro.body || !tam) return
+          const tipo = inteiro.headers.get('Content-Type') || 'application/octet-stream'
+          const { readable, writable } = new FixedLengthStream(tam)
+          const copia = inteiro.body.pipeTo(writable)
+          await midia.put(chave, readable, { httpMetadata: { contentType: tipo, cacheControl: `public, max-age=${UM_ANO}, immutable` } })
+          await copia
+        } catch (e) {
+          console.error('copiar para o R2', chave, e)
+        }
+      })(),
+    )
+
+    const h = new Headers()
+    for (const k of ['Content-Type', 'Content-Length', 'Content-Range', 'ETag', 'Last-Modified']) {
+      const v = o.headers.get(k)
+      if (v) h.set(k, v)
+    }
+    h.set('Accept-Ranges', 'bytes')
+    h.set('Cache-Control', 'public, max-age=300')
+    return new Response(o.body, { status: o.status, headers: h })
   }
 
   // ---------- sem R2 (ainda não ligado): usa o cache da Cloudflare na frente do Supabase ----------
