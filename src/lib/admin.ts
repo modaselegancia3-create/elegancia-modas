@@ -51,9 +51,40 @@ export async function souAdmin(): Promise<boolean> {
   return data === true
 }
 
-/** Envia uma foto JÁ padronizada (ver lib/imagem.ts) para o Storage. */
+/* ---------- envio de arquivos: Cloudflare R2 (quando ligado) ou Supabase ---------- */
+let r2Ligado: boolean | null = null
+async function temR2(): Promise<boolean> {
+  if (r2Ligado !== null) return r2Ligado
+  try {
+    const r = await fetch('/api/enviar', { cache: 'no-store' })
+    r2Ligado = r.ok && (await r.json()).r2 === true
+  } catch {
+    r2Ligado = false
+  }
+  return r2Ligado
+}
+
+async function enviarR2(arquivo: Blob, pasta: string, ext: string): Promise<{ url: string; caminho: string } | null> {
+  if (!(await temR2())) return null
+  const { data } = await supabase.auth.getSession()
+  const token = data.session?.access_token
+  if (!token) return null
+  const r = await fetch(`/api/enviar?pasta=${encodeURIComponent(pasta)}&ext=${encodeURIComponent(ext)}`, {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${token}`, 'Content-Type': arquivo.type || 'application/octet-stream' },
+    body: arquivo,
+  })
+  const j = await r.json().catch(() => ({}))
+  if (!r.ok) throw new Error(j.erro || 'Não foi possível enviar o arquivo.')
+  return j
+}
+
+/** Envia uma foto JÁ padronizada (ver lib/imagem.ts). Vai para a Cloudflare; se não der, Supabase. */
 export async function enviarFoto(blob: Blob, pasta: string): Promise<{ url: string; caminho: string }> {
-  const caminho = `${pasta || 'peca'}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.jpg`
+  const nome = slugify(pasta || 'peca') || 'peca'
+  const r2 = await enviarR2(blob, nome, 'jpg')
+  if (r2) return r2
+  const caminho = `${nome}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.jpg`
   const { error } = await supabase.storage.from(BUCKET).upload(caminho, blob, {
     contentType: 'image/jpeg',
     upsert: false,
@@ -293,17 +324,25 @@ function capaDoVideo(arquivo: File): Promise<Blob | null> {
 }
 
 export async function enviarVideo(arquivo: File): Promise<{ video_url: string; capa_url: string | null }> {
-  if (arquivo.size > LIMITE_VIDEO) {
-    throw new Error(`O vídeo "${arquivo.name}" tem mais de 50 MB. Grave mais curto (até 30 segundos) ou envie em qualidade menor.`)
-  }
   const ext = (arquivo.name.split('.').pop() || 'mp4').toLowerCase().replace(/[^a-z0-9]/g, '') || 'mp4'
-  const caminho = `videos/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`
-  const { error } = await supabase.storage.from(BUCKET).upload(caminho, arquivo, {
-    contentType: arquivo.type || 'video/mp4',
-    upsert: false,
-  })
-  if (error) throw error
-  const video_url = supabase.storage.from(BUCKET).getPublicUrl(caminho).data.publicUrl
+  const naCloudflare = await temR2()
+  const limite = naCloudflare ? 95 * 1024 * 1024 : LIMITE_VIDEO
+  if (arquivo.size > limite) {
+    throw new Error(`O vídeo "${arquivo.name}" tem mais de ${naCloudflare ? 95 : 50} MB. Grave mais curto (até 30 segundos) ou envie em qualidade menor.`)
+  }
+  let video_url: string
+  const r2 = naCloudflare ? await enviarR2(arquivo, 'videos', ext) : null
+  if (r2) {
+    video_url = r2.url
+  } else {
+    const caminho = `videos/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`
+    const { error } = await supabase.storage.from(BUCKET).upload(caminho, arquivo, {
+      contentType: arquivo.type || 'video/mp4',
+      upsert: false,
+    })
+    if (error) throw error
+    video_url = supabase.storage.from(BUCKET).getPublicUrl(caminho).data.publicUrl
+  }
   let capa_url: string | null = null
   const capa = await capaDoVideo(arquivo)
   if (capa) {

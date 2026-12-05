@@ -159,7 +159,7 @@ Deno.serve(async (req) => {
         quantity: i.quantidade,
         unit_price: i.preco_unit,
         currency_id: 'BRL',
-        ...(i.foto_url ? { picture_url: i.foto_url } : {}),
+        ...(i.foto_url ? { picture_url: i.foto_url.startsWith('/') ? `${site}${i.foto_url}` : i.foto_url } : {}),
       })),
       ...(frete > 0 ? [{ id: 'frete', title: 'Frete', quantity: 1, unit_price: frete, currency_id: 'BRL' }] : []),
     ],
