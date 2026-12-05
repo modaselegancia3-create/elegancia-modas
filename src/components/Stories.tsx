@@ -17,6 +17,18 @@ export function VideosVitrine({ videos, titulo }: { videos: VideoComProduto[]; t
   const [aberto, setAberto] = useState<number | null>(null)
   const [ativo, setAtivo] = useState(0)
   const trilho = useRef<HTMLDivElement>(null)
+  const [visivel, setVisivel] = useState(false)
+
+  useEffect(() => {
+    const el = trilho.current
+    if (!el || typeof IntersectionObserver === 'undefined') {
+      setVisivel(true)
+      return
+    }
+    const obs = new IntersectionObserver(([e]) => setVisivel(e.isIntersecting), { rootMargin: '100px' })
+    obs.observe(el)
+    return () => obs.disconnect()
+  }, [videos.length])
 
   function aoRolar() {
     const el = trilho.current
@@ -54,16 +66,21 @@ export function VideosVitrine({ videos, titulo }: { videos: VideoComProduto[]; t
               i === ativo ? 'scale-100' : 'scale-[0.86] opacity-80'
             }`}
           >
-            <video
-              src={`${v.video_url}#t=0.1`}
-              poster={v.capa_url ?? undefined}
-              muted
-              loop
-              autoPlay
-              playsInline
-              preload="metadata"
-              className="absolute inset-0 w-full h-full object-cover"
-            />
+            {/* só o vídeo do meio toca (e só quando a fileira aparece na tela); os outros mostram a capa.
+                Isso evita baixar todos os vídeos de uma vez. */}
+            {v.capa_url && <img src={v.capa_url} alt="" loading="lazy" className="absolute inset-0 w-full h-full object-cover" />}
+            {i === ativo && visivel && (
+              <video
+                src={v.video_url}
+                poster={v.capa_url ?? undefined}
+                muted
+                loop
+                autoPlay
+                playsInline
+                preload="auto"
+                className="absolute inset-0 w-full h-full object-cover"
+              />
+            )}
             {v.produto ? <MiniCartao p={v.produto} /> : (v.nome || v.preco) ? <MiniCartaoManual v={v} /> : null}
           </button>
         ))}

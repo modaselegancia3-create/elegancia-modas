@@ -1,4 +1,4 @@
-import { supabase } from './supabase'
+import { supabase, viaCache } from './supabase'
 
 export type Config = {
   nome_loja: string
@@ -117,7 +117,7 @@ export async function buscarConfig(): Promise<Config> {
     return CONFIG_PADRAO
   }
   const limpo = Object.fromEntries(Object.entries(data).filter(([, v]) => v !== null && v !== undefined))
-  return { ...CONFIG_PADRAO, ...limpo } as Config
+  return viaCache({ ...CONFIG_PADRAO, ...limpo } as Config)
 }
 
 /** Converte "topo" | "center" | "baixo" ou número 0–100 em object-position */

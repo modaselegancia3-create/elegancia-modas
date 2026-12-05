@@ -1,4 +1,4 @@
-import { supabase } from './supabase'
+import { supabase, viaCache } from './supabase'
 
 export type Aviso = { id?: string; texto: string; link: string | null; ordem: number; ativo: boolean }
 export type Banner = {
@@ -36,7 +36,7 @@ async function ler<T>(tabela: string, soAtivos: boolean): Promise<T[]> {
     console.warn(tabela, error.message)
     return []
   }
-  return (data ?? []) as T[]
+  return viaCache((data ?? []) as T[])
 }
 
 export const buscarAvisos = (todos = false) => ler<Aviso>('avisos', !todos)

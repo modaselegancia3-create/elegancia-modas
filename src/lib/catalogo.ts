@@ -1,4 +1,4 @@
-import { supabase } from './supabase'
+import { supabase, viaCache } from './supabase'
 import type { Categoria, Produto } from '../types'
 
 const BASE = `
@@ -36,7 +36,7 @@ export async function buscarProdutos(): Promise<Produto[]> {
     supabase.from('produtos').select(sel).eq('ativo', true).order('criado_em', { ascending: false }),
   )
   if (error) throw error
-  return (data ?? []).map(normalizar)
+  return viaCache((data ?? []).map(normalizar))
 }
 
 export async function buscarProduto(slug: string): Promise<Produto | null> {
@@ -44,7 +44,7 @@ export async function buscarProduto(slug: string): Promise<Produto | null> {
     supabase.from('produtos').select(sel).eq('slug', slug).eq('ativo', true).maybeSingle(),
   )
   if (error) throw error
-  return data ? normalizar(data) : null
+  return data ? viaCache(normalizar(data)) : null
 }
 
 export async function buscarCategorias(): Promise<Categoria[]> {
