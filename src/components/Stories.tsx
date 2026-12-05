@@ -68,7 +68,14 @@ export function VideosVitrine({ videos, titulo }: { videos: VideoComProduto[]; t
           >
             {/* só o vídeo do meio toca (e só quando a fileira aparece na tela); os outros mostram a capa.
                 Isso evita baixar todos os vídeos de uma vez. */}
-            {v.capa_url && <img src={v.capa_url} alt="" loading="lazy" className="absolute inset-0 w-full h-full object-cover" />}
+            {v.capa_url ? (
+              <img src={v.capa_url} alt="" loading="lazy" className="absolute inset-0 w-full h-full object-cover" />
+            ) : (
+              i !== ativo && (
+                // vídeo sem capa: mostra o primeiro quadro (baixa só um pedacinho)
+                <video src={`${v.video_url}#t=0.1`} muted playsInline preload="metadata" className="absolute inset-0 w-full h-full object-cover" />
+              )
+            )}
             {i === ativo && visivel && (
               <video
                 src={v.video_url}

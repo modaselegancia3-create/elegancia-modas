@@ -3,7 +3,7 @@ import Bloco, { Controles, mover } from '../../components/admin/Bloco'
 import CampoFoto from '../../components/admin/CampoFoto'
 import SeletorPecas, { promoPadrao, type OpcaoPromo, type PecaResumo } from '../../components/admin/SeletorPecas'
 import { useConfig } from '../../context/ConfigContext'
-import { enviarVideo, numeroBR } from '../../lib/admin'
+import { enviarVideo, gerarCapaDeVideo, numeroBR } from '../../lib/admin'
 import { buscarCategorias } from '../../lib/catalogo'
 import { dinheiro } from '../../lib/format'
 import { buscarConfig, posicaoCss, type Config } from '../../lib/config'
@@ -147,6 +147,15 @@ export default function Aparencia() {
         setBanners(b)
         setVideos(v)
         setCategorias(cats)
+        // vídeos antigos sem capa: gera a capa sozinho e já salva
+        ;(async () => {
+          for (const vid of v.filter((x) => x.id && !x.capa_url && x.video_url)) {
+            const capa = await gerarCapaDeVideo(vid.video_url)
+            if (!capa) continue
+            await supabase.from('videos').update({ capa_url: capa }).eq('id', vid.id!)
+            setVideos((l) => l.map((x) => (x.id === vid.id ? { ...x, capa_url: capa } : x)))
+          }
+        })()
       },
     )
     supabase

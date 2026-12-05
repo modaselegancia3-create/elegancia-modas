@@ -292,22 +292,30 @@ export async function listarProdutosAdmin(): Promise<LinhaAdmin[]> {
 const LIMITE_VIDEO = 50 * 1024 * 1024
 
 /** Tira uma "foto" do vídeo (para mostrar enquanto carrega). */
-function capaDoVideo(arquivo: File): Promise<Blob | null> {
+function capaDoVideo(arquivo: Blob): Promise<Blob | null> {
   return new Promise((resolve) => {
     const url = URL.createObjectURL(arquivo)
     const v = document.createElement('video')
     v.muted = true
     v.playsInline = true
+    v.setAttribute('playsinline', '')
+    v.setAttribute('muted', '')
     v.preload = 'auto'
     v.src = url
+    let feito = false
     const fim = (b: Blob | null) => {
+      if (feito) return
+      feito = true
+      try {
+        v.pause()
+      } catch {
+        /* ok */
+      }
       URL.revokeObjectURL(url)
       resolve(b)
     }
-    v.onloadeddata = () => {
-      v.currentTime = Math.min(0.8, (v.duration || 1) / 3)
-    }
-    v.onseeked = () => {
+    const tirar = () => {
+      if (!v.videoWidth) return
       const w = 720
       const h = Math.round((v.videoHeight / v.videoWidth) * w) || 1280
       const c = document.createElement('canvas')
@@ -318,9 +326,38 @@ function capaDoVideo(arquivo: File): Promise<Blob | null> {
       ctx.drawImage(v, 0, 0, w, h)
       c.toBlob((b) => fim(b), 'image/jpeg', 0.8)
     }
+    v.onloadeddata = () => {
+      // iPhone só desenha o quadro depois de "tocar" um pouquinho
+      const p = v.play()
+      if (p && typeof p.then === 'function') p.catch(() => undefined)
+      setTimeout(() => {
+        try {
+          v.currentTime = Math.min(0.8, (v.duration || 1) / 3)
+        } catch {
+          tirar()
+        }
+      }, 150)
+    }
+    v.onseeked = tirar
     v.onerror = () => fim(null)
-    setTimeout(() => fim(null), 15000)
+    setTimeout(() => {
+      tirar()
+      fim(null)
+    }, 15000)
   })
+}
+
+/** Gera a capa de um vídeo que já está no site (para vídeos antigos que ficaram sem capa). */
+export async function gerarCapaDeVideo(videoUrl: string): Promise<string | null> {
+  try {
+    const r = await fetch(videoUrl)
+    if (!r.ok) return null
+    const capa = await capaDoVideo(await r.blob())
+    if (!capa) return null
+    return (await enviarFoto(capa, 'videos')).url
+  } catch {
+    return null
+  }
 }
 
 export async function enviarVideo(arquivo: File): Promise<{ video_url: string; capa_url: string | null }> {
