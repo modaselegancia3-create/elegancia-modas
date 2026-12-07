@@ -85,12 +85,15 @@ export default function Pedidos() {
   return (
     <div className="flex flex-col gap-5">
       <div className="flex items-center justify-between gap-3">
-        <h1 className="font-serif text-3xl">Pedidos</h1>
+        <h1 className="font-serif text-3xl">Vendas</h1>
         <button type="button" onClick={carregar} className="min-h-[44px] px-4 border border-ink text-xs uppercase tracking-[0.12em]">
           Atualizar
         </button>
       </div>
 
+      {lista && <Resumo lista={lista} />}
+
+      <h2 className="font-serif text-2xl mt-2">Pedidos</h2>
       <div className="flex gap-2 overflow-x-auto sem-barra -mx-4 px-4">
         {FILTROS.map((x) => (
           <button
@@ -215,5 +218,140 @@ export default function Pedidos() {
         })}
       </ul>
     </div>
+  )
+}
+
+/* ---------------- resumo de vendas ---------------- */
+const PAGOS: Status[] = ['pago', 'separando', 'enviado', 'entregue']
+const PERIODOS = [
+  { id: 'hoje', t: 'Hoje' },
+  { id: '7', t: '7 dias' },
+  { id: 'mes', t: 'Este mês' },
+  { id: 'mes-passado', t: 'Mês passado' },
+] as const
+type Periodo = (typeof PERIODOS)[number]['id']
+
+function intervalo(p: Periodo): [Date, Date] {
+  const agora = new Date()
+  const ini = new Date(agora.getFullYear(), agora.getMonth(), agora.getDate())
+  if (p === 'hoje') return [ini, agora]
+  if (p === '7') return [new Date(ini.getTime() - 6 * 864e5), agora]
+  if (p === 'mes') return [new Date(agora.getFullYear(), agora.getMonth(), 1), agora]
+  return [new Date(agora.getFullYear(), agora.getMonth() - 1, 1), new Date(agora.getFullYear(), agora.getMonth(), 1)]
+}
+
+function Resumo({ lista }: { lista: Pedido[] }) {
+  const [periodo, setPeriodo] = useState<Periodo>('mes')
+  const [ini, fim] = intervalo(periodo)
+  const vendas = lista.filter((p) => {
+    if (!PAGOS.includes(p.status)) return false
+    const d = new Date((p as Pedido & { pago_em?: string }).pago_em || p.criado_em)
+    return d >= ini && d < new Date(fim.getTime() + 1)
+  })
+  const total = vendas.reduce((t, p) => t + Number(p.total), 0)
+  const pecas = vendas.reduce((t, p) => t + p.itens.reduce((x, i) => x + i.quantidade, 0), 0)
+  const ticket = vendas.length ? total / vendas.length : 0
+  const aguardando = lista.filter((p) => p.status === 'aguardando_pagamento')
+  const paraSeparar = lista.filter((p) => p.status === 'pago').length
+
+  const porForma = new Map<string, number>()
+  for (const p of vendas) {
+    const f = (p.forma_pagamento ?? 'Outro').replace(/ em \d+x$/, '')
+    porForma.set(f, (porForma.get(f) ?? 0) + Number(p.total))
+  }
+  const ranking = new Map<string, { q: number; v: number; foto: string | null }>()
+  for (const p of vendas)
+    for (const i of p.itens) {
+      const r = ranking.get(i.nome) ?? { q: 0, v: 0, foto: i.foto_url }
+      r.q += i.quantidade
+      r.v += i.quantidade * Number(i.preco_unit)
+      ranking.set(i.nome, r)
+    }
+  const top = [...ranking.entries()].sort((a, b) => b[1].q - a[1].q).slice(0, 5)
+
+  return (
+    <section className="flex flex-col gap-4">
+      <div className="flex gap-2 overflow-x-auto sem-barra -mx-4 px-4">
+        {PERIODOS.map((x) => (
+          <button
+            key={x.id}
+            type="button"
+            onClick={() => setPeriodo(x.id)}
+            aria-pressed={periodo === x.id}
+            className={`shrink-0 min-h-[40px] px-4 rounded-full border text-sm ${periodo === x.id ? 'bg-ink text-white border-ink' : 'bg-white border-[#CFCAC2]'}`}
+          >
+            {x.t}
+          </button>
+        ))}
+      </div>
+
+      <div className="bg-ink text-white p-5 flex flex-col gap-1">
+        <span className="text-xs tracking-[0.16em] uppercase text-[#D4B377]">Total vendido</span>
+        <strong className="font-serif text-4xl font-normal">{dinheiro(total)}</strong>
+      </div>
+      <div className="grid grid-cols-3 gap-2">
+        {[
+          ['Vendas', String(vendas.length)],
+          ['Peças', String(pecas)],
+          ['Ticket médio', dinheiro(ticket)],
+        ].map(([t, v]) => (
+          <div key={t} className="bg-white border border-line p-3 flex flex-col gap-1 min-w-0">
+            <span className="text-[10px] tracking-[0.12em] uppercase text-muted">{t}</span>
+            <strong className="font-medium text-base truncate">{v}</strong>
+          </div>
+        ))}
+      </div>
+
+      {(paraSeparar > 0 || aguardando.length > 0) && (
+        <div className="flex flex-col gap-2">
+          {paraSeparar > 0 && (
+            <span className="bg-[#E4EFE5] text-[#25502A] text-sm px-3 py-2">
+              {paraSeparar === 1 ? '1 pedido pago esperando separar' : `${paraSeparar} pedidos pagos esperando separar`}
+            </span>
+          )}
+          {aguardando.length > 0 && (
+            <span className="bg-[#F3EFE6] text-[#6F675C] text-sm px-3 py-2">
+              {aguardando.length === 1 ? '1 pedido aguardando pagamento' : `${aguardando.length} pedidos aguardando pagamento`}
+            </span>
+          )}
+        </div>
+      )}
+
+      {porForma.size > 0 && (
+        <div className="bg-white border border-line p-4 flex flex-col gap-2">
+          <span className="text-xs tracking-[0.12em] uppercase text-muted">Por forma de pagamento</span>
+          {[...porForma.entries()]
+            .sort((a, b) => b[1] - a[1])
+            .map(([f, v]) => (
+              <div key={f} className="flex flex-col gap-1">
+                <div className="flex justify-between text-sm">
+                  <span>{f}</span>
+                  <span>{dinheiro(v)}</span>
+                </div>
+                <div className="h-1.5 bg-[#EFEBE5]">
+                  <div className="h-full bg-[#D4B377]" style={{ width: `${total ? (v / total) * 100 : 0}%` }} />
+                </div>
+              </div>
+            ))}
+        </div>
+      )}
+
+      {top.length > 0 && (
+        <div className="bg-white border border-line p-4 flex flex-col gap-3">
+          <span className="text-xs tracking-[0.12em] uppercase text-muted">Peças mais vendidas</span>
+          {top.map(([nome, r], k) => (
+            <div key={nome} className="flex items-center gap-3">
+              <span className="w-5 text-sm text-muted">{k + 1}º</span>
+              {r.foto && <img src={r.foto} alt="" className="w-9 h-12 object-cover shrink-0" />}
+              <span className="flex-1 min-w-0 truncate text-sm">{nome}</span>
+              <span className="text-xs text-muted shrink-0">{r.q}x</span>
+              <span className="text-sm shrink-0">{dinheiro(r.v)}</span>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {vendas.length === 0 && <p className="text-sm text-muted text-center py-2">Nenhuma venda paga neste período.</p>}
+    </section>
   )
 }

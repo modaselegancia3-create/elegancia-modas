@@ -74,7 +74,7 @@ export default function LayoutAdmin() {
   }
 
   const abas = [
-    { to: '/admin/pedidos', end: false, label: 'Pedidos', Icone: IcPedidos },
+    { to: '/admin/pedidos', end: false, label: 'Vendas', Icone: IcPedidos },
     { to: '/admin', end: true, label: 'Peças', Icone: IcPecas },
     { to: '/admin/peca/nova', end: false, label: 'Nova', Icone: IcMais },
     { to: '/admin/aparencia', end: false, label: 'Aparência', Icone: IcPincel },
