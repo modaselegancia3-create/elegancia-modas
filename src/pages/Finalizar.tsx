@@ -250,8 +250,8 @@ export default function Finalizar() {
       </Link>
       <h1 className="font-serif text-4xl mt-3 mb-6">Finalizar compra</h1>
 
-      <form ref={formRef} onSubmit={pagar} className="grid md:grid-cols-[1fr_340px] gap-8 md:gap-10 items-start">
-        <div className="flex flex-col gap-8 min-w-0">
+      <div className="grid md:grid-cols-[1fr_340px] gap-8 md:gap-10 items-start">
+        <form ref={formRef} onSubmit={pagar} className="flex flex-col gap-8 min-w-0">
           <fieldset className="flex flex-col gap-4 min-w-0">
             <legend className="font-serif text-2xl mb-4">Seus dados</legend>
             <label className={rotulo}>
@@ -348,8 +348,7 @@ export default function Finalizar() {
               <textarea className={`${campo} min-h-[70px]`} value={observacao} onChange={(e) => setObservacao(e.target.value)} placeholder="Opcional" />
             </label>
           </fieldset>
-        </div>
-
+        </form>
         <aside className="bg-cream p-5 md:p-6 flex flex-col gap-4 md:sticky md:top-28">
           <h2 className="font-serif text-2xl">Seu pedido</h2>
           <ul className="flex flex-col gap-3">
@@ -423,7 +422,8 @@ export default function Finalizar() {
                 </div>
               ) : (
                 <button
-                  type="submit"
+                  type="button"
+                  onClick={gerarOPix}
                   disabled={enviando}
                   className="min-h-[56px] bg-ink text-white text-xs tracking-[0.16em] uppercase disabled:bg-[#8F887E]"
                 >
@@ -450,7 +450,7 @@ export default function Finalizar() {
             <p className="text-[11px] text-muted text-center leading-relaxed">Pagamento seguro processado pelo Mercado Pago.</p>
           </div>
         </aside>
-      </form>
+      </div>
     </section>
   )
 }
