@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { useConfig } from '../context/ConfigContext'
 import { useSacola } from '../context/SacolaContext'
 import { dinheiro } from '../lib/format'
-import { abrirPagamento, buscarCep, buscarStatus, gerarPix, pagarCartao, type DadosCheckout, type RespostaPix } from '../lib/pedido'
+import { abrirPagamento, buscarCep, buscarStatus, cotarFrete, gerarPix, pagarCartao, type DadosCheckout, type OpcaoFrete, type RespostaPix } from '../lib/pedido'
 
 const campo = 'border border-[#CFCAC2] bg-white px-3 py-3 text-base w-full min-w-0 rounded-none outline-none focus:border-ink'
 const rotulo = 'flex flex-col gap-1.5 text-xs tracking-[0.1em] uppercase text-muted min-w-0'
@@ -71,8 +71,51 @@ export default function Finalizar() {
   }
 
   const gratis = !!config.frete_gratis_acima && subtotal >= Number(config.frete_gratis_acima)
-  const frete = entrega === 'envio' && !gratis ? Number(config.frete_fixo) || 0 : 0
+
+  // ---------- frete pelo CEP (Melhor Envio) ----------
+  const porCep = config.frete_modo === 'melhorenvio'
+  const [opcoesFrete, setOpcoesFrete] = useState<OpcaoFrete[] | null>(null)
+  const [freteSel, setFreteSel] = useState<number | null>(null)
+  const [calculando, setCalculando] = useState(false)
+  const [erroFrete, setErroFrete] = useState('')
+  const [semCotacao, setSemCotacao] = useState(false)
+  const cepLimpo = d.cep.replace(/\D/g, '')
+  const chaveItens = itens.map((i) => `${i.varianteId}:${i.quantidade}`).join(',')
+  useEffect(() => {
+    if (!porCep || entrega !== 'envio' || gratis || cepLimpo.length !== 8) {
+      setOpcoesFrete(null)
+      return
+    }
+    let ativo = true
+    setCalculando(true)
+    setErroFrete('')
+    cotarFrete(
+      cepLimpo,
+      itens.map((i) => ({ varianteId: i.varianteId, quantidade: i.quantidade })),
+    )
+      .then((ops) => {
+        if (!ativo) return
+        if (ops === null) {
+          setSemCotacao(true)
+          setOpcoesFrete(null)
+          return
+        }
+        setOpcoesFrete(ops)
+        setFreteSel((atual) => (ops.some((o) => o.id === atual) ? atual : (ops[0]?.id ?? null)))
+      })
+      .catch((e: Error) => ativo && (setErroFrete(e.message), setOpcoesFrete([])))
+      .finally(() => ativo && setCalculando(false))
+    return () => {
+      ativo = false
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [porCep, entrega, gratis, cepLimpo, chaveItens])
+
+  const usaCep = porCep && !semCotacao
+  const opcaoEscolhida = opcoesFrete?.find((o) => o.id === freteSel) ?? null
+  const frete = entrega !== 'envio' || gratis ? 0 : usaCep ? (opcaoEscolhida?.preco ?? 0) : Number(config.frete_fixo) || 0
   const total = subtotal + frete
+  const freteOk = entrega !== 'envio' || gratis || !usaCep || !!opcaoEscolhida
 
   const formRef = useRef<HTMLFormElement>(null)
   const [forma, setForma] = useState<'pix' | 'cartao'>('pix')
@@ -98,9 +141,17 @@ export default function Finalizar() {
       observacao,
       origem: window.location.origin,
       pedido: pedidoAberto.current,
+      frete_servico: usaCep ? freteSel : null,
     }
   }
-  const dadosOk = () => formRef.current?.reportValidity() ?? false
+  const dadosOk = () => {
+    if (!(formRef.current?.reportValidity() ?? false)) return false
+    if (!freteOk) {
+      setErro(cepLimpo.length === 8 ? 'Escolha a forma de envio.' : 'Preencha o CEP para calcular o frete.')
+      return false
+    }
+    return true
+  }
   const marcarPedido = (id: string) => {
     pedidoAberto.current = id
     try {
@@ -288,7 +339,7 @@ export default function Finalizar() {
               <label className={`flex items-center gap-3 border p-4 min-h-[60px] ${entrega === 'envio' ? 'border-ink' : 'border-[#DDD8D0]'}`}>
                 <input type="radio" name="entrega" className="w-5 h-5 accent-ink" checked={entrega === 'envio'} onChange={() => setEntrega('envio')} />
                 <span className="flex-1 text-sm">Receber em casa</span>
-                <span className="text-sm">{gratis || !Number(config.frete_fixo) ? 'Grátis' : dinheiro(Number(config.frete_fixo))}</span>
+                <span className="text-sm">{gratis ? 'Grátis' : usaCep ? 'pelo CEP' : !Number(config.frete_fixo) ? 'Grátis' : dinheiro(Number(config.frete_fixo))}</span>
               </label>
               {config.retirada_ativa && (
                 <label className={`flex items-center gap-3 border p-4 min-h-[60px] ${entrega === 'retirada' ? 'border-ink' : 'border-[#DDD8D0]'}`}>
@@ -313,6 +364,28 @@ export default function Finalizar() {
                     placeholder="00000-000"
                   />
                 </label>
+                {usaCep && !gratis && (
+                  <div className="flex flex-col gap-2" aria-live="polite">
+                    {calculando && <span className="text-xs text-muted">Calculando frete…</span>}
+                    {erroFrete && <span className="text-xs text-[#A3361F]">{erroFrete}</span>}
+                    {!calculando &&
+                      opcoesFrete?.map((o) => (
+                        <label
+                          key={o.id}
+                          className={`flex items-center gap-3 border p-3 min-h-[56px] ${freteSel === o.id ? 'border-ink' : 'border-[#DDD8D0]'}`}
+                        >
+                          <input type="radio" name="frete" className="w-5 h-5 accent-ink" checked={freteSel === o.id} onChange={() => setFreteSel(o.id)} />
+                          <span className="flex-1 min-w-0 text-sm">
+                            {o.nome}
+                            <span className="block text-xs text-muted">
+                              Chega em até {o.prazo} {o.prazo === 1 ? 'dia útil' : 'dias úteis'}
+                            </span>
+                          </span>
+                          <span className="text-sm">{dinheiro(o.preco)}</span>
+                        </label>
+                      ))}
+                  </div>
+                )}
                 <label className={rotulo}>
                   Rua
                   <input className={campo} required autoComplete="address-line1" value={d.rua} onChange={(e) => set('rua', e.target.value)} />
@@ -372,7 +445,7 @@ export default function Finalizar() {
             </div>
             <div className="flex justify-between">
               <span>Frete</span>
-              <span>{frete ? dinheiro(frete) : 'Grátis'}</span>
+              <span>{frete ? dinheiro(frete) : entrega === 'envio' && usaCep && !gratis ? (cepLimpo.length === 8 ? '—' : 'informe o CEP') : 'Grátis'}</span>
             </div>
             <div className="flex justify-between text-base pt-2">
               <span>Total</span>

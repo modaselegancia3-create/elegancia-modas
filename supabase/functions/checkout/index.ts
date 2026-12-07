@@ -33,6 +33,72 @@ const so = (v: unknown) => String(v ?? '').replace(/\D/g, '')
 const txt = (v: unknown, max = 120) => String(v ?? '').trim().slice(0, max)
 const r2 = (n: number) => Math.round(n * 100) / 100
 
+// ---------- frete pelo Melhor Envio (mesma conta usada no cálculo do site) ----------
+async function cotar(sb: any, cep: string, pedidos: { varianteId: string; quantidade: number }[]) {
+  const token = Deno.env.get('MELHOR_ENVIO_TOKEN')
+  if (!token) throw new Error('sem-token')
+  const { data: cfg } = await sb
+    .from('configuracoes')
+    .select('cep_origem, frete_servicos, pacote_altura, pacote_largura, pacote_comprimento, frete_dias_extra')
+    .eq('id', 1)
+    .maybeSingle()
+  const ids = [...new Set(pedidos.map((i) => String(i.varianteId)))].filter((id) => /^[0-9a-f-]{36}$/i.test(id))
+  const { data: vars } = await sb
+    .from('variantes')
+    .select('id, produto:produtos(preco, preco_promocional, peso_gramas)')
+    .in('id', ids)
+  let peso = 0
+  let valor = 0
+  let pecas = 0
+  for (const id of ids) {
+    const q = pedidos.filter((i) => String(i.varianteId) === id).reduce((t, i) => t + Math.max(0, Math.floor(Number(i.quantidade) || 0)), 0)
+    const p: any = vars?.find((v: any) => v.id === id)?.produto
+    if (!p || q <= 0) continue
+    pecas += q
+    peso += (Number(p.peso_gramas) || 400) * q
+    valor += Number(p.preco) * q
+  }
+  if (!pecas) throw new Error('vazio')
+  const altura = Math.max(2, Number(cfg?.pacote_altura) || 5) + Math.max(0, pecas - 1) * 3
+  const r = await fetch('https://melhorenvio.com.br/api/v2/me/shipment/calculate', {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${token}`,
+      Accept: 'application/json',
+      'Content-Type': 'application/json',
+      'User-Agent': 'Elegancia Modas (eleganciafemininam@gmail.com)',
+    },
+    body: JSON.stringify({
+      from: { postal_code: String(cfg?.cep_origem || '75620000').replace(/\D/g, '') },
+      to: { postal_code: cep },
+      package: {
+        height: Math.min(altura, 60),
+        width: Number(cfg?.pacote_largura) || 25,
+        length: Number(cfg?.pacote_comprimento) || 30,
+        weight: Math.max(0.1, Math.round(peso) / 1000),
+      },
+      options: { insurance_value: Math.round(valor * 100) / 100, receipt: false, own_hand: false },
+      services: String(cfg?.frete_servicos || '1,2'),
+    }),
+  })
+  const lista = await r.json().catch(() => null)
+  if (!r.ok || !Array.isArray(lista)) {
+    console.error('Melhor Envio', r.status, JSON.stringify(lista))
+    throw new Error('me')
+  }
+  const extra = Number(cfg?.frete_dias_extra) || 0
+  return lista
+    .filter((s: any) => !s.error && (s.custom_price || s.price))
+    .map((s: any) => ({
+      id: Number(s.id),
+      nome: `${s.company?.name ?? ''} ${s.name ?? ''}`.trim(),
+      preco: Math.round(Number(s.custom_price || s.price) * 100) / 100,
+      prazo: Number(s.custom_delivery_time || s.delivery_time || 0) + extra,
+    }))
+    .sort((a: any, b: any) => a.preco - b.preco)
+}
+
+
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: CORS })
   if (req.method !== 'POST') return json({ erro: 'Método não permitido' }, 405)
@@ -62,7 +128,7 @@ Deno.serve(async (req) => {
   })
   const { data: cfg } = await sb
     .from('configuracoes')
-    .select('nome_loja, frete_fixo, frete_gratis_acima, retirada_ativa, parcelas_sem_juros')
+    .select('nome_loja, frete_fixo, frete_gratis_acima, retirada_ativa, parcelas_sem_juros, frete_modo')
     .eq('id', 1)
     .maybeSingle()
 
@@ -115,7 +181,21 @@ Deno.serve(async (req) => {
 
   const subtotal = r2(itens.reduce((t, i) => t + i.preco_unit * i.quantidade, 0))
   const gratis = cfg?.frete_gratis_acima && subtotal >= Number(cfg.frete_gratis_acima)
-  const frete = entrega === 'envio' && !gratis ? r2(Number(cfg?.frete_fixo) || 0) : 0
+  let frete = entrega === 'envio' && !gratis ? r2(Number(cfg?.frete_fixo) || 0) : 0
+  let freteServico = entrega === 'retirada' ? 'Retirada na loja' : frete ? 'Envio' : 'Frete grátis'
+  if (entrega === 'envio' && !gratis && cfg?.frete_modo === 'melhorenvio' && Deno.env.get('MELHOR_ENVIO_TOKEN')) {
+    let ops: any[] = []
+    try {
+      ops = await cotar(sb, endereco!.cep, pedidos)
+    } catch (e) {
+      console.error('frete', e)
+      return json({ erro: 'Não foi possível calcular o frete agora. Tente de novo.' }, 502)
+    }
+    const op = ops.find((o) => o.id === Number(b?.frete_servico))
+    if (!op) return json({ erro: 'Escolha a forma de envio (PAC ou SEDEX).' }, 400)
+    frete = r2(op.preco)
+    freteServico = `${op.nome} (${op.prazo} dias úteis)`
+  }
   const total = r2(subtotal + frete)
 
   // ---------- grava o pedido (ou reaproveita o que esta página já abriu) ----------
@@ -140,7 +220,7 @@ Deno.serve(async (req) => {
         subtotal,
         frete,
         total,
-        frete_servico: entrega === 'retirada' ? 'Retirada na loja' : frete ? 'Envio' : 'Frete grátis',
+        frete_servico: freteServico,
         observacao: txt(b?.observacao, 500) || null,
       })
       .select('id, numero')

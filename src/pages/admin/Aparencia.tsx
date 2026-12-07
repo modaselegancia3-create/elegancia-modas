@@ -269,6 +269,12 @@ export default function Aparencia() {
           frete_fixo: Math.max(0, Number(c.frete_fixo) || 0),
           frete_gratis_acima: Number(c.frete_gratis_acima) > 0 ? Number(c.frete_gratis_acima) : null,
           retirada_ativa: c.retirada_ativa,
+          frete_modo: c.frete_modo,
+          frete_servicos: c.frete_servicos || '1,2',
+          pacote_altura: Math.max(1, Math.round(Number(c.pacote_altura) || 5)),
+          pacote_largura: Math.max(1, Math.round(Number(c.pacote_largura) || 25)),
+          pacote_comprimento: Math.max(1, Math.round(Number(c.pacote_comprimento) || 30)),
+          frete_dias_extra: Math.max(0, Math.round(Number(c.frete_dias_extra) || 0)),
           retirada_texto: c.retirada_texto || null,
       }
       let { error } = await supabase.from('configuracoes').update(dados).eq('id', 1)
@@ -728,6 +734,65 @@ export default function Aparencia() {
         <div className="border-t border-line pt-4 flex flex-col gap-4">
           <span className="text-sm font-medium">Entrega</span>
           <label className={rotulo}>
+            Como calcular o frete
+            <select className={campo} value={c.frete_modo} onChange={(e) => set('frete_modo', e.target.value as 'fixo' | 'melhorenvio')}>
+              <option value="melhorenvio">Pelo CEP da cliente (Melhor Envio)</option>
+              <option value="fixo">Valor fixo para todo o Brasil</option>
+            </select>
+          </label>
+          {c.frete_modo === 'melhorenvio' && (
+            <div className="flex flex-col gap-3 bg-[#F7F5F2] p-3">
+              <span className="text-xs tracking-[0.1em] uppercase text-muted">Opções que aparecem no site</span>
+              {[
+                ['1', 'Correios PAC (mais barato)'],
+                ['2', 'Correios SEDEX (mais rápido)'],
+              ].map(([id, nome]) => {
+                const lista = (c.frete_servicos || '').split(',').filter(Boolean)
+                const on = lista.includes(id)
+                return (
+                  <label key={id} className="flex items-center gap-3 min-h-[40px] text-sm">
+                    <input
+                      type="checkbox"
+                      className="w-5 h-5 accent-ink"
+                      checked={on}
+                      onChange={() => {
+                        const nova = on ? lista.filter((x) => x !== id) : [...lista, id]
+                        set('frete_servicos', (nova.length ? nova : ['1']).sort().join(','))
+                      }}
+                    />
+                    {nome}
+                  </label>
+                )
+              })}
+              <span className="text-xs tracking-[0.1em] uppercase text-muted mt-2">Tamanho padrão do pacote (cm)</span>
+              <div className="grid grid-cols-3 gap-2">
+                {(
+                  [
+                    ['pacote_altura', 'Altura'],
+                    ['pacote_largura', 'Largura'],
+                    ['pacote_comprimento', 'Compr.'],
+                  ] as const
+                ).map(([k, t]) => (
+                  <label key={k} className={rotulo}>
+                    {t}
+                    <input className={campo} inputMode="numeric" value={String(c[k] ?? '')} onChange={(e) => set(k, Number(e.target.value.replace(/\D/g, '')) || 0)} />
+                  </label>
+                ))}
+              </div>
+              <label className={rotulo}>
+                Dias para postar (somados ao prazo)
+                <input
+                  className={campo}
+                  inputMode="numeric"
+                  value={String(c.frete_dias_extra ?? 0)}
+                  onChange={(e) => set('frete_dias_extra', Number(e.target.value.replace(/\D/g, '')) || 0)}
+                />
+              </label>
+              <p className="text-xs text-muted">O peso vem de cada peça (padrão 400 g). Cada peça a mais soma 3 cm na altura do pacote.</p>
+            </div>
+          )}
+          {c.frete_modo !== 'melhorenvio' && (
+          <label className={rotulo}>
             Valor do frete (R$)
             <input
               className={campo}
@@ -737,6 +802,7 @@ export default function Aparencia() {
               placeholder="0,00 = frete grátis"
             />
           </label>
+          )}
           <label className={rotulo}>
             Frete grátis a partir de (R$)
             <input

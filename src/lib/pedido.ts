@@ -11,6 +11,22 @@ export type DadosCheckout = {
   origem: string
   /** pedido já aberto nesta página (pra não criar outro ao tentar de novo) */
   pedido?: string | null
+  /** id do serviço de frete escolhido (PAC, SEDEX…) quando o frete é pelo CEP */
+  frete_servico?: number | null
+}
+
+export type OpcaoFrete = { id: number; nome: string; preco: number; prazo: number }
+/** Opções de frete pelo CEP. Devolve null se o frete por CEP não estiver ligado. */
+export async function cotarFrete(cep: string, itens: { varianteId: string; quantidade: number }[]): Promise<OpcaoFrete[] | null> {
+  const r = await fetch(`${SUPABASE_URL}/functions/v1/frete`, {
+    method: 'POST',
+    headers: { ...cabecalho, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ cep, itens }),
+  })
+  if (r.status === 503) return null
+  const j = await r.json().catch(() => ({}))
+  if (!r.ok) throw new Error(j.erro || 'Não foi possível calcular o frete.')
+  return j.opcoes
 }
 
 async function chamar(d: object) {

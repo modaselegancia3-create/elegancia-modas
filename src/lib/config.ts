@@ -30,6 +30,12 @@ export type Config = {
   retirada_ativa: boolean
   retirada_texto: string | null
   mp_public_key: string | null
+  frete_modo: 'fixo' | 'melhorenvio'
+  frete_servicos: string
+  pacote_altura: number
+  pacote_largura: number
+  pacote_comprimento: number
+  frete_dias_extra: number
   avisos_ativo: boolean
   banners_ativo: boolean
   filtro_tamanho_ativo: boolean
@@ -86,6 +92,12 @@ export const CONFIG_PADRAO: Config = {
   retirada_ativa: true,
   retirada_texto: 'Retirar na loja em Pontalina-GO',
   mp_public_key: null,
+  frete_modo: 'fixo',
+  frete_servicos: '1,2',
+  pacote_altura: 5,
+  pacote_largura: 25,
+  pacote_comprimento: 30,
+  frete_dias_extra: 1,
   avisos_ativo: true,
   banners_ativo: true,
   filtro_tamanho_ativo: true,
