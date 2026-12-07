@@ -25,6 +25,7 @@ type Pedido = {
   frete_servico: string | null
   me_id: string | null
   etiqueta_url: string | null
+  nf_chave: string | null
   observacao: string | null
   criado_em: string
   itens: { nome: string; cor: string; tamanho: string; quantidade: number; preco_unit: number; foto_url: string | null }[]
@@ -91,14 +92,20 @@ export default function Pedidos() {
       .catch(() => undefined)
   }, [])
 
+  const [notas, setNotas] = useState<Record<string, string>>({})
   async function etiqueta(p: Pedido) {
+    const chave = (notas[p.id] ?? p.nf_chave ?? '').replace(/\D/g, '')
+    if (!p.etiqueta_url && chave.length !== 44) {
+      alert('Coloque a chave da nota fiscal (44 números) antes de gerar a etiqueta.')
+      return
+    }
     // abre a aba já no clique (o celular bloqueia abrir depois)
     const aba = window.open('', '_blank')
     aba?.document.write('<p style="font-family:sans-serif;padding:24px">Gerando etiqueta…</p>')
     setGerando(p.id)
     try {
       // 'gerar' cuida de tudo: se já foi paga, só imprime de novo
-      const { data, error } = await supabase.functions.invoke('etiqueta', { body: { pedido: p.id, acao: 'gerar' } })
+      const { data, error } = await supabase.functions.invoke('etiqueta', { body: { pedido: p.id, acao: 'gerar', nf_chave: chave || undefined } })
       const resp = data
       if (error) {
         const corpo = await (error as { context?: Response }).context?.json?.().catch(() => null)
@@ -253,6 +260,21 @@ export default function Pedidos() {
 
                   {p.entrega === 'envio' && ['pago', 'separando', 'enviado'].includes(p.status) && (
                     <div className="flex flex-col gap-1.5">
+                      {!p.etiqueta_url && (
+                        <label className="flex flex-col gap-1.5 text-xs tracking-[0.1em] uppercase text-muted">
+                          Chave da nota fiscal (44 números)
+                          <input
+                            className="border border-[#CFCAC2] bg-white px-3 py-3 text-sm text-ink normal-case tracking-normal font-mono"
+                            inputMode="numeric"
+                            value={notas[p.id] ?? p.nf_chave ?? ''}
+                            onChange={(ev) => setNotas((n) => ({ ...n, [p.id]: ev.target.value.replace(/\D/g, '').slice(0, 44) }))}
+                            placeholder="Cole aqui a chave de acesso da NF-e"
+                          />
+                          <span className="normal-case tracking-normal text-[11px]">
+                            {((notas[p.id] ?? p.nf_chave ?? '').length || 0)}/44 · está no DANFE, embaixo do código de barras
+                          </span>
+                        </label>
+                      )}
                       <button
                         type="button"
                         onClick={() => etiqueta(p)}

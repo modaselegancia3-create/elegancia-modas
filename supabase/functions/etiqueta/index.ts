@@ -113,6 +113,24 @@ Deno.serve(async (req) => {
 
     if (!['pago', 'separando', 'enviado'].includes(p.status)) return json({ erro: 'Só dá para gerar etiqueta de pedido pago.' }, 400)
 
+    // ---------- nota fiscal (a loja sempre emite) ----------
+    const chaveNova = so(b.nf_chave)
+    if (chaveNova) {
+      if (chaveNova.length !== 44) return json({ erro: 'A chave da nota fiscal tem 44 números. Confira e tente de novo.' }, 400)
+      if (chaveNova !== p.nf_chave) {
+        // mudou a nota antes de pagar a etiqueta: refaz o carrinho com a nota certa
+        if (p.me_id && !p.etiqueta_url) {
+          await me(`/cart/${p.me_id}`, 'DELETE').catch(() => null)
+          p.me_id = null
+          await sb.from('pedidos').update({ me_id: null }).eq('id', id)
+        }
+        p.nf_chave = chaveNova
+        await sb.from('pedidos').update({ nf_chave: chaveNova }).eq('id', id)
+      }
+    }
+    if (!p.me_id && so(p.nf_chave).length !== 44)
+      return json({ erro: 'Coloque a chave da nota fiscal (44 números) antes de gerar a etiqueta.', precisaNota: true }, 400)
+
     let meId: string | null = p.me_id
     if (!meId) {
       // ---------- 1) coloca no carrinho do Melhor Envio ----------
@@ -157,7 +175,8 @@ Deno.serve(async (req) => {
           receipt: false,
           own_hand: false,
           reverse: false,
-          non_commercial: true,
+          non_commercial: false,
+          invoice: { key: so(p.nf_chave) },
           platform: 'Elegância Modas',
           tags: [{ tag: `Pedido ${p.numero}`, url: null }],
         },
