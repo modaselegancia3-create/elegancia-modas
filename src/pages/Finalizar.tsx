@@ -1,9 +1,9 @@
-import { useEffect, useState, type FormEvent } from 'react'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useConfig } from '../context/ConfigContext'
 import { useSacola } from '../context/SacolaContext'
 import { dinheiro } from '../lib/format'
-import { abrirPagamento, buscarCep } from '../lib/pedido'
+import { abrirPagamento, buscarCep, buscarStatus, gerarPix, pagarCartao, type DadosCheckout, type RespostaPix } from '../lib/pedido'
 
 const campo = 'border border-[#CFCAC2] bg-white px-3 py-3 text-base w-full min-w-0 rounded-none outline-none focus:border-ink'
 const rotulo = 'flex flex-col gap-1.5 text-xs tracking-[0.1em] uppercase text-muted min-w-0'
@@ -74,37 +74,171 @@ export default function Finalizar() {
   const frete = entrega === 'envio' && !gratis ? Number(config.frete_fixo) || 0 : 0
   const total = subtotal + frete
 
-  async function pagar(e: FormEvent) {
-    e.preventDefault()
-    setErro('')
-    setEnviando(true)
+  const formRef = useRef<HTMLFormElement>(null)
+  const [forma, setForma] = useState<'pix' | 'cartao'>('pix')
+  const [pix, setPix] = useState<RespostaPix | null>(null)
+  const [copiado, setCopiado] = useState(false)
+  const pedidoAberto = useRef<string | null>(null)
+  const temCartao = !!config.mp_public_key
+
+  function montarDados(): DadosCheckout {
     try {
       localStorage.setItem(CHAVE, JSON.stringify(d))
     } catch {
       /* sem armazenamento */
     }
+    return {
+      itens: itens.map((i) => ({ varianteId: i.varianteId, quantidade: i.quantidade })),
+      cliente: { nome: d.nome, email: d.email, telefone: d.telefone, cpf: d.cpf },
+      entrega,
+      endereco:
+        entrega === 'envio'
+          ? { cep: d.cep, rua: d.rua, numero: d.numero, complemento: d.complemento, bairro: d.bairro, cidade: d.cidade, uf: d.uf }
+          : undefined,
+      observacao,
+      origem: window.location.origin,
+      pedido: pedidoAberto.current,
+    }
+  }
+  const dadosOk = () => formRef.current?.reportValidity() ?? false
+  const marcarPedido = (id: string) => {
+    pedidoAberto.current = id
     try {
-      const r = await abrirPagamento({
-        itens: itens.map((i) => ({ varianteId: i.varianteId, quantidade: i.quantidade })),
-        cliente: { nome: d.nome, email: d.email, telefone: d.telefone, cpf: d.cpf },
-        entrega,
-        endereco:
-          entrega === 'envio'
-            ? { cep: d.cep, rua: d.rua, numero: d.numero, complemento: d.complemento, bairro: d.bairro, cidade: d.cidade, uf: d.uf }
-            : undefined,
-        observacao,
-        origem: window.location.origin,
-      })
+      sessionStorage.setItem('elegancia-pedido-aberto', id)
+    } catch {
+      /* ok */
+    }
+  }
+
+  // se mudar algo que altera o valor, o Pix antigo não vale mais
+  useEffect(() => {
+    setPix(null)
+  }, [total, entrega])
+
+  async function gerarOPix() {
+    setErro('')
+    if (!dadosOk()) return
+    setEnviando(true)
+    try {
+      const r = await gerarPix(montarDados())
+      marcarPedido(r.pedido)
+      setPix(r)
+    } catch (err) {
+      setErro(err instanceof Error ? err.message : 'Não foi possível gerar o Pix.')
+    } finally {
+      setEnviando(false)
+    }
+  }
+
+  // enquanto o Pix está na tela, confere se já foi pago
+  useEffect(() => {
+    if (!pix) return
+    let ativo = true
+    const t = window.setInterval(async () => {
       try {
-        sessionStorage.setItem('elegancia-pedido-aberto', r.pedido)
+        const s = await buscarStatus(pix.pedido)
+        if (ativo && s.status !== 'aguardando_pagamento' && s.status !== 'cancelado') {
+          window.clearInterval(t)
+          navigate(`/pedido/${pix.pedido}`)
+        }
       } catch {
-        /* ok */
+        /* tenta de novo */
       }
+    }, 4000)
+    return () => {
+      ativo = false
+      window.clearInterval(t)
+    }
+  }, [pix, navigate])
+
+  async function copiarPix() {
+    if (!pix) return
+    try {
+      await navigator.clipboard.writeText(pix.pix.codigo)
+    } catch {
+      const ta = document.createElement('textarea')
+      ta.value = pix.pix.codigo
+      document.body.appendChild(ta)
+      ta.select()
+      document.execCommand('copy')
+      ta.remove()
+    }
+    setCopiado(true)
+    window.setTimeout(() => setCopiado(false), 2500)
+  }
+
+  // ---------- cartão (formulário seguro do Mercado Pago dentro do site) ----------
+  const [cartaoPronto, setCartaoPronto] = useState(false)
+  const dadosRef = useRef(montarDados)
+  dadosRef.current = montarDados
+  useEffect(() => {
+    if (forma !== 'cartao' || !temCartao || total <= 0) return
+    let controle: { unmount?: () => void } | null = null
+    let cancelado = false
+    setCartaoPronto(false)
+    carregarSdkMP()
+      .then(async () => {
+        if (cancelado) return
+        const mp = new window.MercadoPago!(config.mp_public_key!, { locale: 'pt-BR' })
+        controle = await mp.bricks().create('cardPayment', 'cartao-mp', {
+          initialization: { amount: Math.round(total * 100) / 100, payer: { email: d.email || undefined } },
+          customization: { paymentMethods: { maxInstallments: 18 }, visual: { hidePaymentButton: false } },
+          callbacks: {
+            onReady: () => setCartaoPronto(true),
+            onError: (e: unknown) => console.error('cartão', e),
+            onSubmit: (dadosCartao: unknown) =>
+              new Promise<void>((ok, falha) => {
+                setErro('')
+                if (!dadosOk()) {
+                  setErro('Preencha seus dados e o endereço antes de pagar.')
+                  return falha()
+                }
+                pagarCartao(dadosRef.current(), dadosCartao)
+                  .then((r) => {
+                    marcarPedido(r.pedido)
+                    if (r.status === 'approved' || r.status === 'in_process' || r.status === 'pending') {
+                      ok()
+                      navigate(`/pedido/${r.pedido}?payment_id=${r.pagamento}`)
+                    } else {
+                      setErro(MOTIVO[r.detalhe] ?? 'O cartão não foi aprovado. Confira os dados ou tente outro cartão.')
+                      falha()
+                    }
+                  })
+                  .catch((err: Error & { pedido?: string }) => {
+                    if (err.pedido) pedidoAberto.current = err.pedido
+                    setErro(err.message)
+                    falha()
+                  })
+              }),
+          },
+        })
+        if (cancelado) controle?.unmount?.()
+      })
+      .catch(() => setErro('Não foi possível carregar o pagamento com cartão. Use o Pix ou tente de novo.'))
+    return () => {
+      cancelado = true
+      controle?.unmount?.()
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [forma, temCartao, total])
+
+  async function outrasFormas() {
+    setErro('')
+    if (!dadosOk()) return
+    setEnviando(true)
+    try {
+      const r = await abrirPagamento(montarDados())
+      marcarPedido(r.pedido)
       window.location.href = r.url
     } catch (err) {
       setErro(err instanceof Error ? err.message : 'Não foi possível abrir o pagamento.')
       setEnviando(false)
     }
+  }
+
+  function pagar(e: FormEvent) {
+    e.preventDefault()
+    if (forma === 'pix') gerarOPix()
   }
 
   if (itens.length === 0) return null
@@ -116,7 +250,7 @@ export default function Finalizar() {
       </Link>
       <h1 className="font-serif text-4xl mt-3 mb-6">Finalizar compra</h1>
 
-      <form onSubmit={pagar} className="grid md:grid-cols-[1fr_340px] gap-8 md:gap-10 items-start">
+      <form ref={formRef} onSubmit={pagar} className="grid md:grid-cols-[1fr_340px] gap-8 md:gap-10 items-start">
         <div className="flex flex-col gap-8 min-w-0">
           <fieldset className="flex flex-col gap-4 min-w-0">
             <legend className="font-serif text-2xl mb-4">Seus dados</legend>
@@ -246,23 +380,118 @@ export default function Finalizar() {
               <strong className="font-medium">{dinheiro(total)}</strong>
             </div>
           </div>
-          {erro && (
-            <p role="alert" className="text-sm text-[#A3361F]">
-              {erro}
-            </p>
-          )}
-          <button
-            type="submit"
-            disabled={enviando}
-            className="min-h-[56px] bg-ink text-white text-xs tracking-[0.16em] uppercase disabled:bg-[#8F887E]"
-          >
-            {enviando ? 'Abrindo pagamento…' : 'Ir para o pagamento'}
-          </button>
-          <p className="text-xs text-muted text-center leading-relaxed">
-            Pagamento seguro pelo Mercado Pago: Pix, cartão em até 18x ou boleto.
-          </p>
+          <div className="border-t border-[#DDD3C3] pt-4 flex flex-col gap-3">
+            <span className="font-serif text-xl">Pagamento</span>
+            <div className="grid grid-cols-2 gap-2" role="tablist">
+              {(['pix', ...(temCartao ? ['cartao'] : [])] as ('pix' | 'cartao')[]).map((f) => (
+                <button
+                  key={f}
+                  type="button"
+                  role="tab"
+                  aria-selected={forma === f}
+                  onClick={() => {
+                    setErro('')
+                    setForma(f)
+                  }}
+                  className={`min-h-[48px] border text-sm ${forma === f ? 'bg-ink text-white border-ink' : 'bg-white border-[#CFCAC2]'}`}
+                >
+                  {f === 'pix' ? 'Pix' : 'Cartão de crédito'}
+                </button>
+              ))}
+            </div>
+
+            {forma === 'pix' &&
+              (pix ? (
+                <div className="flex flex-col items-center gap-3 bg-white p-4">
+                  <img src={`data:image/png;base64,${pix.pix.imagem}`} alt="QR Code do Pix" className="w-52 h-52" />
+                  <p className="text-xs text-muted text-center">
+                    Abra o app do seu banco, escolha <strong>Pix › Ler QR Code</strong> ou use o código abaixo.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={copiarPix}
+                    className="w-full min-h-[52px] bg-ink text-white text-xs tracking-[0.14em] uppercase"
+                  >
+                    {copiado ? 'Código copiado ✓' : 'Copiar código Pix'}
+                  </button>
+                  <span className="text-[11px] text-muted break-all line-clamp-2">{pix.pix.codigo}</span>
+                  <span className="text-sm flex items-center gap-2">
+                    <span className="w-2 h-2 rounded-full bg-[#C9A227] animate-pulse" aria-hidden="true" />
+                    Aguardando o pagamento…
+                  </span>
+                  <span className="text-[11px] text-muted text-center">Assim que o Pix cair, esta página avisa sozinha. Vale por 30 minutos.</span>
+                </div>
+              ) : (
+                <button
+                  type="submit"
+                  disabled={enviando}
+                  className="min-h-[56px] bg-ink text-white text-xs tracking-[0.16em] uppercase disabled:bg-[#8F887E]"
+                >
+                  {enviando ? 'Gerando Pix…' : `Pagar ${dinheiro(total)} no Pix`}
+                </button>
+              ))}
+
+            {forma === 'cartao' && (
+              <div className="bg-white min-h-[120px]">
+                {!cartaoPronto && <p className="text-xs text-muted p-4">Carregando pagamento seguro…</p>}
+                <div id="cartao-mp" />
+              </div>
+            )}
+
+            {erro && (
+              <p role="alert" className="text-sm text-[#A3361F]">
+                {erro}
+              </p>
+            )}
+
+            <button type="button" onClick={outrasFormas} disabled={enviando} className="text-xs underline text-muted min-h-[40px]">
+              Pagar com boleto ou pelo app do Mercado Pago
+            </button>
+            <p className="text-[11px] text-muted text-center leading-relaxed">Pagamento seguro processado pelo Mercado Pago.</p>
+          </div>
         </aside>
       </form>
     </section>
   )
+}
+
+/* ---------- SDK do Mercado Pago (carrega uma vez só) ---------- */
+declare global {
+  interface Window {
+    MercadoPago?: new (chave: string, opcoes?: object) => {
+      bricks: () => { create: (tipo: string, id: string, config: object) => Promise<{ unmount?: () => void }> }
+    }
+  }
+}
+let sdkMP: Promise<void> | null = null
+function carregarSdkMP(): Promise<void> {
+  if (window.MercadoPago) return Promise.resolve()
+  if (!sdkMP) {
+    sdkMP = new Promise((ok, falha) => {
+      const s = document.createElement('script')
+      s.src = 'https://sdk.mercadopago.com/js/v2'
+      s.async = true
+      s.onload = () => ok()
+      s.onerror = () => {
+        sdkMP = null
+        falha(new Error('sdk'))
+      }
+      document.head.appendChild(s)
+    })
+  }
+  return sdkMP
+}
+
+const MOTIVO: Record<string, string> = {
+  cc_rejected_insufficient_amount: 'Cartão sem limite suficiente. Tente outro cartão ou o Pix.',
+  cc_rejected_bad_filled_security_code: 'Código de segurança (CVV) incorreto.',
+  cc_rejected_bad_filled_date: 'Data de validade incorreta.',
+  cc_rejected_bad_filled_card_number: 'Número do cartão incorreto.',
+  cc_rejected_bad_filled_other: 'Confira os dados do cartão.',
+  cc_rejected_call_for_authorize: 'O banco pediu autorização. Ligue para o seu banco e tente de novo.',
+  cc_rejected_card_disabled: 'Cartão bloqueado. Ligue para o seu banco ou use outro cartão.',
+  cc_rejected_duplicated_payment: 'Você já fez um pagamento igual. Confira seu e-mail ou use outro cartão.',
+  cc_rejected_high_risk: 'O pagamento foi recusado por segurança. Tente o Pix ou outro cartão.',
+  cc_rejected_max_attempts: 'Muitas tentativas. Use outro cartão ou o Pix.',
+  cc_rejected_other_reason: 'O banco recusou o pagamento. Tente outro cartão ou o Pix.',
 }

@@ -118,39 +118,113 @@ Deno.serve(async (req) => {
   const frete = entrega === 'envio' && !gratis ? r2(Number(cfg?.frete_fixo) || 0) : 0
   const total = r2(subtotal + frete)
 
-  // ---------- grava o pedido ----------
-  const { data: ped, error: ePed } = await sb
-    .from('pedidos')
-    .insert({
-      nome,
-      email,
-      telefone,
-      cpf: cpf || null,
-      endereco,
-      entrega,
-      subtotal,
-      frete,
-      total,
-      frete_servico: entrega === 'retirada' ? 'Retirada na loja' : frete ? 'Envio' : 'Frete grátis',
-      observacao: txt(b?.observacao, 500) || null,
-    })
-    .select('id, numero')
-    .single()
-  if (ePed || !ped) {
-    console.error(ePed)
-    return json({ erro: 'Não foi possível criar o pedido.' }, 500)
+  // ---------- grava o pedido (ou reaproveita o que esta página já abriu) ----------
+  let ped: { id: string; numero: number } | null = null
+  const anterior = typeof b?.pedido === 'string' && /^[0-9a-f-]{36}$/i.test(b.pedido) ? b.pedido : null
+  if (anterior) {
+    const { data: ant } = await sb.from('pedidos').select('id, numero, status, total, email').eq('id', anterior).maybeSingle()
+    if (ant && ant.status === 'aguardando_pagamento' && Math.abs(Number(ant.total) - total) < 0.01 && ant.email === email) {
+      ped = { id: ant.id, numero: ant.numero }
+    }
   }
-  const { error: eItens } = await sb.from('pedido_itens').insert(itens.map((i) => ({ ...i, pedido_id: ped.id })))
-  if (eItens) {
-    console.error(eItens)
-    await sb.from('pedidos').delete().eq('id', ped.id)
-    return json({ erro: 'Não foi possível criar o pedido.' }, 500)
+  if (!ped) {
+    const { data: novo, error: ePed } = await sb
+      .from('pedidos')
+      .insert({
+        nome,
+        email,
+        telefone,
+        cpf: cpf || null,
+        endereco,
+        entrega,
+        subtotal,
+        frete,
+        total,
+        frete_servico: entrega === 'retirada' ? 'Retirada na loja' : frete ? 'Envio' : 'Frete grátis',
+        observacao: txt(b?.observacao, 500) || null,
+      })
+      .select('id, numero')
+      .single()
+    if (ePed || !novo) {
+      console.error(ePed)
+      return json({ erro: 'Não foi possível criar o pedido.' }, 500)
+    }
+    const { error: eItens } = await sb.from('pedido_itens').insert(itens.map((i) => ({ ...i, pedido_id: novo.id })))
+    if (eItens) {
+      console.error(eItens)
+      await sb.from('pedidos').delete().eq('id', novo.id)
+      return json({ erro: 'Não foi possível criar o pedido.' }, 500)
+    }
+    ped = novo
+  }
+
+  const base = Deno.env.get('SUPABASE_URL')!.replace(/\/+$/, '')
+  const partes = nome.split(' ').filter(Boolean)
+  const descricao = itens.length === 1 ? `${itens[0].nome} (${itens[0].tamanho})` : `${itens.length} peças`
+  const pagador = {
+    email,
+    first_name: partes[0],
+    last_name: partes.slice(1).join(' '),
+    ...(cpf ? { identification: { type: 'CPF', number: cpf } } : {}),
+  }
+
+  // ---------- Pix direto no site ----------
+  if (b?.modo === 'pix') {
+    const expira = new Date(Date.now() + 30 * 60 * 1000).toISOString().replace('Z', '-00:00')
+    const r = await fetch('https://api.mercadopago.com/v1/payments', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json', 'X-Idempotency-Key': crypto.randomUUID() },
+      body: JSON.stringify({
+        transaction_amount: total,
+        description: `Elegância · ${descricao}`.slice(0, 250),
+        payment_method_id: 'pix',
+        payer: pagador,
+        external_reference: ped.id,
+        notification_url: `${base}/functions/v1/pagamento`,
+        date_of_expiration: expira,
+      }),
+    })
+    const pg = await r.json().catch(() => ({}))
+    const td = pg?.point_of_interaction?.transaction_data
+    if (!r.ok || !td?.qr_code) {
+      console.error('MP pix', r.status, JSON.stringify(pg))
+      return json({ erro: 'Não foi possível gerar o Pix. Tente de novo.' }, 502)
+    }
+    await sb.from('pedidos').update({ mp_payment_id: String(pg.id), mp_status: pg.status, forma_pagamento: 'Pix' }).eq('id', ped.id)
+    return json({ pedido: ped.id, numero: ped.numero, pagamento: String(pg.id), pix: { codigo: td.qr_code, imagem: td.qr_code_base64, expira } })
+  }
+
+  // ---------- cartão direto no site (dados do cartão vêm protegidos pelo Mercado Pago) ----------
+  if (b?.modo === 'cartao') {
+    const c = b?.cartao ?? {}
+    if (!c.token || !c.payment_method_id) return json({ erro: 'Confira os dados do cartão.' }, 400)
+    const ident = c?.payer?.identification?.number ? { type: c.payer.identification.type || 'CPF', number: so(c.payer.identification.number) } : pagador.identification
+    const r = await fetch('https://api.mercadopago.com/v1/payments', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json', 'X-Idempotency-Key': crypto.randomUUID() },
+      body: JSON.stringify({
+        transaction_amount: total,
+        token: String(c.token),
+        description: `Elegância · ${descricao}`.slice(0, 250),
+        installments: Math.min(18, Math.max(1, Math.floor(Number(c.installments) || 1))),
+        payment_method_id: String(c.payment_method_id),
+        ...(c.issuer_id ? { issuer_id: String(c.issuer_id) } : {}),
+        payer: { ...pagador, email: txt(c?.payer?.email) || email, ...(ident ? { identification: ident } : {}) },
+        external_reference: ped.id,
+        notification_url: `${base}/functions/v1/pagamento`,
+        statement_descriptor: 'ELEGANCIA',
+      }),
+    })
+    const pg = await r.json().catch(() => ({}))
+    if (!r.ok || !pg?.id) {
+      console.error('MP cartão', r.status, JSON.stringify(pg))
+      return json({ erro: 'O pagamento não foi aceito. Confira os dados do cartão ou tente outro.', pedido: ped.id }, 402)
+    }
+    return json({ pedido: ped.id, numero: ped.numero, pagamento: String(pg.id), status: pg.status, detalhe: pg.status_detail })
   }
 
   // ---------- preferência no Mercado Pago ----------
   const site = siteValido(b?.origem)
-  const base = Deno.env.get('SUPABASE_URL')!.replace(/\/+$/, '')
-  const partes = nome.split(' ').filter(Boolean)
   const pref = {
     items: [
       ...itens.map((i) => ({
@@ -185,7 +259,7 @@ Deno.serve(async (req) => {
 
   const resp = await fetch('https://api.mercadopago.com/checkout/preferences', {
     method: 'POST',
-    headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json', 'X-Idempotency-Key': ped.id },
+    headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json', 'X-Idempotency-Key': crypto.randomUUID() },
     body: JSON.stringify(pref),
   })
   const mp = await resp.json().catch(() => ({}))

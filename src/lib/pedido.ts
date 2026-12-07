@@ -9,7 +9,30 @@ export type DadosCheckout = {
   endereco?: { cep: string; rua: string; numero: string; complemento?: string; bairro: string; cidade: string; uf: string }
   observacao?: string
   origem: string
+  /** pedido já aberto nesta página (pra não criar outro ao tentar de novo) */
+  pedido?: string | null
 }
+
+async function chamar(d: object) {
+  const r = await fetch(`${SUPABASE_URL}/functions/v1/checkout`, {
+    method: 'POST',
+    headers: { ...cabecalho, 'Content-Type': 'application/json' },
+    body: JSON.stringify(d),
+  })
+  const j = await r.json().catch(() => ({}))
+  if (!r.ok) {
+    const e = new Error(j.erro || 'Não foi possível concluir. Tente de novo.') as Error & { pedido?: string }
+    e.pedido = j.pedido
+    throw e
+  }
+  return j
+}
+
+export type RespostaPix = { pedido: string; numero: number; pagamento: string; pix: { codigo: string; imagem: string; expira: string } }
+export const gerarPix = (d: DadosCheckout): Promise<RespostaPix> => chamar({ ...d, modo: 'pix' })
+
+export type RespostaCartao = { pedido: string; numero: number; pagamento: string; status: string; detalhe: string }
+export const pagarCartao = (d: DadosCheckout, cartao: unknown): Promise<RespostaCartao> => chamar({ ...d, modo: 'cartao', cartao })
 
 /** Cria o pedido no servidor e devolve o link de pagamento do Mercado Pago. */
 export async function abrirPagamento(d: DadosCheckout): Promise<{ pedido: string; numero: number; url: string }> {
