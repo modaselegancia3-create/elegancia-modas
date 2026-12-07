@@ -1,3 +1,4 @@
+import CalcularFrete from '../components/CalcularFrete'
 import { Link } from 'react-router-dom'
 import { useConfig } from '../context/ConfigContext'
 import { useSacola } from '../context/SacolaContext'
@@ -78,10 +79,7 @@ export default function Sacola() {
 
         <aside className="bg-cream p-6 flex flex-col gap-4 h-fit md:sticky md:top-28">
           <h2 className="font-serif text-2xl">Resumo</h2>
-          <div className="flex justify-between text-sm text-muted">
-            <span>Frete</span>
-            <span>calculado no próximo passo</span>
-          </div>
+          <CalcularFrete itens={itens.map((i) => ({ varianteId: i.varianteId, quantidade: i.quantidade }))} subtotal={subtotal} />
           <div className="border-t border-[#DDD3C3] pt-4 flex justify-between">
             <span>Subtotal</span>
             <strong className="font-medium">{dinheiro(subtotal)}</strong>

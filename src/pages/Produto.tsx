@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
+import CalcularFrete from '../components/CalcularFrete'
 import CardProduto from '../components/CardProduto'
 import { IconeVoltar } from '../components/Icones'
 import { useConfig } from '../context/ConfigContext'
@@ -226,6 +227,13 @@ export default function Produto() {
           >
             {esgotado ? 'Esgotado' : 'Adicionar à sacola'}
           </button>
+
+          {!esgotado && (
+            <CalcularFrete
+              itens={[{ varianteId: (variante ?? p.variantes.find((v) => v.estoque > 0) ?? p.variantes[0]).id, quantidade: 1 }]}
+              subtotal={precoFinal(p)}
+            />
+          )}
 
           {p.descricao && <p className="text-sm leading-relaxed text-[#4A453D]">{p.descricao}</p>}
 

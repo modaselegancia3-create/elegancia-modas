@@ -145,6 +145,7 @@ Deno.serve(async (req) => {
       cidade: txt(e.cidade, 80),
       uf: txt(e.uf, 2).toUpperCase(),
     }
+    if (cpf.length !== 11) return json({ erro: 'Informe o CPF (é obrigatório para a etiqueta dos Correios).' }, 400)
     if (endereco.cep.length !== 8 || !endereco.rua || !endereco.numero || !endereco.bairro || !endereco.cidade || endereco.uf.length !== 2) {
       return json({ erro: 'Confira o endereço de entrega.' }, 400)
     }
@@ -183,6 +184,7 @@ Deno.serve(async (req) => {
   const gratis = cfg?.frete_gratis_acima && subtotal >= Number(cfg.frete_gratis_acima)
   let frete = entrega === 'envio' && !gratis ? r2(Number(cfg?.frete_fixo) || 0) : 0
   let freteServico = entrega === 'retirada' ? 'Retirada na loja' : frete ? 'Envio' : 'Frete grátis'
+  let freteServicoId: number | null = entrega === 'envio' ? Number(b?.frete_servico) || 1 : null
   if (entrega === 'envio' && !gratis && cfg?.frete_modo === 'melhorenvio' && Deno.env.get('MELHOR_ENVIO_TOKEN')) {
     let ops: any[] = []
     try {
@@ -195,6 +197,7 @@ Deno.serve(async (req) => {
     if (!op) return json({ erro: 'Escolha a forma de envio (PAC ou SEDEX).' }, 400)
     frete = r2(op.preco)
     freteServico = `${op.nome} (${op.prazo} dias úteis)`
+    freteServicoId = op.id
   }
   const total = r2(subtotal + frete)
 
@@ -221,6 +224,7 @@ Deno.serve(async (req) => {
         frete,
         total,
         frete_servico: freteServico,
+        frete_servico_id: freteServicoId,
         observacao: txt(b?.observacao, 500) || null,
       })
       .select('id, numero')

@@ -36,7 +36,10 @@ const VAZIO: Dados = { nome: '', email: '', telefone: '', cpf: '', cep: '', rua:
 
 function carregar(): Dados {
   try {
-    return { ...VAZIO, ...JSON.parse(localStorage.getItem(CHAVE) ?? '{}') }
+    const d = { ...VAZIO, ...JSON.parse(localStorage.getItem(CHAVE) ?? '{}') }
+    const salvo = (localStorage.getItem('elegancia-cep') ?? '').replace(/\D/g, '')
+    if (!d.cep && salvo.length === 8) d.cep = salvo.replace(/(\d{5})(\d)/, '$1-$2')
+    return d
   } catch {
     return VAZIO
   }
@@ -58,6 +61,12 @@ export default function Finalizar() {
   }, [itens.length, navigate])
 
   const set = (k: keyof Dados, v: string) => setD((x) => ({ ...x, [k]: v }))
+
+  // CEP que veio da página da peça/sacola: completa o endereço sozinho
+  useEffect(() => {
+    if (d.cep.replace(/\D/g, '').length === 8 && !d.rua) aoMudarCep(d.cep)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
 
   async function aoMudarCep(v: string) {
     const m = mascaraCep(v)
@@ -328,7 +337,16 @@ export default function Finalizar() {
               </label>
               <label className={rotulo}>
                 CPF
-                <input className={campo} inputMode="numeric" value={d.cpf} onChange={(e) => set('cpf', mascaraCpf(e.target.value))} placeholder="000.000.000-00" />
+                <input
+                  className={campo}
+                  inputMode="numeric"
+                  required={entrega === 'envio'}
+                  pattern="\d{3}\.\d{3}\.\d{3}-\d{2}"
+                  title="CPF com 11 números"
+                  value={d.cpf}
+                  onChange={(e) => set('cpf', mascaraCpf(e.target.value))}
+                  placeholder="000.000.000-00"
+                />
               </label>
             </div>
           </fieldset>

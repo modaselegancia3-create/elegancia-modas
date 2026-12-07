@@ -22,6 +22,9 @@ type Pedido = {
   mp_status: string | null
   mp_payment_id: string | null
   codigo_rastreio: string | null
+  frete_servico: string | null
+  me_id: string | null
+  etiqueta_url: string | null
   observacao: string | null
   criado_em: string
   itens: { nome: string; cor: string; tamanho: string; quantidade: number; preco_unit: number; foto_url: string | null }[]
@@ -79,6 +82,43 @@ export default function Pedidos() {
     }
   }
 
+  const [gerando, setGerando] = useState<string | null>(null)
+  const [saldo, setSaldo] = useState<number | null>(null)
+  useEffect(() => {
+    supabase.functions
+      .invoke('etiqueta', { body: { acao: 'saldo' } })
+      .then(({ data }) => typeof data?.saldo === 'number' && setSaldo(data.saldo))
+      .catch(() => undefined)
+  }, [])
+
+  async function etiqueta(p: Pedido) {
+    // abre a aba já no clique (o celular bloqueia abrir depois)
+    const aba = window.open('', '_blank')
+    aba?.document.write('<p style="font-family:sans-serif;padding:24px">Gerando etiqueta…</p>')
+    setGerando(p.id)
+    try {
+      // 'gerar' cuida de tudo: se já foi paga, só imprime de novo
+      const { data, error } = await supabase.functions.invoke('etiqueta', { body: { pedido: p.id, acao: 'gerar' } })
+      const resp = data
+      if (error) {
+        const corpo = await (error as { context?: Response }).context?.json?.().catch(() => null)
+        throw new Error(corpo?.erro || 'Não foi possível gerar a etiqueta.')
+      }
+      if (!resp?.url) throw new Error(resp?.erro || 'O Melhor Envio não devolveu a etiqueta.')
+      if (aba) aba.location.href = resp.url
+      else window.location.href = resp.url
+      await carregar()
+      const s = await supabase.functions.invoke('etiqueta', { body: { acao: 'saldo' } })
+      if (typeof s.data?.saldo === 'number') setSaldo(s.data.saldo)
+    } catch (e) {
+      aba?.close()
+      alert(e instanceof Error ? e.message : 'Não foi possível gerar a etiqueta.')
+      carregar()
+    } finally {
+      setGerando(null)
+    }
+  }
+
   const f = FILTROS.find((x) => x.id === filtro)!
   const visiveis = (lista ?? []).filter((p) => !f.status || f.status.includes(p.status))
 
@@ -92,6 +132,21 @@ export default function Pedidos() {
       </div>
 
       {lista && <Resumo lista={lista} />}
+
+      {saldo !== null && (
+        <a
+          href="https://melhorenvio.com.br/painel"
+          target="_blank"
+          rel="noreferrer"
+          className="bg-white border border-line p-4 flex items-center justify-between gap-3"
+        >
+          <span className="flex flex-col">
+            <span className="text-[10px] tracking-[0.12em] uppercase text-muted">Saldo para etiquetas (Melhor Envio)</span>
+            <strong className={`font-medium ${saldo < 30 ? 'text-[#A3361F]' : ''}`}>{dinheiro(saldo)}</strong>
+          </span>
+          <span className="text-xs underline shrink-0">Adicionar saldo</span>
+        </a>
+      )}
 
       <h2 className="font-serif text-2xl mt-2">Pedidos</h2>
       <div className="flex gap-2 overflow-x-auto sem-barra -mx-4 px-4">
@@ -195,6 +250,23 @@ export default function Pedidos() {
                       </label>
                     )}
                   </div>
+
+                  {p.entrega === 'envio' && ['pago', 'separando', 'enviado'].includes(p.status) && (
+                    <div className="flex flex-col gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() => etiqueta(p)}
+                        disabled={gerando === p.id}
+                        className="min-h-[52px] bg-ink text-white text-xs tracking-[0.14em] uppercase inline-flex items-center justify-center gap-2 disabled:bg-[#8F887E]"
+                      >
+                        {gerando === p.id ? 'Gerando etiqueta…' : p.etiqueta_url ? '🖨 Imprimir etiqueta de novo' : '🏷 Gerar e imprimir etiqueta'}
+                      </button>
+                      <span className="text-[11px] text-muted">
+                        {p.frete_servico ?? 'Correios'}
+                        {p.etiqueta_url ? ' · etiqueta já paga' : ' · o valor sai do saldo do Melhor Envio'}
+                      </span>
+                    </div>
+                  )}
 
                   {p.telefone && (
                     <a
