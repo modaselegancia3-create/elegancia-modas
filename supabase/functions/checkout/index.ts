@@ -33,6 +33,24 @@ const so = (v: unknown) => String(v ?? '').replace(/\D/g, '')
 const txt = (v: unknown, max = 120) => String(v ?? '').trim().slice(0, max)
 const r2 = (n: number) => Math.round(n * 100) / 100
 
+// ---------- cupom de desconto ----------
+const hojeBR2 = hojeBR
+const reais = (n: number) => n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
+
+async function validarCupom(sb: any, codigo: string, subtotal: number) {
+  const cod = String(codigo ?? '').trim().toUpperCase()
+  if (!cod) throw new Error('Digite o cupom.')
+  const { data: c } = await sb.from('cupons').select('*').eq('codigo', cod).maybeSingle()
+  if (!c || !c.ativo) throw new Error('Cupom inválido.')
+  if (c.validade && hojeBR2() > c.validade) throw new Error('Este cupom expirou.')
+  if (c.limite_usos && c.usos >= c.limite_usos) throw new Error('Este cupom já esgotou.')
+  if (c.minimo && subtotal < Number(c.minimo)) throw new Error(`Cupom válido para compras a partir de ${reais(Number(c.minimo))}.`)
+  const bruto = c.tipo === 'percentual' ? (subtotal * Number(c.valor)) / 100 : Number(c.valor)
+  const desconto = r2(Math.min(bruto, subtotal))
+  return { codigo: cod, tipo: c.tipo, valor: Number(c.valor), desconto }
+}
+
+
 // ---------- frete pelo Melhor Envio (mesma conta usada no cálculo do site) ----------
 async function cotar(sb: any, cep: string, pedidos: { varianteId: string; quantidade: number }[]) {
   const token = Deno.env.get('MELHOR_ENVIO_TOKEN')
@@ -199,7 +217,20 @@ Deno.serve(async (req) => {
     freteServico = `${op.nome} (${op.prazo} dias úteis)`
     freteServicoId = op.id
   }
-  const total = r2(subtotal + frete)
+  // ---------- cupom ----------
+  let desconto = 0
+  let cupomCodigo: string | null = null
+  if (b?.cupom) {
+    try {
+      const c = await validarCupom(sb, b.cupom, subtotal)
+      desconto = c.desconto
+      cupomCodigo = c.codigo
+    } catch (e) {
+      return json({ erro: (e as Error).message, cupom: true }, 400)
+    }
+  }
+  const total = r2(subtotal - desconto + frete)
+  if (total < 1) return json({ erro: 'O valor mínimo do pedido é R$ 1,00.' }, 400)
 
   // ---------- grava o pedido (ou reaproveita o que esta página já abriu) ----------
   let ped: { id: string; numero: number } | null = null
@@ -222,6 +253,8 @@ Deno.serve(async (req) => {
         entrega,
         subtotal,
         frete,
+        desconto,
+        cupom_codigo: cupomCodigo,
         total,
         frete_servico: freteServico,
         frete_servico_id: freteServicoId,
@@ -310,7 +343,15 @@ Deno.serve(async (req) => {
   // ---------- preferência no Mercado Pago ----------
   const site = siteValido(b?.origem)
   const pref = {
-    items: [
+    items: desconto > 0 ? [
+      {
+        id: ped.id,
+        title: `Pedido ${ped.numero} · Elegância${cupomCodigo ? ` (cupom ${cupomCodigo})` : ''}`,
+        quantity: 1,
+        unit_price: total,
+        currency_id: 'BRL',
+      },
+    ] : [
       ...itens.map((i) => ({
         id: i.variante_id,
         title: `${i.nome} · ${i.cor} · ${i.tamanho}`.slice(0, 250),

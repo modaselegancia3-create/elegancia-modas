@@ -13,6 +13,21 @@ export type DadosCheckout = {
   pedido?: string | null
   /** id do serviço de frete escolhido (PAC, SEDEX…) quando o frete é pelo CEP */
   frete_servico?: number | null
+  /** código do cupom de desconto aplicado */
+  cupom?: string | null
+}
+
+export type CupomAplicado = { codigo: string; tipo: 'percentual' | 'valor'; valor: number; desconto: number }
+/** Confere o cupom no servidor e devolve quanto ele desconta deste subtotal. */
+export async function validarCupom(codigo: string, subtotal: number): Promise<CupomAplicado> {
+  const r = await fetch(`${SUPABASE_URL}/functions/v1/cupom`, {
+    method: 'POST',
+    headers: { ...cabecalho, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ codigo, subtotal }),
+  })
+  const j = await r.json().catch(() => ({}))
+  if (!r.ok || j.erro) throw new Error(j.erro || 'Não foi possível conferir o cupom.')
+  return j
 }
 
 export type OpcaoFrete = { id: number; nome: string; preco: number; prazo: number }
@@ -69,6 +84,8 @@ export type StatusPedido = {
   total: number
   subtotal: number
   frete: number
+  desconto?: number | null
+  cupom_codigo?: string | null
   entrega: 'envio' | 'retirada'
   forma_pagamento: string | null
   nome: string

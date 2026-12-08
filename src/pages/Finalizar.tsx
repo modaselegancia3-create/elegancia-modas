@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { useConfig } from '../context/ConfigContext'
 import { useSacola } from '../context/SacolaContext'
 import { dinheiro } from '../lib/format'
-import { abrirPagamento, buscarCep, buscarStatus, cotarFrete, gerarPix, pagarCartao, type DadosCheckout, type OpcaoFrete, type RespostaPix } from '../lib/pedido'
+import { abrirPagamento, buscarCep, buscarStatus, cotarFrete, gerarPix, pagarCartao, type DadosCheckout, type CupomAplicado, type OpcaoFrete, type RespostaPix, validarCupom } from '../lib/pedido'
 
 const campo = 'border border-[#CFCAC2] bg-white px-3 py-3 text-base w-full min-w-0 rounded-none outline-none focus:border-ink'
 const rotulo = 'flex flex-col gap-1.5 text-xs tracking-[0.1em] uppercase text-muted min-w-0'
@@ -123,7 +123,34 @@ export default function Finalizar() {
   const usaCep = porCep && !semCotacao
   const opcaoEscolhida = opcoesFrete?.find((o) => o.id === freteSel) ?? null
   const frete = entrega !== 'envio' || gratis ? 0 : usaCep ? (opcaoEscolhida?.preco ?? 0) : Number(config.frete_fixo) || 0
-  const total = subtotal + frete
+  // ---------- cupom de desconto ----------
+  const [cupomTexto, setCupomTexto] = useState('')
+  const [cupom, setCupom] = useState<CupomAplicado | null>(null)
+  const [erroCupom, setErroCupom] = useState('')
+  const [conferindoCupom, setConferindoCupom] = useState(false)
+  async function aplicarCupom(codigo = cupomTexto) {
+    const c = codigo.trim()
+    if (!c) return
+    setErroCupom('')
+    setConferindoCupom(true)
+    try {
+      const r = await validarCupom(c, subtotal)
+      setCupom(r)
+      setCupomTexto(r.codigo)
+    } catch (e) {
+      setCupom(null)
+      setErroCupom(e instanceof Error ? e.message : 'Cupom inválido.')
+    } finally {
+      setConferindoCupom(false)
+    }
+  }
+  // se a sacola mudar, recalcula o desconto do cupom
+  useEffect(() => {
+    if (cupom) aplicarCupom(cupom.codigo)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [subtotal])
+  const desconto = cupom ? Math.min(cupom.desconto, subtotal) : 0
+  const total = Math.round((subtotal - desconto + frete) * 100) / 100
   const freteOk = entrega !== 'envio' || gratis || !usaCep || !!opcaoEscolhida
 
   const formRef = useRef<HTMLFormElement>(null)
@@ -151,6 +178,7 @@ export default function Finalizar() {
       origem: window.location.origin,
       pedido: pedidoAberto.current,
       frete_servico: usaCep ? freteSel : null,
+      cupom: cupom?.codigo ?? null,
     }
   }
   const dadosOk = () => {
@@ -461,6 +489,12 @@ export default function Finalizar() {
               <span>Subtotal</span>
               <span>{dinheiro(subtotal)}</span>
             </div>
+            {cupom && desconto > 0 && (
+              <div className="flex justify-between text-[#2F6B3A]">
+                <span>Cupom {cupom.codigo}</span>
+                <span>−{dinheiro(desconto)}</span>
+              </div>
+            )}
             <div className="flex justify-between">
               <span>Frete</span>
               <span>{frete ? dinheiro(frete) : entrega === 'envio' && usaCep && !gratis ? (cepLimpo.length === 8 ? '—' : 'informe o CEP') : 'Grátis'}</span>
@@ -469,6 +503,58 @@ export default function Finalizar() {
               <span>Total</span>
               <strong className="font-medium">{dinheiro(total)}</strong>
             </div>
+          </div>
+          <div className="border-t border-[#DDD3C3] pt-4 flex flex-col gap-2">
+            <span className="text-xs tracking-[0.1em] uppercase text-muted">Cupom de desconto</span>
+            {cupom ? (
+              <div className="flex items-center justify-between gap-3 bg-white border border-[#2F6B3A] px-3 py-2.5">
+                <span className="text-sm min-w-0">
+                  <strong className="font-medium tracking-[0.08em]">{cupom.codigo}</strong>
+                  <span className="block text-xs text-[#2F6B3A]">
+                    {cupom.tipo === 'percentual' ? `${cupom.valor}% de desconto` : `${dinheiro(cupom.valor)} de desconto`} aplicado
+                  </span>
+                </span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setCupom(null)
+                    setCupomTexto('')
+                  }}
+                  className="text-xs underline shrink-0 min-h-[40px]"
+                >
+                  Remover
+                </button>
+              </div>
+            ) : (
+              <div className="flex gap-2">
+                <input
+                  value={cupomTexto}
+                  onChange={(e) => {
+                    setCupomTexto(e.target.value.toUpperCase())
+                    setErroCupom('')
+                  }}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter') {
+                      e.preventDefault()
+                      aplicarCupom()
+                    }
+                  }}
+                  placeholder="Digite o cupom"
+                  aria-label="Cupom de desconto"
+                  autoCapitalize="characters"
+                  className={`${campo} uppercase tracking-[0.08em]`}
+                />
+                <button
+                  type="button"
+                  onClick={() => aplicarCupom()}
+                  disabled={conferindoCupom || !cupomTexto.trim()}
+                  className="shrink-0 px-4 bg-ink text-white text-xs uppercase tracking-[0.12em] disabled:opacity-50"
+                >
+                  {conferindoCupom ? '…' : 'Aplicar'}
+                </button>
+              </div>
+            )}
+            {erroCupom && <span className="text-xs text-[#A3361F]">{erroCupom}</span>}
           </div>
           <div className="border-t border-[#DDD3C3] pt-4 flex flex-col gap-3">
             <span className="font-serif text-xl">Pagamento</span>

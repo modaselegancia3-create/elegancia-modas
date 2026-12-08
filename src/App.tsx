@@ -19,6 +19,7 @@ import Sacola from './pages/Sacola'
 import Finalizar from './pages/Finalizar'
 import Pedido from './pages/Pedido'
 import Pedidos from './pages/admin/Pedidos'
+import Cupons from './pages/admin/Cupons'
 
 function Loja() {
   return (
@@ -52,6 +53,7 @@ export default function App() {
         <Route path="/admin" element={<LayoutAdmin />}>
           <Route index element={<Pecas />} />
           <Route path="pedidos" element={<Pedidos />} />
+          <Route path="cupons" element={<Cupons />} />
           <Route path="peca/nova" element={<PecaEditar key="nova" />} />
           <Route path="peca/:id" element={<PecaEditar />} />
           <Route path="aparencia" element={<Aparencia />} />

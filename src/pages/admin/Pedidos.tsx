@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { supabase } from '../../lib/supabase'
 import { dinheiro } from '../../lib/format'
 import { STATUS_TEXTO } from '../../lib/pedido'
@@ -16,6 +17,8 @@ type Pedido = {
   entrega: 'envio' | 'retirada'
   subtotal: number
   frete: number
+  desconto: number | null
+  cupom_codigo: string | null
   total: number
   forma_pagamento: string | null
   status: Status
@@ -133,9 +136,14 @@ export default function Pedidos() {
     <div className="flex flex-col gap-5">
       <div className="flex items-center justify-between gap-3">
         <h1 className="font-serif text-3xl">Vendas</h1>
-        <button type="button" onClick={carregar} className="min-h-[44px] px-4 border border-ink text-xs uppercase tracking-[0.12em]">
+        <div className="flex gap-2">
+          <Link to="/admin/cupons" className="min-h-[44px] px-4 inline-flex items-center bg-ink text-white text-xs uppercase tracking-[0.12em]">
+            Cupons
+          </Link>
+          <button type="button" onClick={carregar} className="min-h-[44px] px-4 border border-ink text-xs uppercase tracking-[0.12em]">
           Atualizar
         </button>
+        </div>
       </div>
 
       {lista && <Resumo lista={lista} />}
@@ -212,6 +220,11 @@ export default function Pedidos() {
                     ))}
                   </ul>
                   <div className="text-sm flex flex-col gap-1 border-t border-line pt-3">
+                    {Number(p.desconto) > 0 && (
+                      <span className="text-[#2F6B3A]">
+                        Cupom {p.cupom_codigo}: −{dinheiro(Number(p.desconto))}
+                      </span>
+                    )}
                     <span>Frete: {Number(p.frete) ? dinheiro(Number(p.frete)) : p.entrega === 'retirada' ? 'retirada na loja' : 'grátis'}</span>
                     {p.forma_pagamento && <span>Pagamento: {p.forma_pagamento}</span>}
                     {p.mp_payment_id && <span className="text-xs text-muted">Mercado Pago nº {p.mp_payment_id}</span>}

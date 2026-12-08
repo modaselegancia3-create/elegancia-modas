@@ -104,7 +104,7 @@ Deno.serve(async (req) => {
     }
     const { data } = await sb()
       .from('pedidos')
-      .select('numero, status, mp_status, total, subtotal, frete, entrega, forma_pagamento, nome, criado_em, itens:pedido_itens(nome, cor, tamanho, quantidade, preco_unit, foto_url)')
+      .select('numero, status, mp_status, total, subtotal, frete, desconto, cupom_codigo, entrega, forma_pagamento, nome, criado_em, itens:pedido_itens(nome, cor, tamanho, quantidade, preco_unit, foto_url)')
       .eq('id', id)
       .maybeSingle()
     if (!data) return json({ erro: 'Pedido não encontrado' }, 404)

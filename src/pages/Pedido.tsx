@@ -117,6 +117,12 @@ export default function Pedido() {
           </div>
         ))}
         <div className="border-t border-[#DDD3C3] pt-3 flex flex-col gap-1.5 text-sm">
+          {Number(p.desconto) > 0 && (
+            <div className="flex justify-between text-[#2F6B3A]">
+              <span>Cupom {p.cupom_codigo}</span>
+              <span>−{dinheiro(Number(p.desconto))}</span>
+            </div>
+          )}
           <div className="flex justify-between">
             <span>Frete</span>
             <span>{Number(p.frete) ? dinheiro(Number(p.frete)) : p.entrega === 'retirada' ? 'Retirada na loja' : 'Grátis'}</span>
