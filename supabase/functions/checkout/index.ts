@@ -15,7 +15,7 @@ function siteValido(o: unknown): string {
   const extra = (Deno.env.get('SITE_URL') ?? '').replace(/\/+$/, '')
   if (typeof o === 'string') {
     const s = o.replace(/\/+$/, '')
-    if (/^https:\/\/([a-z0-9-]+\.)*elegancia-modas\.pages\.dev$/i.test(s) || (extra && s === extra)) return s
+    if (/^https:\/\/([a-z0-9-]+\.)*elegancia-modas\.pages\.dev$/i.test(s) || /^https:\/\/(www\.)?eleganciamodass\.com\.br$/i.test(s) || (extra && s === extra)) return s
   }
   return extra || SITE_PADRAO
 }
