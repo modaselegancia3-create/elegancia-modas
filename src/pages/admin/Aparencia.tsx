@@ -480,7 +480,7 @@ export default function Aparencia() {
 
       {/* LANÇAMENTOS */}
       <Bloco
-        titulo="Lançamentos"
+        titulo={c.lancamentos_titulo || 'Lançamentos'}
         resumo={c.lancamentos_ids?.length ? `${c.lancamentos_ids.length} peças escolhidas` : 'Automático: peças mais recentes'}
         aberto={aberto === 'lancamentos'}
         onAbrir={() => abrir('lancamentos')}
@@ -488,8 +488,8 @@ export default function Aparencia() {
         onNoSite={(v) => set('lancamentos_ativo', v)}
       >
         <label className={rotulo}>
-          Título
-          <input className={campo} value={c.lancamentos_titulo ?? ''} onChange={(e) => set('lancamentos_titulo', e.target.value)} />
+          Nome da seção no site (pode trocar à vontade)
+          <input className={campo} value={c.lancamentos_titulo ?? ''} onChange={(e) => set('lancamentos_titulo', e.target.value)} placeholder="Ex.: Novidades da semana" />
         </label>
         <label className={rotulo}>
           Descrição (texto embaixo do título)
@@ -505,7 +505,7 @@ export default function Aparencia() {
 
       {/* VÍDEOS */}
       <Bloco
-        titulo="Vídeos (estilo stories)"
+        titulo={c.videos_titulo || 'Vídeos (estilo stories)'}
         resumo={`${videos.length} ${videos.length === 1 ? 'vídeo' : 'vídeos'}`}
         aberto={aberto === 'videos'}
         onAbrir={() => abrir('videos')}
@@ -513,8 +513,8 @@ export default function Aparencia() {
         onNoSite={(v) => set('videos_ativo', v)}
       >
         <label className={rotulo}>
-          Título da seção
-          <input className={campo} value={c.videos_titulo ?? ''} onChange={(e) => set('videos_titulo', e.target.value)} />
+          Nome da seção no site (pode trocar à vontade)
+          <input className={campo} value={c.videos_titulo ?? ''} onChange={(e) => set('videos_titulo', e.target.value)} placeholder="Ex.: Veja de pertinho" />
         </label>
         <label className={rotulo}>
           Texto do botão de compra
@@ -602,7 +602,7 @@ export default function Aparencia() {
 
       {/* MAIS VENDIDOS */}
       <Bloco
-        titulo="Mais vendidos"
+        titulo={c.mais_vendidos_titulo || 'Mais vendidos'}
         resumo={c.mais_vendidos_ids?.length ? `${c.mais_vendidos_ids.length} peças escolhidas` : 'Automático: peças com estrela'}
         aberto={aberto === 'maisvendidos'}
         onAbrir={() => abrir('maisvendidos')}
@@ -610,8 +610,8 @@ export default function Aparencia() {
         onNoSite={(v) => set('mais_vendidos_ativo', v)}
       >
         <label className={rotulo}>
-          Título
-          <input className={campo} value={c.mais_vendidos_titulo ?? ''} onChange={(e) => set('mais_vendidos_titulo', e.target.value)} />
+          Nome da seção no site (pode trocar à vontade)
+          <input className={campo} value={c.mais_vendidos_titulo ?? ''} onChange={(e) => set('mais_vendidos_titulo', e.target.value)} placeholder="Ex.: Queridinhas" />
         </label>
         <label className={rotulo}>
           Descrição (texto embaixo do título)
@@ -627,7 +627,7 @@ export default function Aparencia() {
 
       {/* OUTLET */}
       <Bloco
-        titulo="Outlet"
+        titulo={c.outlet_titulo || 'Outlet'}
         resumo={c.outlet_ids?.length ? `${c.outlet_ids.length} peças escolhidas` : 'Automático: peças com preço promocional'}
         aberto={aberto === 'outlet'}
         onAbrir={() => abrir('outlet')}
@@ -635,8 +635,8 @@ export default function Aparencia() {
         onNoSite={(v) => set('outlet_ativo', v)}
       >
         <label className={rotulo}>
-          Título
-          <input className={campo} value={c.outlet_titulo ?? ''} onChange={(e) => set('outlet_titulo', e.target.value)} />
+          Nome da seção no site (pode trocar à vontade)
+          <input className={campo} value={c.outlet_titulo ?? ''} onChange={(e) => set('outlet_titulo', e.target.value)} placeholder="Ex.: 15% OFF" />
         </label>
         <label className={rotulo}>
           Descrição (texto embaixo do título)
