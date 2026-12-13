@@ -4,7 +4,7 @@ import type { Categoria, Produto } from '../types'
 const BASE = `
   id, nome, slug, descricao, preco, preco_promocional, destaque, criado_em,
   categoria:categorias ( nome, slug ),
-  fotos:produto_fotos ( url, ordem ),
+  fotos:produto_fotos ( url, mini_url, ordem ),
   variantes ( id, cor, cor_hex, tamanho, estoque )
 `
 const COMPLETO = BASE.replace('preco_promocional,', 'preco_promocional, promo_inicio, promo_fim, promo_riscado,')
@@ -31,7 +31,23 @@ function normalizar(row: any): Produto {
   }
 }
 
-export async function buscarProdutos(): Promise<Produto[]> {
+/** Evita buscar a mesma coisa 2x quando dois blocos da tela pedem juntos. */
+const emAndamento = new Map<string, { em: number; p: Promise<any> }>()
+function umaVez<T>(chave: string, f: () => Promise<T>): Promise<T> {
+  const atual = emAndamento.get(chave)
+  if (atual && Date.now() - atual.em < 5000) return atual.p
+  const p = f().catch((e) => {
+    emAndamento.delete(chave)
+    throw e
+  })
+  emAndamento.set(chave, { em: Date.now(), p })
+  return p
+}
+
+export function buscarProdutos(): Promise<Produto[]> {
+  return umaVez('produtos', buscarProdutosAgora)
+}
+async function buscarProdutosAgora(): Promise<Produto[]> {
   const { data, error } = await comFallback((sel) =>
     supabase.from('produtos').select(sel).eq('ativo', true).order('criado_em', { ascending: false }),
   )
@@ -47,7 +63,10 @@ export async function buscarProduto(slug: string): Promise<Produto | null> {
   return data ? viaCache(normalizar(data)) : null
 }
 
-export async function buscarCategorias(): Promise<Categoria[]> {
+export function buscarCategorias(): Promise<Categoria[]> {
+  return umaVez('categorias', buscarCategoriasAgora)
+}
+async function buscarCategoriasAgora(): Promise<Categoria[]> {
   const { data, error } = await supabase
     .from('categorias')
     .select('id, nome, slug, ordem')
@@ -62,5 +81,5 @@ export function emEstoque(p: Produto): boolean {
 }
 
 export function fotoCapa(p: Produto): string {
-  return p.fotos[0]?.url ?? '/logo.png'
+  return p.fotos[0]?.mini_url || p.fotos[0]?.url || '/logo.png'
 }

@@ -7,6 +7,7 @@ export type Categoria = {
 
 export type Foto = {
   url: string
+  mini_url?: string | null
   ordem: number
 }
 

@@ -17,10 +17,22 @@ export const onRequest = async ({ request, params, env, waitUntil }: Ctx): Promi
   if (!chave || chave.includes('..') || !/^[\w\-./]+$/.test(chave)) return new Response('Não encontrado', { status: 404 })
   const origem = `${baseSupabase(env)}/storage/v1/object/public/${chave}`
 
+  // cache da Cloudflare (perto da cliente): depois da 1ª vez a foto sai direto dali
+  const borda = (globalThis as any).caches?.default as { match: (k: string) => Promise<Response | undefined>; put: (k: string, r: Response) => Promise<void> } | undefined
+  const pedidoInteiro = request.method === 'GET' && !request.headers.has('Range') && !request.headers.has('If-None-Match') && !request.headers.has('If-Modified-Since')
+  if (borda && pedidoInteiro) {
+    const guardado = await borda.match(request.url)
+    if (guardado) return guardado
+  }
+
   // ---------- com R2 ----------
   if (env.MIDIA) {
     const obj = await env.MIDIA.get(chave, { range: request.headers, onlyIf: request.headers })
-    if (obj) return responderR2(obj, request)
+    if (obj) {
+      const resp = responderR2(obj, request)
+      if (borda && pedidoInteiro && resp.status === 200) waitUntil(borda.put(request.url, resp.clone()))
+      return resp
+    }
 
     // Ainda não está no R2: entrega direto do Supabase (respeitando o trecho pedido, que o
     // iPhone exige para vídeo) e, em segundo plano, copia o arquivo inteiro para o R2.

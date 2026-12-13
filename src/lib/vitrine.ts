@@ -41,6 +41,11 @@ async function ler<T>(tabela: string, soAtivos: boolean): Promise<T[]> {
 
 export const buscarAvisos = (todos = false) => ler<Aviso>('avisos', !todos)
 export const buscarBanners = (todos = false) => ler<Banner>('banners', !todos)
+/** Banners que vieram junto com o HTML da página inicial (se vieram). */
+export function bannersIniciais(): Banner[] | null {
+  const b = typeof window !== 'undefined' ? (window as any).__INICIAL?.banners : null
+  return Array.isArray(b) ? viaCache(b as Banner[]) : null
+}
 export const buscarVideos = (todos = false) => ler<Video>('videos', !todos)
 
 /** Grava a lista inteira: apaga o que saiu, atualiza/insere o resto na ordem da tela. */

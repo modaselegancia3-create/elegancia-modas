@@ -29,10 +29,10 @@ export default function CardProduto({ p }: { p: Produto }) {
       <Link to={`/produto/${p.slug}`} className="mt-3 text-[13px] uppercase tracking-[0.04em] leading-snug line-clamp-2 px-1">
         {p.nome}
       </Link>
-      {promo && <s className="text-[11px] text-[#9A938A] mt-1">{dinheiro(p.preco)}</s>}
+      {promo && <s className="text-[11px] text-[#7A736A] mt-1">{dinheiro(p.preco)}</s>}
       <span className={`text-sm font-semibold ${promo ? '' : 'mt-1'}`}>{dinheiro(preco)}</span>
       {n > 1 && (
-        <span className="text-[11px] text-[#9A938A] mt-0.5 leading-tight">
+        <span className="text-[11px] text-[#7A736A] mt-0.5 leading-tight">
           {n}x de {dinheiro(preco / n)} sem juros
         </span>
       )}

@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import type { Session } from '@supabase/supabase-js'
 import { supabase } from '../../lib/supabase'
-import { souAdmin } from '../../lib/admin'
+import { gerarMinisPendentes, souAdmin } from '../../lib/admin'
 import Login from '../../pages/admin/Login'
 import { useAppPainel } from './AppPainel'
 import { IcLoja, IcLista, IcMais, IcPecas, IcPedidos, IcPincel, IcSair } from './IconesAdmin'
@@ -35,6 +35,7 @@ export default function LayoutAdmin() {
         return verificar(data.session)
       }
       setEstado(ok ? 'ok' : 'sem-permissao')
+      if (ok) setTimeout(() => gerarMinisPendentes().catch(() => undefined), 4000)
     }
     // Importante: não chamar o Supabase direto dentro do onAuthStateChange
     // (trava a biblioteca enquanto ela renova o login). Por isso o setTimeout.

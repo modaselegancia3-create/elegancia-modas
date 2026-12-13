@@ -124,6 +124,14 @@ export const CONFIG_PADRAO: Config = {
   outlet_texto: null,
 }
 
+/** Configurações que vieram junto com o HTML da página inicial (se vieram). */
+export function configInicial(): Config | null {
+  const c = typeof window !== 'undefined' ? (window as any).__INICIAL?.config : null
+  if (!c) return null
+  const limpo = Object.fromEntries(Object.entries(c).filter(([, v]) => v !== null && v !== undefined))
+  return viaCache({ ...CONFIG_PADRAO, ...limpo } as Config)
+}
+
 export async function buscarConfig(): Promise<Config> {
   const { data, error } = await supabase.from('configuracoes').select('*').eq('id', 1).maybeSingle()
   if (error || !data) {

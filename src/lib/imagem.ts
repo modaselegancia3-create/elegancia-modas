@@ -138,3 +138,14 @@ export async function padronizarFoto(arquivo: Blob, formato: Formato = 'peca'): 
   ajustarLuz(ctx, PECA_W, PECA_H)
   return exportar(c)
 }
+
+/** Versão pequena da foto (para vitrines e cartões): 480px de largura, bem mais leve. */
+export async function miniatura(arquivo: Blob, largura = 480): Promise<Blob> {
+  const bmp = await abrir(arquivo)
+  const w = Math.min(largura, bmp.width)
+  const h = Math.round((bmp.height * w) / bmp.width)
+  const { c, ctx } = novoCanvas(w, h)
+  ctx.drawImage(bmp, 0, 0, w, h)
+  bmp.close?.()
+  return exportar(c, 0.74)
+}

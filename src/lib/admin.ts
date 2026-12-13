@@ -1,6 +1,7 @@
+import { miniatura } from './imagem'
 import { supabase } from './supabase'
 
-export type FotoForm = { id?: string; url: string; caminho?: string; arquivo?: Blob; preview?: string }
+export type FotoForm = { id?: string; url: string; mini_url?: string | null; caminho?: string; arquivo?: Blob; preview?: string }
 export type CorForm = { nome: string; hex: string }
 export type ProdutoForm = {
   id?: string
@@ -94,6 +95,42 @@ export async function enviarFoto(blob: Blob, pasta: string): Promise<{ url: stri
   return { url: data.publicUrl, caminho }
 }
 
+/** Envia a versão pequena da foto (vitrines). Se falhar, a vitrine usa a foto grande. */
+async function enviarMini(foto: Blob, pasta: string): Promise<string | null> {
+  try {
+    return (await enviarFoto(await miniatura(foto), `${pasta}-mini`)).url
+  } catch (e) {
+    console.warn('miniatura', e)
+    return null
+  }
+}
+
+/** Cria as versões pequenas das fotos antigas que ainda não têm (roda sozinho ao abrir o painel). */
+let gerandoMinis = false
+export async function gerarMinisPendentes(): Promise<number> {
+  if (gerandoMinis) return 0
+  gerandoMinis = true
+  let feitas = 0
+  try {
+    const { data } = await supabase.from('produto_fotos').select('id, url').is('mini_url', null).limit(60)
+    for (const f of data ?? []) {
+      try {
+        const r = await fetch(f.url)
+        if (!r.ok) continue
+        const mini = await enviarMini(await r.blob(), 'mini')
+        if (!mini) continue
+        await supabase.from('produto_fotos').update({ mini_url: mini }).eq('id', f.id)
+        feitas++
+      } catch (e) {
+        console.warn('miniatura antiga', e)
+      }
+    }
+  } finally {
+    gerandoMinis = false
+  }
+  return feitas
+}
+
 function caminhoDaUrl(url: string): string | null {
   const marca = `/storage/v1/object/public/${BUCKET}/`
   const i = url.indexOf(marca)
@@ -134,7 +171,7 @@ export function formularioVazio(): ProdutoForm {
 export async function carregarProduto(id: string): Promise<ProdutoForm> {
   const { data, error } = await supabase
     .from('produtos')
-    .select('*, fotos:produto_fotos(id,url,ordem), variantes(id,cor,cor_hex,tamanho,estoque)')
+    .select('*, fotos:produto_fotos(id,url,mini_url,ordem), variantes(id,cor,cor_hex,tamanho,estoque)')
     .eq('id', id)
     .single()
   if (error) throw error
@@ -164,7 +201,7 @@ export async function carregarProduto(id: string): Promise<ProdutoForm> {
     altura_cm: String(data.altura_cm),
     largura_cm: String(data.largura_cm),
     comprimento_cm: String(data.comprimento_cm),
-    fotos: fotos.map((f: any) => ({ id: f.id, url: f.url })),
+    fotos: fotos.map((f: any) => ({ id: f.id, url: f.url, mini_url: f.mini_url ?? null })),
     cores: cores.length ? cores : [{ nome: 'Única', hex: '#1B1A18' }],
     tamanhos: tamanhos.length ? tamanhos : ['P', 'M', 'G', 'GG'],
     estoque,
@@ -205,13 +242,13 @@ export async function salvarProduto(f: ProdutoForm, fotosRemovidas: FotoForm[]):
   }
 
   // FOTOS: envia as novas, reescreve a ordem, apaga as removidas
-  const finais: { url: string }[] = []
+  const finais: { url: string; mini_url: string | null }[] = []
   for (const foto of f.fotos) {
     if (foto.arquivo) {
       const enviada = await enviarFoto(foto.arquivo, slug)
-      finais.push({ url: enviada.url })
+      finais.push({ url: enviada.url, mini_url: await enviarMini(foto.arquivo, slug) })
     } else {
-      finais.push({ url: foto.url })
+      finais.push({ url: foto.url, mini_url: foto.mini_url ?? null })
     }
   }
   const { error: eDel } = await supabase.from('produto_fotos').delete().eq('produto_id', id)
@@ -219,7 +256,7 @@ export async function salvarProduto(f: ProdutoForm, fotosRemovidas: FotoForm[]):
   if (finais.length) {
     const { error } = await supabase
       .from('produto_fotos')
-      .insert(finais.map((x, ordem) => ({ produto_id: id, url: x.url, ordem })))
+      .insert(finais.map((x, ordem) => ({ produto_id: id, url: x.url, mini_url: x.mini_url, ordem })))
     if (error) throw error
   }
   const caminhos = fotosRemovidas.map((x) => caminhoDaUrl(x.url)).filter((x): x is string => !!x)

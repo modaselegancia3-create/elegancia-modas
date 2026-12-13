@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { useConfig } from '../context/ConfigContext'
 import { posicaoCss } from '../lib/config'
-import { buscarBanners, type Banner } from '../lib/vitrine'
+import { bannersIniciais, buscarBanners, type Banner } from '../lib/vitrine'
 
 /** Carrossel da capa: troca sozinho a cada 4s, arrasta com o dedo, sem setas. */
 export default function Banners() {
   const { config } = useConfig()
-  const [banners, setBanners] = useState<Banner[] | null>(null)
+  const [banners, setBanners] = useState<Banner[] | null>(() => bannersIniciais())
   const [atual, setAtual] = useState(0)
   const trilho = useRef<HTMLDivElement>(null)
   const pausado = useRef(false)
@@ -71,6 +71,7 @@ export default function Banners() {
                     className="absolute inset-0 w-full h-full object-cover capa-foto"
                     style={estilo}
                     loading={i === 0 ? 'eager' : 'lazy'}
+                    {...(i === 0 ? { fetchpriority: 'high' } : {})}
                   />
                 </picture>
               )}

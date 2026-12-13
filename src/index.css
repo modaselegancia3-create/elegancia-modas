@@ -43,8 +43,7 @@ button:disabled { cursor: not-allowed; }
 .abertura .palavra {
   display: flex; font-family: 'Cormorant Garamond', serif; font-weight: 500;
   font-size: clamp(38px, 12vw, 64px); color: #F5F1EA;
-  letter-spacing: .5em; margin-right: -.5em;
-  animation: aperta 1.6s 1.1s cubic-bezier(.2,.8,.2,1) forwards;
+  letter-spacing: .14em; margin-right: -.14em;
 }
 .abertura .palavra span { opacity: 0; transform: translateY(14px); animation: letra .7s cubic-bezier(.2,.8,.2,1) forwards; }
 .abertura .sub { font-size: 11px; letter-spacing: .4em; text-transform: uppercase; color: #D4B377; opacity: 0; animation: aparece .8s 2.3s ease forwards; }
