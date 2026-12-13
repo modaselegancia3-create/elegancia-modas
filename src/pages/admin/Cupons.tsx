@@ -41,7 +41,8 @@ function situacao(c: Cupom): { t: string; cor: string } {
   return { t: 'Ativo', cor: 'bg-[#E3EFE5] text-[#2F6B3A]' }
 }
 
-export default function Cupons() {
+/** Criação e lista de cupons. Fica dentro de Aparência (sem <form> próprio, porque Aparência já é um formulário). */
+export function PainelCupons() {
   const [lista, setLista] = useState<Cupom[] | null>(null)
   const [msg, setMsg] = useState('')
   const [salvando, setSalvando] = useState(false)
@@ -67,8 +68,7 @@ export default function Cupons() {
 
   const num = (v: string) => Number(v.replace(/\./g, '').replace(',', '.'))
 
-  async function criar(e: React.FormEvent) {
-    e.preventDefault()
+  async function criar() {
     setMsg('')
     const cod = codigo.trim().toUpperCase().replace(/\s+/g, '')
     const v = num(valor)
@@ -114,16 +114,18 @@ export default function Cupons() {
   }
 
   return (
-    <div className="flex flex-col gap-5 max-w-2xl">
-      <div className="flex items-center justify-between gap-3">
-        <h1 className="font-serif text-3xl">Cupons</h1>
-        <Link to="/admin/pedidos" className="text-xs underline">
-          Voltar às vendas
-        </Link>
-      </div>
-
-      <form onSubmit={criar} className="bg-white border border-line p-4 md:p-5 flex flex-col gap-4">
-        <h2 className="font-serif text-2xl">Novo cupom</h2>
+    <div className="flex flex-col gap-5 min-w-0">
+      <div
+        className="bg-[#FAF8F5] border border-line p-4 flex flex-col gap-4"
+        onKeyDown={(e) => {
+          // Enter aqui cria o cupom, não salva a Aparência
+          if (e.key === 'Enter' && (e.target as HTMLElement).tagName === 'INPUT') {
+            e.preventDefault()
+            criar()
+          }
+        }}
+      >
+        <h3 className="font-serif text-xl">Novo cupom</h3>
 
         <label className={rotulo}>
           Código do cupom
@@ -207,12 +209,12 @@ export default function Cupons() {
 
         {msg && <p className="text-sm">{msg}</p>}
 
-        <button type="submit" disabled={salvando} className="min-h-[48px] bg-ink text-white text-xs uppercase tracking-[0.14em] disabled:opacity-50">
+        <button type="button" onClick={criar} disabled={salvando} className="min-h-[48px] bg-ink text-white text-xs uppercase tracking-[0.14em] disabled:opacity-50">
           {salvando ? 'Salvando…' : 'Criar cupom'}
         </button>
-      </form>
+      </div>
 
-      <h2 className="font-serif text-2xl mt-2">Cupons criados</h2>
+      <h3 className="font-serif text-xl">Cupons criados</h3>
       {lista === null ? (
         <p className="text-sm text-muted">Carregando…</p>
       ) : lista.length === 0 ? (
@@ -252,6 +254,21 @@ export default function Cupons() {
           })}
         </ul>
       )}
+    </div>
+  )
+}
+
+/** Página antiga /admin/cupons (continua funcionando). */
+export default function Cupons() {
+  return (
+    <div className="flex flex-col gap-5 max-w-2xl">
+      <div className="flex items-center justify-between gap-3">
+        <h1 className="font-serif text-3xl">Cupons</h1>
+        <Link to="/admin/aparencia" className="text-xs underline">
+          Ir para Aparência
+        </Link>
+      </div>
+      <PainelCupons />
     </div>
   )
 }

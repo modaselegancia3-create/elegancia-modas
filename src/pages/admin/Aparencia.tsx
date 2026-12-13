@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'react'
 import Bloco, { Controles, mover } from '../../components/admin/Bloco'
 import CampoFoto from '../../components/admin/CampoFoto'
+import { PainelCupons } from './Cupons'
 import SeletorPecas, { promoPadrao, type OpcaoPromo, type PecaResumo } from '../../components/admin/SeletorPecas'
 import { useConfig } from '../../context/ConfigContext'
 import { enviarVideo, gerarCapaDeVideo, numeroBR } from '../../lib/admin'
@@ -14,7 +15,7 @@ import type { Categoria } from '../../types'
 const campo = 'border border-[#CFCAC2] bg-white px-3 py-3 text-base w-full min-w-0 max-w-full rounded-none'
 const rotulo = 'min-w-0 flex flex-col gap-1.5 text-xs tracking-[0.1em] uppercase text-muted'
 
-type BlocoId = 'avisos' | 'banners' | 'tamanho' | 'lancamentos' | 'videos' | 'maisvendidos' | 'outlet' | 'look' | 'editorial' | 'loja'
+type BlocoId = 'avisos' | 'banners' | 'tamanho' | 'lancamentos' | 'videos' | 'maisvendidos' | 'outlet' | 'look' | 'editorial' | 'cupons' | 'loja'
 
 const pctDe = (v: string | null | undefined) => (v && /^\d+$/.test(v) ? Number(v) : v === 'topo' ? 0 : v === 'baixo' ? 100 : 50)
 
@@ -703,6 +704,11 @@ export default function Aparencia() {
           Texto
           <textarea className={`${campo} min-h-[80px]`} value={c.editorial_texto ?? ''} onChange={(e) => set('editorial_texto', e.target.value)} />
         </label>
+      </Bloco>
+
+      {/* CUPONS DE DESCONTO */}
+      <Bloco titulo="Cupons de desconto" resumo="Criar, pausar e ver quantos já foram usados" aberto={aberto === 'cupons'} onAbrir={() => abrir('cupons')}>
+        <PainelCupons />
       </Bloco>
 
       {/* DADOS DA LOJA */}
