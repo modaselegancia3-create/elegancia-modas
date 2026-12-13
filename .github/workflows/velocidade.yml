@@ -1,0 +1,60 @@
+name: Teste de velocidade
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: Endereço
+        default: https://eleganciamodass.com.br
+permissions:
+  contents: write
+jobs:
+  lighthouse:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: npm i lighthouse@12 playwright@1 && npx playwright install --with-deps chromium
+      - name: Mede
+        env:
+          BASE: ${{ github.event.inputs.url }}
+        run: |
+          cat > achar.mjs <<'JS'
+          import { chromium } from 'playwright'
+          const b = await chromium.launch(); const p = await b.newPage()
+          await p.goto(process.env.BASE, { waitUntil: 'networkidle' })
+          const l = await p.$eval('a[href*="/produto/"]', (a) => a.href).catch(() => '')
+          console.log(l); await b.close()
+          JS
+          PROD=$(node achar.mjs)
+          echo "produto: $PROD"
+          CH=$(node -e "console.log(require('playwright').chromium.executablePath())")
+          mkdir out
+          for alvo in "inicio|$BASE" "produto|$PROD"; do
+            nome=${alvo%%|*}; u=${alvo#*|}
+            for modo in celular pc; do
+              extra=""; [ $modo = pc ] && extra="--preset=desktop"
+              for n in 1 2; do
+                CHROME_PATH=$CH npx lighthouse "$u" $extra --only-categories=performance,accessibility,best-practices,seo \
+                  --output=json --output-path=out/$nome-$modo-$n.json --chrome-flags="--headless=new --no-sandbox" --quiet || true
+              done
+            done
+          done
+          node -e '
+          const fs=require("fs");const r={};
+          for(const f of fs.readdirSync("out")){const j=JSON.parse(fs.readFileSync("out/"+f));const a=j.audits;
+            r[f]={url:j.finalDisplayedUrl,score:Object.fromEntries(Object.entries(j.categories).map(([k,v])=>[k,Math.round(v.score*100)])),
+            fcp:a["first-contentful-paint"].displayValue,lcp:a["largest-contentful-paint"].displayValue,tbt:a["total-blocking-time"].displayValue,
+            cls:a["cumulative-layout-shift"].displayValue,si:a["speed-index"].displayValue,ttfb:a["server-response-time"]?.displayValue,
+            peso:a["total-byte-weight"].displayValue,
+            lcpEl:a["largest-contentful-paint-element"]?.details?.items?.[0]?.items?.[0]?.node?.snippet,
+            lcpFases:a["largest-contentful-paint-element"]?.details?.items?.[1]?.items,
+            problemas:Object.values(a).filter(x=>x.score!==null&&x.score<0.9&&x.scoreDisplayMode!=="informative"&&x.scoreDisplayMode!=="notApplicable").map(x=>({id:x.id,t:x.title,v:x.displayValue,s:x.score,
+              itens:(x.details?.items||[]).slice(0,8).map(i=>({u:i.url||i.node?.snippet||i.source?.url,w:i.wastedBytes,ms:i.wastedMs,t:i.totalBytes}))})),
+            rede:(a["network-requests"]?.details?.items||[]).map(i=>[i.url.slice(0,140),i.transferSize,i.resourceType,Math.round(i.networkEndTime-i.networkRequestTime)])}}
+          fs.writeFileSync("out/resumo.json",JSON.stringify(r,null,1))'
+          rm -f out/*-[12].json.bak
+      - name: Guarda no ramo "capturas"
+        run: |
+          cd out && find . -name "*-2.json" -delete && git init -q && git checkout -q -b velocidade
+          git -c user.name=bot -c user.email=bot@local add . && git -c user.name=bot -c user.email=bot@local commit -qm velocidade
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" velocidade
