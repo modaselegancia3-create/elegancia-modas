@@ -5,6 +5,8 @@ on:
       url:
         description: Endereço
         default: https://eleganciamodass.com.br
+permissions:
+  contents: write
 jobs:
   fotos:
     runs-on: ubuntu-latest
@@ -35,5 +37,9 @@ jobs:
           await b.close()
           JS
           URL="${{ github.event.inputs.url }}" node tirar.mjs
-      - uses: actions/upload-artifact@v4
-        with: { name: capturas, path: '*.jpg' }
+      - name: Guarda as fotos no ramo "capturas"
+        run: |
+          mkdir out && mv *.jpg out/ && cd out
+          git init -q && git checkout -q -b capturas
+          git -c user.name=bot -c user.email=bot@local add . && git -c user.name=bot -c user.email=bot@local commit -qm capturas
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" capturas
