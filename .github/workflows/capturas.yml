@@ -1,0 +1,39 @@
+name: Capturas do site
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: Endereço
+        default: https://eleganciamodass.com.br
+jobs:
+  fotos:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: npm i playwright@1 && npx playwright install --with-deps chromium
+      - run: |
+          cat > tirar.mjs <<'JS'
+          import { chromium } from 'playwright'
+          const base = process.env.URL
+          const b = await chromium.launch()
+          for (const [nome, w, h] of [['pc', 1440, 900], ['pc-grande', 1920, 1080], ['celular', 390, 844]]) {
+            const p = await b.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: 1 })
+            await p.goto(base, { waitUntil: 'networkidle' })
+            await p.waitForTimeout(3000)
+            for (let y = 0; y < 15000; y += 600) { await p.mouse.wheel(0, 600); await p.waitForTimeout(150) }
+            await p.waitForTimeout(1500)
+            await p.screenshot({ path: `home-${nome}.jpg`, fullPage: true, quality: 70, type: 'jpeg' })
+            if (nome === 'pc') {
+              const link = await p.$eval('a[href*="/produto/"]', (a) => a.getAttribute('href')).catch(() => null)
+              if (link) { await p.goto(new URL(link, base).href, { waitUntil: 'networkidle' }); await p.waitForTimeout(2000); await p.screenshot({ path: 'produto-pc.jpg', fullPage: true, quality: 70, type: 'jpeg' }) }
+              await p.goto(base + '/?vitrine=outlet', { waitUntil: 'networkidle' }); await p.waitForTimeout(2000)
+              await p.screenshot({ path: 'lista-pc.jpg', fullPage: true, quality: 70, type: 'jpeg' })
+            }
+            await p.close()
+          }
+          await b.close()
+          JS
+          URL="${{ github.event.inputs.url }}" node tirar.mjs
+      - uses: actions/upload-artifact@v4
+        with: { name: capturas, path: '*.jpg' }
