@@ -10,6 +10,8 @@ export default function Banners() {
   const [atual, setAtual] = useState(0)
   const trilho = useRef<HTMLDivElement>(null)
   const pausado = useRef(false)
+  // foto em pé (retrato) no computador: mostra dividida, foto de um lado e texto do outro
+  const [retrato, setRetrato] = useState<Record<number, boolean>>({})
 
   useEffect(() => {
     buscarBanners().then(setBanners)
@@ -54,11 +56,12 @@ export default function Banners() {
             '--pos-desk': posicaoCss(b.posicao),
           } as CSSProperties
           const interno = b.link && !/^https?:/i.test(b.link)
+          const dividido = !!retrato[i]
           return (
             <div
               key={b.id ?? i}
               className="relative shrink-0 w-full snap-center aspect-[4/5] md:aspect-auto md:h-[80vh] md:min-h-[480px] overflow-hidden"
-              style={{ background: claro ? '#1B1A18' : '#EDEAE6' }}
+              style={{ background: dividido ? '#F4F1EC' : claro ? '#1B1A18' : '#EDEAE6' }}
               aria-roledescription="slide"
               aria-label={`${i + 1} de ${qtd}`}
             >
@@ -68,14 +71,35 @@ export default function Banners() {
                   <img
                     src={(b.foto_url || b.foto_mobile_url) as string}
                     alt={b.titulo ?? ''}
-                    className="absolute inset-0 w-full h-full object-cover capa-foto"
+                    className={`absolute inset-0 w-full h-full object-cover capa-foto ${dividido ? 'md:left-auto md:w-[50%]' : ''}`}
                     style={estilo}
                     loading={i === 0 ? 'eager' : 'lazy'}
                     {...(i === 0 ? { fetchpriority: 'high' } : {})}
+                    onLoad={(e) => {
+                      const im = e.currentTarget
+                      const ehRetrato = im.naturalHeight > im.naturalWidth * 1.05
+                      setRetrato((r) => (r[i] === ehRetrato ? r : { ...r, [i]: ehRetrato }))
+                    }}
                   />
                 </picture>
               )}
-              <div className={`absolute inset-x-0 bottom-12 flex flex-col items-center gap-3 text-center px-4 ${claro ? 'text-white' : 'text-ink'}`}>
+              {dividido && (
+                <div className="hidden md:flex absolute inset-y-0 left-0 w-[50%] flex-col items-center justify-center gap-6 text-center px-12 text-ink">
+                  <img src="/logo.png" alt="" className="w-16 h-16" />
+                  <span className="font-serif text-[clamp(44px,5vw,84px)] leading-none tracking-[0.12em]">{b.titulo || config.capa_titulo || 'ELEGÂNCIA'}</span>
+                  <span className="w-12 h-px bg-gold" aria-hidden="true" />
+                  {(b.subtitulo || config.sobre_texto) && <span className="max-w-md text-base leading-relaxed text-muted">{b.subtitulo || config.sobre_texto}</span>}
+                  <a
+                    href={b.link || '#vitrine'}
+                    target={interno || !b.link ? undefined : '_blank'}
+                    rel="noreferrer"
+                    className="bg-ink text-white text-[11px] tracking-[0.3em] uppercase px-8 min-h-[52px] inline-flex items-center hover:bg-[#3A3733] transition-colors"
+                  >
+                    {b.botao_texto || 'Ver coleção'}
+                  </a>
+                </div>
+              )}
+              <div className={`absolute inset-x-0 bottom-12 flex flex-col items-center gap-3 text-center px-4 ${claro ? 'text-white' : 'text-ink'} ${dividido ? 'md:hidden' : ''}`}>
                 {b.titulo && <span className="font-serif text-[clamp(40px,11vw,96px)] leading-none tracking-[0.1em]">{b.titulo}</span>}
                 {b.subtitulo && <span className="text-sm md:text-base tracking-[0.08em]">{b.subtitulo}</span>}
                 {b.botao_texto && (

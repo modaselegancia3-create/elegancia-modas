@@ -166,6 +166,8 @@ export default function Inicio() {
   return (
     <>
       <Banners />
+      <Vantagens parcelas={config.parcelas_sem_juros} />
+      <div id="vitrine" className="scroll-mt-28" />
       {filtroTamanho}
 
       {erro && <p className="max-w-6xl mx-auto px-4 pt-8 text-sm text-[#A3361F]">{erro}</p>}
@@ -207,6 +209,33 @@ export default function Inicio() {
         </section>
       )}
     </>
+  )
+}
+
+/** Faixa de vantagens embaixo da capa (só no computador, onde sobra espaço). */
+function Vantagens({ parcelas }: { parcelas: number }) {
+  const itens = [
+    { t: 'Enviamos para todo o Brasil', d: 'Correios PAC e SEDEX', i: 'M3 7h11v9H3zM14 10h4l3 3v3h-7M7 19a2 2 0 100-4 2 2 0 000 4zM17 19a2 2 0 100-4 2 2 0 000 4z' },
+    { t: `Até ${parcelas}x sem juros`, d: 'No cartão de crédito', i: 'M3 6h18v12H3zM3 10h18M7 15h3' },
+    { t: 'Pix com aprovação na hora', d: 'Pague direto no site', i: 'M12 3l9 9-9 9-9-9zM8 12h8' },
+    { t: 'Trocas em até 7 dias', d: 'Após o recebimento', i: 'M4 12a8 8 0 0114-5l2 2M20 12a8 8 0 01-14 5l-2-2M20 4v5h-5M4 20v-5h5' },
+  ]
+  return (
+    <section className="hidden md:block border-b border-line bg-white">
+      <ul className="max-w-6xl mx-auto px-4 grid grid-cols-4 divide-x divide-line">
+        {itens.map((x) => (
+          <li key={x.t} className="flex items-center justify-center gap-3 py-6 px-3">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.3} strokeLinecap="round" strokeLinejoin="round" className="text-gold shrink-0" aria-hidden="true">
+              <path d={x.i} />
+            </svg>
+            <span className="flex flex-col leading-tight">
+              <span className="text-sm">{x.t}</span>
+              <span className="text-xs text-muted mt-0.5">{x.d}</span>
+            </span>
+          </li>
+        ))}
+      </ul>
+    </section>
   )
 }
 

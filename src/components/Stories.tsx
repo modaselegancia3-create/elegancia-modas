@@ -49,21 +49,22 @@ export function VideosVitrine({ videos, titulo }: { videos: VideoComProduto[]; t
 
   if (!videos.length) return null
   return (
-    <section className="mt-14">
-      {titulo && <h2 className="text-xl md:text-2xl font-semibold text-center px-4 mb-5">{titulo}</h2>}
+    <section className="mt-14 md:mt-20 md:bg-[#F4F1EC] md:py-14">
+      {titulo && <h2 className="text-xl md:text-3xl font-semibold md:font-light text-center px-4 mb-5 md:mb-8">{titulo}</h2>}
       <div
         ref={trilho}
         onScroll={aoRolar}
-        className="flex items-center gap-3 overflow-x-auto snap-x snap-mandatory sem-barra px-[19vw] md:px-[calc(50%-150px)]"
+        className="flex items-center gap-3 overflow-x-auto snap-x snap-mandatory sem-barra px-[19vw] md:px-6 md:gap-5"
       >
         {videos.map((v, i) => (
           <button
             key={v.id ?? i}
             type="button"
             onClick={() => setAberto(i)}
+            onMouseEnter={() => setAtivo(i)}
             aria-label={`Assistir vídeo${v.produto ? ` de ${v.produto.nome}` : ''}`}
-            className={`relative shrink-0 snap-center w-[62vw] max-w-[300px] aspect-[9/16] overflow-hidden rounded-xl bg-[#EDEAE6] text-left transition-transform duration-300 ${
-              i === ativo ? 'scale-100' : 'scale-[0.86] opacity-80'
+            className={`relative shrink-0 snap-center w-[62vw] max-w-[300px] md:w-[250px] md:first:ml-auto md:last:mr-auto aspect-[9/16] overflow-hidden rounded-xl bg-[#EDEAE6] text-left transition-transform duration-300 ${
+              i === ativo ? 'scale-100' : 'scale-[0.86] opacity-80 md:scale-100 md:opacity-100'
             }`}
           >
             <VideoCartao url={v.video_url} capa={v.capa_url} tocando={i === ativo && visivel} />
