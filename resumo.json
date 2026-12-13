@@ -1,0 +1,4646 @@
+{
+ "inicio-celular-1.json": {
+  "url": "https://eleganciamodass.com.br/",
+  "score": {
+   "performance": 78,
+   "accessibility": 92,
+   "best-practices": 96,
+   "seo": 92
+  },
+  "fcp": "3.1 s",
+  "lcp": "4.4 s",
+  "tbt": "20 ms",
+  "cls": "0",
+  "si": "3.1 s",
+  "ttfb": "Root document took 160 ms",
+  "peso": "Total size was 3,190 KiB",
+  "lcpEl": "<img src=\"/midia/produtos/site/1795102011872-zca344.jpg\" alt=\"\" class=\"absolute inset-0 w-full h-full object-cover capa-foto\" loading=\"eager\" fetchpriority=\"high\" style=\"--pos-mobile: center 9%; --pos-desk: center 15%;\">",
+  "lcpFases": [
+   {
+    "phase": "TTFB",
+    "timing": 482.453,
+    "percent": "11%"
+   },
+   {
+    "phase": "Load Delay",
+    "timing": 2259.548930570276,
+    "percent": "51%"
+   },
+   {
+    "phase": "Load Time",
+    "timing": 414.56039337987477,
+    "percent": "9%"
+   },
+   {
+    "phase": "Render Delay",
+    "timing": 1281.99367604985,
+    "percent": "29%"
+   }
+  ],
+  "problemas": [
+   {
+    "id": "first-contentful-paint",
+    "t": "First Contentful Paint",
+    "v": "3.1 s",
+    "s": 0.45,
+    "itens": []
+   },
+   {
+    "id": "largest-contentful-paint",
+    "t": "Largest Contentful Paint",
+    "v": "4.4 s",
+    "s": 0.38,
+    "itens": []
+   },
+   {
+    "id": "interactive",
+    "t": "Time to Interactive",
+    "v": "6.0 s",
+    "s": 0.65,
+    "itens": []
+   },
+   {
+    "id": "largest-contentful-paint-element",
+    "t": "Largest Contentful Paint element",
+    "v": "4,440 ms",
+    "s": 0,
+    "itens": [
+     {},
+     {}
+    ]
+   },
+   {
+    "id": "aria-prohibited-attr",
+    "t": "Elements use prohibited ARIA attributes",
+    "s": 0,
+    "itens": [
+     {
+      "u": "<div class=\"relative shrink-0 w-full snap-center aspect-[4/5] md:aspect-auto md:h-[80v…\" aria-roledescription=\"slide\" aria-label=\"1 de 2\" style=\"background: rgb(27, 26, 24);\">"
+     },
+     {
+      "u": "<div class=\"relative shrink-0 w-full snap-center aspect-[4/5] md:aspect-auto md:h-[80v…\" aria-roledescription=\"slide\" aria-label=\"2 de 2\" style=\"background: rgb(237, 234, 230);\">"
+     }
+    ]
+   },
+   {
+    "id": "color-contrast",
+    "t": "Background and foreground colors do not have a sufficient contrast ratio.",
+    "s": 0,
+    "itens": [
+     {
+      "u": "<a class=\"text-[#6F675C] underline min-h-[36px] inline-flex items-center mt-1\" href=\"/admin\">"
+     }
+    ]
+   },
+   {
+    "id": "label-content-name-mismatch",
+    "t": "Elements with visible text labels do not have matching accessible names.",
+    "s": 0,
+    "itens": [
+     {
+      "u": "<button type=\"button\" aria-label=\"Abertura da loja. Toque para pular\" class=\"abertura \">"
+     },
+     {
+      "u": "<a aria-label=\"Elegância Modas — página inicial\" class=\"flex items-center justify-center gap-2 min-w-0\" href=\"/\">"
+     },
+     {
+      "u": "<button type=\"button\" aria-label=\"Assistir vídeo\" class=\"relative shrink-0 snap-center w-[62vw] max-w-[300px] aspect-[9/16] overflo…\">"
+     },
+     {
+      "u": "<button type=\"button\" aria-label=\"Assistir vídeo\" class=\"relative shrink-0 snap-center w-[62vw] max-w-[300px] aspect-[9/16] overflo…\">"
+     }
+    ]
+   },
+   {
+    "id": "uses-long-cache-ttl",
+    "t": "Serve static assets with an efficient cache policy",
+    "v": "1 resource found",
+    "s": 0.5,
+    "itens": [
+     {
+      "u": "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+      "w": 4189.6,
+      "t": 10474
+     }
+    ]
+   },
+   {
+    "id": "total-byte-weight",
+    "t": "Avoid enormous network payloads",
+    "v": "Total size was 3,190 KiB",
+    "s": 0.5,
+    "itens": [
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/vestido-2/1795093236505-e04bu2.jpg",
+      "t": 423648
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/calca-blusa-2/1795093811311-z711br.jpg",
+      "t": 409710
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/vestido/1795093147691-g5o6s2.jpg",
+      "t": 378386
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/vestido-3/1795093459337-jk10od.jpg",
+      "t": 360775
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/vestido-vermelho/1795093388017-kn48vu.jpg",
+      "t": 285359
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/calca-blusa/1795093611708-jydoid.jpg",
+      "t": 282238
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/calca-blusa-bolsa/1795093867914-7cb9b4.jpg",
+      "t": 272156
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/site/1795103748420-ebczje.jpg",
+      "t": 211265
+     }
+    ]
+   },
+   {
+    "id": "render-blocking-resources",
+    "t": "Eliminate render-blocking resources",
+    "v": "Est savings of 160 ms",
+    "s": 0,
+    "itens": [
+     {
+      "u": "https://eleganciamodass.com.br/assets/main-DuFk4J2K.css",
+      "ms": 358,
+      "t": 8048
+     }
+    ]
+   },
+   {
+    "id": "unused-javascript",
+    "t": "Reduce unused JavaScript",
+    "v": "Est savings of 74 KiB",
+    "s": 0,
+    "itens": [
+     {
+      "u": "https://eleganciamodass.com.br/assets/main-cXvnE5Tj.js",
+      "w": 76004,
+      "t": 129589
+     }
+    ]
+   },
+   {
+    "id": "modern-image-formats",
+    "t": "Serve images in next-gen formats",
+    "v": "Est savings of 1,881 KiB",
+    "s": 0,
+    "itens": [
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/vestido-2/1795093236505-e04bu2.jpg",
+      "w": 284239.45,
+      "t": 423129
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/calca-blusa-2/1795093811311-z711br.jpg",
+      "w": 265913.75,
+      "t": 409165
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/vestido/1795093147691-g5o6s2.jpg",
+      "w": 256954.1,
+      "t": 377856
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/vestido-3/1795093459337-jk10od.jpg",
+      "w": 242869.85,
+      "t": 360256
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/vestido-vermelho/1795093388017-kn48vu.jpg",
+      "w": 193112.95,
+      "t": 284847
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/calca-blusa/1795093611708-jydoid.jpg",
+      "w": 191744.8,
+      "t": 281733
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/calca-blusa-bolsa/1795093867914-7cb9b4.jpg",
+      "w": 184401.05,
+      "t": 271639
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/site/1795103748420-ebczje.jpg",
+      "w": 144561.25,
+      "t": 210763
+     }
+    ]
+   },
+   {
+    "id": "uses-optimized-images",
+    "t": "Efficiently encode images",
+    "v": "Est savings of 521 KiB",
+    "s": 0,
+    "itens": [
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/calca-blusa-2/1795093811311-z711br.jpg",
+      "w": 74688,
+      "t": 409165
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/vestido-2/1795093236505-e04bu2.jpg",
+      "w": 71798,
+      "t": 423129
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/vestido-3/1795093459337-jk10od.jpg",
+      "w": 68161,
+      "t": 360256
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/vestido/1795093147691-g5o6s2.jpg",
+      "w": 63730,
+      "t": 377856
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/calca-blusa/1795093611708-jydoid.jpg",
+      "w": 56465,
+      "t": 281733
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/vestido-vermelho/1795093388017-kn48vu.jpg",
+      "w": 56362,
+      "t": 284847
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/calca-blusa-bolsa/1795093867914-7cb9b4.jpg",
+      "w": 54252,
+      "t": 271639
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/site/1795103748420-ebczje.jpg",
+      "w": 46708,
+      "t": 210763
+     }
+    ]
+   },
+   {
+    "id": "uses-responsive-images",
+    "t": "Properly size images",
+    "v": "Est savings of 2,500 KiB",
+    "s": 0,
+    "itens": [
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/vestido-2/1795093236505-e04bu2.jpg",
+      "w": 396157,
+      "t": 423129
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/calca-blusa-2/1795093811311-z711br.jpg",
+      "w": 383084,
+      "t": 409165
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/vestido/1795093147691-g5o6s2.jpg",
+      "w": 353770,
+      "t": 377856
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/vestido-3/1795093459337-jk10od.jpg",
+      "w": 337292,
+      "t": 360256
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/vestido-vermelho/1795093388017-kn48vu.jpg",
+      "w": 266690,
+      "t": 284847
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/calca-blusa/1795093611708-jydoid.jpg",
+      "w": 263774,
+      "t": 281733
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/calca-blusa-bolsa/1795093867914-7cb9b4.jpg",
+      "w": 254324,
+      "t": 271639
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/site/1795103748420-ebczje.jpg",
+      "w": 130290,
+      "t": 210763
+     }
+    ]
+   },
+   {
+    "id": "legacy-javascript",
+    "t": "Avoid serving legacy JavaScript to modern browsers",
+    "v": "Est savings of 10 KiB",
+    "s": 0.5,
+    "itens": [
+     {
+      "u": "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+      "w": 10410,
+      "t": 0
+     }
+    ]
+   },
+   {
+    "id": "font-size",
+    "t": "Document doesn't use legible font sizes",
+    "v": "57.79% legible text",
+    "s": 0,
+    "itens": [
+     {
+      "u": "https://eleganciamodass.com.br/assets/main-DuFk4J2K.css"
+     },
+     {
+      "u": "https://eleganciamodass.com.br/assets/main-DuFk4J2K.css"
+     },
+     {
+      "u": "https://eleganciamodass.com.br/assets/main-DuFk4J2K.css"
+     },
+     {
+      "u": "https://eleganciamodass.com.br/assets/main-DuFk4J2K.css"
+     },
+     {
+      "u": "https://eleganciamodass.com.br/assets/main-DuFk4J2K.css"
+     },
+     {},
+     {}
+    ]
+   },
+   {
+    "id": "robots-txt",
+    "t": "robots.txt is not valid",
+    "v": "29 errors found",
+    "s": 0,
+    "itens": [
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {}
+    ]
+   },
+   {
+    "id": "cache-insight",
+    "t": "Use efficient cache lifetimes",
+    "v": "Est savings of 4 KiB",
+    "s": 0,
+    "itens": [
+     {
+      "u": "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+      "w": 4189.6,
+      "t": 10474
+     }
+    ]
+   },
+   {
+    "id": "image-delivery-insight",
+    "t": "Improve image delivery",
+    "v": "Est savings of 400 KiB",
+    "s": 0,
+    "itens": [
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/site/1795103748420-ebczje.jpg",
+      "w": 172913,
+      "t": 210763
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/site/1795102011872-zca344.jpg",
+      "w": 152934,
+      "t": 199494
+     },
+     {
+      "u": "https://eleganciamodass.com.br/videos/1795091993452-5nmch9.jpg",
+      "w": 37272,
+      "t": 42639
+     },
+     {
+      "u": "https://eleganciamodass.com.br/videos/1795092168520-nhq32t.jpg",
+      "w": 35253,
+      "t": 40329
+     },
+     {
+      "u": "https://eleganciamodass.com.br/logo.png",
+      "w": 11057,
+      "t": 12840
+     }
+    ]
+   },
+   {
+    "id": "network-dependency-tree-insight",
+    "t": "Network dependency tree",
+    "s": 0,
+    "itens": [
+     {},
+     {},
+     {}
+    ]
+   },
+   {
+    "id": "render-blocking-insight",
+    "t": "Render blocking requests",
+    "v": "Est savings of 170 ms",
+    "s": 0,
+    "itens": [
+     {
+      "u": "https://eleganciamodass.com.br/assets/main-DuFk4J2K.css",
+      "ms": 195,
+      "t": 8048
+     }
+    ]
+   }
+  ],
+  "rede": [
+   [
+    "https://eleganciamodass.com.br/",
+    2875,
+    "Document",
+    278
+   ],
+   [
+    "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap",
+    1316,
+    "Stylesheet",
+    55
+   ],
+   [
+    "https://eleganciamodass.com.br/assets/main-cXvnE5Tj.js",
+    130145,
+    "Script",
+    84
+   ],
+   [
+    "https://eleganciamodass.com.br/assets/main-DuFk4J2K.css",
+    8048,
+    "Stylesheet",
+    67
+   ],
+   [
+    "https://eleganciamodass.com.br/midia/produtos/site/1795102011872-zca344.jpg",
+    200003,
+    "Image",
+    46
+   ],
+   [
+    "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+    10474,
+    "Script",
+    45
+   ],
+   [
+    "https://eleganciamodass.com.br/manifest.webmanifest",
+    859,
+    "Manifest",
+    108
+   ],
+   [
+    "https://eleganciamodass.com.br/logo.png",
+    13359,
+    "Image",
+    55
+   ],
+   [
+    "https://eleganciamodass.com.br/cdn-cgi/rum?",
+    458,
+    "XHR",
+    43
+   ],
+   [
+    "https://fonts.gstatic.com/s/jost/v20/92zatBhPNqw73oTd4jQmfxI.woff2",
+    26617,
+    "Font",
+    22
+   ],
+   [
+    "https://fonts.gstatic.com/s/cormorantgaramond/v21/co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtKky2F7g.woff2",
+    37808,
+    "Font",
+    17
+   ],
+   [
+    "https://zedphahdotsknjkmnnos.supabase.co/rest/v1/avisos?select=*&order=ordem.asc&ativo=eq.true",
+    0,
+    "Preflight",
+    29
+   ],
+   [
+    "https://zedphahdotsknjkmnnos.supabase.co/rest/v1/categorias?select=id%2Cnome%2Cslug%2Cordem&ativo=eq.true&order=ordem.asc",
+    0,
+    "Preflight",
+    25
+   ],
+   [
+    "https://zedphahdotsknjkmnnos.supabase.co/rest/v1/produtos?select=id%2Cnome%2Cslug%2Cdescricao%2Cpreco%2Cpreco_promocional%2Cpromo_inicio%2Cp",
+    0,
+    "Preflight",
+    26
+   ],
+   [
+    "https://zedphahdotsknjkmnnos.supabase.co/rest/v1/avisos?select=*&order=ordem.asc&ativo=eq.true",
+    1069,
+    "Fetch",
+    55
+   ],
+   [
+    "https://zedphahdotsknjkmnnos.supabase.co/rest/v1/categorias?select=id%2Cnome%2Cslug%2Cordem&ativo=eq.true&order=ordem.asc",
+    1139,
+    "Fetch",
+    53
+   ],
+   [
+    "https://zedphahdotsknjkmnnos.supabase.co/rest/v1/produtos?select=id%2Cnome%2Cslug%2Cdescricao%2Cpreco%2Cpreco_promocional%2Cpromo_inicio%2Cp",
+    2837,
+    "Fetch",
+    62
+   ],
+   [
+    "https://zedphahdotsknjkmnnos.supabase.co/rest/v1/banners?select=*&order=ordem.asc&ativo=eq.true",
+    1136,
+    "Fetch",
+    51
+   ],
+   [
+    "https://zedphahdotsknjkmnnos.supabase.co/rest/v1/videos?select=*&order=ordem.asc&ativo=eq.true",
+    1070,
+    "Fetch",
+    50
+   ],
+   [
+    "https://zedphahdotsknjkmnnos.supabase.co/rest/v1/configuracoes?select=*&id=eq.1",
+    1922,
+    "Fetch",
+    72
+   ],
+   [
+    "https://eleganciamodass.com.br/favicon.png",
+    8567,
+    "Other",
+    85
+   ],
+   [
+    "https://zedphahdotsknjkmnnos.supabase.co/rest/v1/banners?select=*&order=ordem.asc&ativo=eq.true",
+    0,
+    "Preflight",
+    28
+   ],
+   [
+    "https://zedphahdotsknjkmnnos.supabase.co/rest/v1/videos?select=*&order=ordem.asc&ativo=eq.true",
+    0,
+    "Preflight",
+    24
+   ],
+   [
+    "https://zedphahdotsknjkmnnos.supabase.co/rest/v1/configuracoes?select=*&id=eq.1",
+    0,
+    "Preflight",
+    23
+   ],
+   [
+    "https://eleganciamodass.com.br/midia/produtos/site/1795103748420-ebczje.jpg",
+    211265,
+    "Image",
+    37
+   ],
+   [
+    "https://eleganciamodass.com.br/icon-192.png",
+    31384,
+    "Other",
+    115
+   ],
+   [
+    "https://eleganciamodass.com.br/videos/1795091993452-5nmch9.jpg",
+    43164,
+    "Image",
+    75
+   ],
+   [
+    "https://eleganciamodass.com.br/videos/1795092168520-nhq32t.jpg",
+    40853,
+    "Image",
+    33
+   ],
+   [
+    "https://eleganciamodass.com.br/midia/produtos/calca-blusa/1795093611708-jydoid.jpg",
+    282238,
+    "Image",
+    49
+   ],
+   [
+    "https://eleganciamodass.com.br/midia/produtos/calca-blusa-2/1795093811311-z711br.jpg",
+    409710,
+    "Image",
+    36
+   ],
+   [
+    "https://eleganciamodass.com.br/midia/produtos/calca-blusa-bolsa/1795093867914-7cb9b4.jpg",
+    272156,
+    "Image",
+    35
+   ],
+   [
+    "https://eleganciamodass.com.br/midia/produtos/vestido/1795093147691-g5o6s2.jpg",
+    378386,
+    "Image",
+    36
+   ],
+   [
+    "https://eleganciamodass.com.br/midia/produtos/vestido-3/1795093459337-jk10od.jpg",
+    360775,
+    "Image",
+    26
+   ],
+   [
+    "https://eleganciamodass.com.br/midia/produtos/vestido-vermelho/1795093388017-kn48vu.jpg",
+    285359,
+    "Image",
+    51
+   ],
+   [
+    "https://eleganciamodass.com.br/midia/produtos/vestido-2/1795093236505-e04bu2.jpg",
+    423648,
+    "Image",
+    86
+   ],
+   [
+    "https://eleganciamodass.com.br/videos/1795091993452-5nmch9.mp4",
+    76643,
+    "Media",
+    60
+   ],
+   [
+    "https://eleganciamodass.com.br/videos/1795091993452-5nmch9.mp4",
+    499,
+    "Media",
+    61
+   ],
+   [
+    "https://eleganciamodass.com.br/videos/1795091993452-5nmch9.mp4",
+    499,
+    "Media",
+    36
+   ],
+   [
+    "https://eleganciamodass.com.br/videos/1795091993452-5nmch9.mp4",
+    498,
+    "Media",
+    28
+   ]
+  ]
+ },
+ "inicio-celular-2.json": {
+  "url": "https://eleganciamodass.com.br/",
+  "score": {
+   "performance": 84,
+   "accessibility": 92,
+   "best-practices": 96,
+   "seo": 92
+  },
+  "fcp": "2.6 s",
+  "lcp": "3.9 s",
+  "tbt": "20 ms",
+  "cls": "0.044",
+  "si": "2.6 s",
+  "ttfb": "Root document took 40 ms",
+  "peso": "Total size was 3,352 KiB",
+  "lcpEl": "<img src=\"/midia/produtos/site/1795102011872-zca344.jpg\" alt=\"\" class=\"absolute inset-0 w-full h-full object-cover capa-foto\" loading=\"eager\" fetchpriority=\"high\" style=\"--pos-mobile: center 9%; --pos-desk: center 15%;\">",
+  "lcpFases": [
+   {
+    "phase": "TTFB",
+    "timing": 475.873,
+    "percent": "12%"
+   },
+   {
+    "phase": "Load Delay",
+    "timing": 1633.6267953785114,
+    "percent": "42%"
+   },
+   {
+    "phase": "Load Time",
+    "timing": 503.0469637677811,
+    "percent": "13%"
+   },
+   {
+    "phase": "Render Delay",
+    "timing": 1299.2832408537074,
+    "percent": "33%"
+   }
+  ],
+  "problemas": [
+   {
+    "id": "first-contentful-paint",
+    "t": "First Contentful Paint",
+    "v": "2.6 s",
+    "s": 0.63,
+    "itens": []
+   },
+   {
+    "id": "largest-contentful-paint",
+    "t": "Largest Contentful Paint",
+    "v": "3.9 s",
+    "s": 0.52,
+    "itens": []
+   },
+   {
+    "id": "interactive",
+    "t": "Time to Interactive",
+    "v": "5.5 s",
+    "s": 0.7,
+    "itens": []
+   },
+   {
+    "id": "largest-contentful-paint-element",
+    "t": "Largest Contentful Paint element",
+    "v": "3,910 ms",
+    "s": 0,
+    "itens": [
+     {},
+     {}
+    ]
+   },
+   {
+    "id": "aria-prohibited-attr",
+    "t": "Elements use prohibited ARIA attributes",
+    "s": 0,
+    "itens": [
+     {
+      "u": "<div class=\"relative shrink-0 w-full snap-center aspect-[4/5] md:aspect-auto md:h-[80v…\" aria-roledescription=\"slide\" aria-label=\"1 de 2\" style=\"background: rgb(27, 26, 24);\">"
+     },
+     {
+      "u": "<div class=\"relative shrink-0 w-full snap-center aspect-[4/5] md:aspect-auto md:h-[80v…\" aria-roledescription=\"slide\" aria-label=\"2 de 2\" style=\"background: rgb(237, 234, 230);\">"
+     }
+    ]
+   },
+   {
+    "id": "color-contrast",
+    "t": "Background and foreground colors do not have a sufficient contrast ratio.",
+    "s": 0,
+    "itens": [
+     {
+      "u": "<a class=\"text-[#6F675C] underline min-h-[36px] inline-flex items-center mt-1\" href=\"/admin\">"
+     }
+    ]
+   },
+   {
+    "id": "label-content-name-mismatch",
+    "t": "Elements with visible text labels do not have matching accessible names.",
+    "s": 0,
+    "itens": [
+     {
+      "u": "<button type=\"button\" aria-label=\"Abertura da loja. Toque para pular\" class=\"abertura \">"
+     },
+     {
+      "u": "<a aria-label=\"Elegância Modas — página inicial\" class=\"flex items-center justify-center gap-2 min-w-0\" href=\"/\">"
+     },
+     {
+      "u": "<button type=\"button\" aria-label=\"Assistir vídeo\" class=\"relative shrink-0 snap-center w-[62vw] max-w-[300px] aspect-[9/16] overflo…\">"
+     },
+     {
+      "u": "<button type=\"button\" aria-label=\"Assistir vídeo\" class=\"relative shrink-0 snap-center w-[62vw] max-w-[300px] aspect-[9/16] overflo…\">"
+     }
+    ]
+   },
+   {
+    "id": "uses-long-cache-ttl",
+    "t": "Serve static assets with an efficient cache policy",
+    "v": "1 resource found",
+    "s": 0.5,
+    "itens": [
+     {
+      "u": "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+      "w": 4189.6,
+      "t": 10474
+     }
+    ]
+   },
+   {
+    "id": "total-byte-weight",
+    "t": "Avoid enormous network payloads",
+    "v": "Total size was 3,352 KiB",
+    "s": 0.5,
+    "itens": [
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/vestido-2/1795093236505-e04bu2.jpg",
+      "t": 423675
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/calca-blusa-2/1795093811311-z711br.jpg",
+      "t": 409702
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/vestido/1795093147691-g5o6s2.jpg",
+      "t": 378370
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/vestido-3/1795093459337-jk10od.jpg",
+      "t": 360798
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/vestido-vermelho/1795093388017-kn48vu.jpg",
+      "t": 285385
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/calca-blusa/1795093611708-jydoid.jpg",
+      "t": 282254
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/calca-blusa-bolsa/1795093867914-7cb9b4.jpg",
+      "t": 272156
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/site/1795103748420-ebczje.jpg",
+      "t": 211266
+     }
+    ]
+   },
+   {
+    "id": "render-blocking-resources",
+    "t": "Eliminate render-blocking resources",
+    "v": "Est savings of 0 ms",
+    "s": 0.5,
+    "itens": [
+     {
+      "u": "https://eleganciamodass.com.br/assets/main-DuFk4J2K.css",
+      "ms": 350,
+      "t": 8048
+     }
+    ]
+   },
+   {
+    "id": "unused-javascript",
+    "t": "Reduce unused JavaScript",
+    "v": "Est savings of 74 KiB",
+    "s": 0,
+    "itens": [
+     {
+      "u": "https://eleganciamodass.com.br/assets/main-cXvnE5Tj.js",
+      "w": 76006,
+      "t": 129592
+     }
+    ]
+   },
+   {
+    "id": "modern-image-formats",
+    "t": "Serve images in next-gen formats",
+    "v": "Est savings of 1,881 KiB",
+    "s": 0,
+    "itens": [
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/vestido-2/1795093236505-e04bu2.jpg",
+      "w": 284239.45,
+      "t": 423129
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/calca-blusa-2/1795093811311-z711br.jpg",
+      "w": 265913.75,
+      "t": 409165
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/vestido/1795093147691-g5o6s2.jpg",
+      "w": 256954.1,
+      "t": 377856
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/vestido-3/1795093459337-jk10od.jpg",
+      "w": 242869.85,
+      "t": 360256
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/vestido-vermelho/1795093388017-kn48vu.jpg",
+      "w": 193112.95,
+      "t": 284847
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/calca-blusa/1795093611708-jydoid.jpg",
+      "w": 191744.8,
+      "t": 281733
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/calca-blusa-bolsa/1795093867914-7cb9b4.jpg",
+      "w": 184401.05,
+      "t": 271639
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/site/1795103748420-ebczje.jpg",
+      "w": 144561.25,
+      "t": 210763
+     }
+    ]
+   },
+   {
+    "id": "uses-optimized-images",
+    "t": "Efficiently encode images",
+    "v": "Est savings of 521 KiB",
+    "s": 0,
+    "itens": [
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/calca-blusa-2/1795093811311-z711br.jpg",
+      "w": 74688,
+      "t": 409165
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/vestido-2/1795093236505-e04bu2.jpg",
+      "w": 71798,
+      "t": 423129
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/vestido-3/1795093459337-jk10od.jpg",
+      "w": 68161,
+      "t": 360256
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/vestido/1795093147691-g5o6s2.jpg",
+      "w": 63730,
+      "t": 377856
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/calca-blusa/1795093611708-jydoid.jpg",
+      "w": 56465,
+      "t": 281733
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/vestido-vermelho/1795093388017-kn48vu.jpg",
+      "w": 56362,
+      "t": 284847
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/calca-blusa-bolsa/1795093867914-7cb9b4.jpg",
+      "w": 54252,
+      "t": 271639
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/site/1795103748420-ebczje.jpg",
+      "w": 46708,
+      "t": 210763
+     }
+    ]
+   },
+   {
+    "id": "uses-responsive-images",
+    "t": "Properly size images",
+    "v": "Est savings of 2,500 KiB",
+    "s": 0,
+    "itens": [
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/vestido-2/1795093236505-e04bu2.jpg",
+      "w": 396157,
+      "t": 423129
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/calca-blusa-2/1795093811311-z711br.jpg",
+      "w": 383084,
+      "t": 409165
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/vestido/1795093147691-g5o6s2.jpg",
+      "w": 353770,
+      "t": 377856
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/vestido-3/1795093459337-jk10od.jpg",
+      "w": 337292,
+      "t": 360256
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/vestido-vermelho/1795093388017-kn48vu.jpg",
+      "w": 266690,
+      "t": 284847
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/calca-blusa/1795093611708-jydoid.jpg",
+      "w": 263774,
+      "t": 281733
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/calca-blusa-bolsa/1795093867914-7cb9b4.jpg",
+      "w": 254324,
+      "t": 271639
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/site/1795103748420-ebczje.jpg",
+      "w": 130290,
+      "t": 210763
+     }
+    ]
+   },
+   {
+    "id": "legacy-javascript",
+    "t": "Avoid serving legacy JavaScript to modern browsers",
+    "v": "Est savings of 10 KiB",
+    "s": 0.5,
+    "itens": [
+     {
+      "u": "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+      "w": 10410,
+      "t": 0
+     }
+    ]
+   },
+   {
+    "id": "font-size",
+    "t": "Document doesn't use legible font sizes",
+    "v": "57.79% legible text",
+    "s": 0,
+    "itens": [
+     {
+      "u": "https://eleganciamodass.com.br/assets/main-DuFk4J2K.css"
+     },
+     {
+      "u": "https://eleganciamodass.com.br/assets/main-DuFk4J2K.css"
+     },
+     {
+      "u": "https://eleganciamodass.com.br/assets/main-DuFk4J2K.css"
+     },
+     {
+      "u": "https://eleganciamodass.com.br/assets/main-DuFk4J2K.css"
+     },
+     {
+      "u": "https://eleganciamodass.com.br/assets/main-DuFk4J2K.css"
+     },
+     {},
+     {}
+    ]
+   },
+   {
+    "id": "robots-txt",
+    "t": "robots.txt is not valid",
+    "v": "29 errors found",
+    "s": 0,
+    "itens": [
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {}
+    ]
+   },
+   {
+    "id": "cache-insight",
+    "t": "Use efficient cache lifetimes",
+    "v": "Est savings of 4 KiB",
+    "s": 0.5,
+    "itens": [
+     {
+      "u": "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+      "w": 4189.6,
+      "t": 10474
+     }
+    ]
+   },
+   {
+    "id": "image-delivery-insight",
+    "t": "Improve image delivery",
+    "v": "Est savings of 400 KiB",
+    "s": 0,
+    "itens": [
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/site/1795103748420-ebczje.jpg",
+      "w": 172913,
+      "t": 210763
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/site/1795102011872-zca344.jpg",
+      "w": 152934,
+      "t": 199494
+     },
+     {
+      "u": "https://eleganciamodass.com.br/videos/1795091993452-5nmch9.jpg",
+      "w": 37272,
+      "t": 42639
+     },
+     {
+      "u": "https://eleganciamodass.com.br/videos/1795092168520-nhq32t.jpg",
+      "w": 35253,
+      "t": 40329
+     },
+     {
+      "u": "https://eleganciamodass.com.br/logo.png",
+      "w": 11057,
+      "t": 12840
+     }
+    ]
+   },
+   {
+    "id": "network-dependency-tree-insight",
+    "t": "Network dependency tree",
+    "s": 0,
+    "itens": [
+     {},
+     {},
+     {}
+    ]
+   },
+   {
+    "id": "render-blocking-insight",
+    "t": "Render blocking requests",
+    "s": 0.5,
+    "itens": [
+     {
+      "u": "https://eleganciamodass.com.br/assets/main-DuFk4J2K.css",
+      "ms": 350,
+      "t": 8048
+     }
+    ]
+   }
+  ],
+  "rede": [
+   [
+    "https://eleganciamodass.com.br/",
+    3049,
+    "Document",
+    139
+   ],
+   [
+    "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap",
+    0,
+    "Stylesheet",
+    1
+   ],
+   [
+    "https://eleganciamodass.com.br/assets/main-cXvnE5Tj.js",
+    130148,
+    "Script",
+    32
+   ],
+   [
+    "https://eleganciamodass.com.br/assets/main-DuFk4J2K.css",
+    8048,
+    "Stylesheet",
+    44
+   ],
+   [
+    "https://eleganciamodass.com.br/midia/produtos/site/1795102011872-zca344.jpg",
+    199994,
+    "Image",
+    39
+   ],
+   [
+    "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+    10474,
+    "Script",
+    34
+   ],
+   [
+    "https://eleganciamodass.com.br/manifest.webmanifest",
+    867,
+    "Manifest",
+    65
+   ],
+   [
+    "https://eleganciamodass.com.br/logo.png",
+    13358,
+    "Image",
+    42
+   ],
+   [
+    "https://eleganciamodass.com.br/cdn-cgi/rum?",
+    463,
+    "XHR",
+    102
+   ],
+   [
+    "https://fonts.gstatic.com/s/jost/v20/92zatBhPNqw73oTd4g.woff2",
+    26605,
+    "Font",
+    17
+   ],
+   [
+    "https://fonts.gstatic.com/s/cormorantgaramond/v21/co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtK.woff2",
+    37672,
+    "Font",
+    16
+   ],
+   [
+    "https://zedphahdotsknjkmnnos.supabase.co/rest/v1/avisos?select=*&order=ordem.asc&ativo=eq.true",
+    0,
+    "Preflight",
+    38
+   ],
+   [
+    "https://zedphahdotsknjkmnnos.supabase.co/rest/v1/avisos?select=*&order=ordem.asc&ativo=eq.true",
+    1068,
+    "Fetch",
+    84
+   ],
+   [
+    "https://zedphahdotsknjkmnnos.supabase.co/rest/v1/categorias?select=id%2Cnome%2Cslug%2Cordem&ativo=eq.true&order=ordem.asc",
+    1138,
+    "Fetch",
+    72
+   ],
+   [
+    "https://zedphahdotsknjkmnnos.supabase.co/rest/v1/categorias?select=id%2Cnome%2Cslug%2Cordem&ativo=eq.true&order=ordem.asc",
+    0,
+    "Preflight",
+    33
+   ],
+   [
+    "https://zedphahdotsknjkmnnos.supabase.co/rest/v1/produtos?select=id%2Cnome%2Cslug%2Cdescricao%2Cpreco%2Cpreco_promocional%2Cpromo_inicio%2Cp",
+    2839,
+    "Fetch",
+    64
+   ],
+   [
+    "https://zedphahdotsknjkmnnos.supabase.co/rest/v1/banners?select=*&order=ordem.asc&ativo=eq.true",
+    1136,
+    "Fetch",
+    92
+   ],
+   [
+    "https://zedphahdotsknjkmnnos.supabase.co/rest/v1/videos?select=*&order=ordem.asc&ativo=eq.true",
+    1070,
+    "Fetch",
+    62
+   ],
+   [
+    "https://zedphahdotsknjkmnnos.supabase.co/rest/v1/configuracoes?select=*&id=eq.1",
+    1923,
+    "Fetch",
+    59
+   ],
+   [
+    "https://zedphahdotsknjkmnnos.supabase.co/rest/v1/produtos?select=id%2Cnome%2Cslug%2Cdescricao%2Cpreco%2Cpreco_promocional%2Cpromo_inicio%2Cp",
+    0,
+    "Preflight",
+    37
+   ],
+   [
+    "https://eleganciamodass.com.br/favicon.png",
+    8567,
+    "Other",
+    59
+   ],
+   [
+    "https://zedphahdotsknjkmnnos.supabase.co/rest/v1/banners?select=*&order=ordem.asc&ativo=eq.true",
+    0,
+    "Preflight",
+    72
+   ],
+   [
+    "https://eleganciamodass.com.br/midia/produtos/site/1795103748420-ebczje.jpg",
+    211266,
+    "Image",
+    25
+   ],
+   [
+    "https://zedphahdotsknjkmnnos.supabase.co/rest/v1/videos?select=*&order=ordem.asc&ativo=eq.true",
+    0,
+    "Preflight",
+    31
+   ],
+   [
+    "https://zedphahdotsknjkmnnos.supabase.co/rest/v1/configuracoes?select=*&id=eq.1",
+    0,
+    "Preflight",
+    33
+   ],
+   [
+    "https://eleganciamodass.com.br/icon-192.png",
+    31391,
+    "Other",
+    50
+   ],
+   [
+    "https://eleganciamodass.com.br/videos/1795091993452-5nmch9.jpg",
+    43165,
+    "Image",
+    71
+   ],
+   [
+    "https://eleganciamodass.com.br/videos/1795092168520-nhq32t.jpg",
+    40854,
+    "Image",
+    88
+   ],
+   [
+    "https://eleganciamodass.com.br/midia/produtos/calca-blusa/1795093611708-jydoid.jpg",
+    282254,
+    "Image",
+    54
+   ],
+   [
+    "https://eleganciamodass.com.br/midia/produtos/calca-blusa-2/1795093811311-z711br.jpg",
+    409702,
+    "Image",
+    60
+   ],
+   [
+    "https://eleganciamodass.com.br/midia/produtos/calca-blusa-bolsa/1795093867914-7cb9b4.jpg",
+    272156,
+    "Image",
+    47
+   ],
+   [
+    "https://eleganciamodass.com.br/midia/produtos/vestido/1795093147691-g5o6s2.jpg",
+    378370,
+    "Image",
+    40
+   ],
+   [
+    "https://eleganciamodass.com.br/midia/produtos/vestido-3/1795093459337-jk10od.jpg",
+    360798,
+    "Image",
+    70
+   ],
+   [
+    "https://eleganciamodass.com.br/midia/produtos/vestido-vermelho/1795093388017-kn48vu.jpg",
+    285385,
+    "Image",
+    48
+   ],
+   [
+    "https://eleganciamodass.com.br/midia/produtos/vestido-2/1795093236505-e04bu2.jpg",
+    423675,
+    "Image",
+    81
+   ],
+   [
+    "https://eleganciamodass.com.br/videos/1795091993452-5nmch9.mp4",
+    165826,
+    "Media",
+    54
+   ],
+   [
+    "https://eleganciamodass.com.br/videos/1795091993452-5nmch9.mp4",
+    499,
+    "Media",
+    107
+   ],
+   [
+    "https://eleganciamodass.com.br/videos/1795091993452-5nmch9.mp4",
+    78328,
+    "Media",
+    53
+   ]
+  ]
+ },
+ "inicio-pc-1.json": {
+  "url": "https://eleganciamodass.com.br/",
+  "score": {
+   "performance": 98,
+   "accessibility": 92,
+   "best-practices": 100,
+   "seo": 92
+  },
+  "fcp": "0.8 s",
+  "lcp": "1.0 s",
+  "tbt": "0 ms",
+  "cls": "0.027",
+  "si": "0.8 s",
+  "ttfb": "Root document took 40 ms",
+  "peso": "Total size was 3,332 KiB",
+  "lcpEl": "<img src=\"/midia/produtos/site/1795102011872-zca344.jpg\" alt=\"\" class=\"absolute inset-0 w-full h-full object-cover capa-foto\" loading=\"eager\" fetchpriority=\"high\" style=\"--pos-mobile: center 9%; --pos-desk: center 15%;\">",
+  "lcpFases": [
+   {
+    "phase": "TTFB",
+    "timing": 149.179,
+    "percent": "15%"
+   },
+   {
+    "phase": "Load Delay",
+    "timing": 349.5457403461727,
+    "percent": "34%"
+   },
+   {
+    "phase": "Load Time",
+    "timing": 145.41759626346908,
+    "percent": "14%"
+   },
+   {
+    "phase": "Render Delay",
+    "timing": 381.1566633903582,
+    "percent": "37%"
+   }
+  ],
+  "problemas": [
+   {
+    "id": "aria-prohibited-attr",
+    "t": "Elements use prohibited ARIA attributes",
+    "s": 0,
+    "itens": [
+     {
+      "u": "<div class=\"relative shrink-0 w-full snap-center aspect-[4/5] md:aspect-auto md:h-[80v…\" aria-roledescription=\"slide\" aria-label=\"1 de 2\" style=\"background: rgb(27, 26, 24);\">"
+     },
+     {
+      "u": "<div class=\"relative shrink-0 w-full snap-center aspect-[4/5] md:aspect-auto md:h-[80v…\" aria-roledescription=\"slide\" aria-label=\"2 de 2\" style=\"background: rgb(237, 234, 230);\">"
+     }
+    ]
+   },
+   {
+    "id": "color-contrast",
+    "t": "Background and foreground colors do not have a sufficient contrast ratio.",
+    "s": 0,
+    "itens": [
+     {
+      "u": "<a class=\"text-[#6F675C] underline min-h-[36px] inline-flex items-center mt-1\" href=\"/admin\">"
+     }
+    ]
+   },
+   {
+    "id": "label-content-name-mismatch",
+    "t": "Elements with visible text labels do not have matching accessible names.",
+    "s": 0,
+    "itens": [
+     {
+      "u": "<button type=\"button\" aria-label=\"Abertura da loja. Toque para pular\" class=\"abertura \">"
+     },
+     {
+      "u": "<a aria-label=\"Elegância Modas — página inicial\" class=\"flex items-center justify-center gap-2 min-w-0\" href=\"/\">"
+     },
+     {
+      "u": "<button type=\"button\" aria-label=\"Assistir vídeo\" class=\"relative shrink-0 snap-center w-[62vw] max-w-[300px] aspect-[9/16] overflo…\">"
+     },
+     {
+      "u": "<button type=\"button\" aria-label=\"Assistir vídeo\" class=\"relative shrink-0 snap-center w-[62vw] max-w-[300px] aspect-[9/16] overflo…\">"
+     }
+    ]
+   },
+   {
+    "id": "uses-long-cache-ttl",
+    "t": "Serve static assets with an efficient cache policy",
+    "v": "1 resource found",
+    "s": 0.5,
+    "itens": [
+     {
+      "u": "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+      "w": 4189.2,
+      "t": 10473
+     }
+    ]
+   },
+   {
+    "id": "total-byte-weight",
+    "t": "Avoid enormous network payloads",
+    "v": "Total size was 3,332 KiB",
+    "s": 0.5,
+    "itens": [
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/vestido-2/1795093236505-e04bu2.jpg",
+      "t": 423666
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/calca-blusa-2/1795093811311-z711br.jpg",
+      "t": 409700
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/vestido/1795093147691-g5o6s2.jpg",
+      "t": 378388
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/vestido-3/1795093459337-jk10od.jpg",
+      "t": 360782
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/vestido-vermelho/1795093388017-kn48vu.jpg",
+      "t": 285363
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/calca-blusa/1795093611708-jydoid.jpg",
+      "t": 282255
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/calca-blusa-bolsa/1795093867914-7cb9b4.jpg",
+      "t": 272170
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/site/1795103748420-ebczje.jpg",
+      "t": 211267
+     }
+    ]
+   },
+   {
+    "id": "render-blocking-resources",
+    "t": "Eliminate render-blocking resources",
+    "v": "Est savings of 0 ms",
+    "s": 0.5,
+    "itens": [
+     {
+      "u": "https://eleganciamodass.com.br/assets/main-DuFk4J2K.css",
+      "ms": 81,
+      "t": 8048
+     }
+    ]
+   },
+   {
+    "id": "unused-javascript",
+    "t": "Reduce unused JavaScript",
+    "v": "Est savings of 74 KiB",
+    "s": 0,
+    "itens": [
+     {
+      "u": "https://eleganciamodass.com.br/assets/main-cXvnE5Tj.js",
+      "w": 76006,
+      "t": 129592
+     }
+    ]
+   },
+   {
+    "id": "modern-image-formats",
+    "t": "Serve images in next-gen formats",
+    "v": "Est savings of 1,881 KiB",
+    "s": 0,
+    "itens": [
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/vestido-2/1795093236505-e04bu2.jpg",
+      "w": 284239.45,
+      "t": 423129
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/calca-blusa-2/1795093811311-z711br.jpg",
+      "w": 265913.75,
+      "t": 409165
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/vestido/1795093147691-g5o6s2.jpg",
+      "w": 256954.1,
+      "t": 377856
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/vestido-3/1795093459337-jk10od.jpg",
+      "w": 242869.85,
+      "t": 360256
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/vestido-vermelho/1795093388017-kn48vu.jpg",
+      "w": 193112.95,
+      "t": 284847
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/calca-blusa/1795093611708-jydoid.jpg",
+      "w": 191744.8,
+      "t": 281733
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/calca-blusa-bolsa/1795093867914-7cb9b4.jpg",
+      "w": 184401.05,
+      "t": 271639
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/site/1795103748420-ebczje.jpg",
+      "w": 144561.25,
+      "t": 210763
+     }
+    ]
+   },
+   {
+    "id": "uses-optimized-images",
+    "t": "Efficiently encode images",
+    "v": "Est savings of 521 KiB",
+    "s": 0,
+    "itens": [
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/calca-blusa-2/1795093811311-z711br.jpg",
+      "w": 74688,
+      "t": 409165
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/vestido-2/1795093236505-e04bu2.jpg",
+      "w": 71798,
+      "t": 423129
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/vestido-3/1795093459337-jk10od.jpg",
+      "w": 68161,
+      "t": 360256
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/vestido/1795093147691-g5o6s2.jpg",
+      "w": 63730,
+      "t": 377856
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/calca-blusa/1795093611708-jydoid.jpg",
+      "w": 56465,
+      "t": 281733
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/vestido-vermelho/1795093388017-kn48vu.jpg",
+      "w": 56362,
+      "t": 284847
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/calca-blusa-bolsa/1795093867914-7cb9b4.jpg",
+      "w": 54252,
+      "t": 271639
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/site/1795103748420-ebczje.jpg",
+      "w": 46708,
+      "t": 210763
+     }
+    ]
+   },
+   {
+    "id": "uses-responsive-images",
+    "t": "Properly size images",
+    "v": "Est savings of 2,490 KiB",
+    "s": 0,
+    "itens": [
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/vestido-2/1795093236505-e04bu2.jpg",
+      "w": 406204,
+      "t": 423129
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/calca-blusa-2/1795093811311-z711br.jpg",
+      "w": 392798,
+      "t": 409165
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/vestido/1795093147691-g5o6s2.jpg",
+      "w": 362742,
+      "t": 377856
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/vestido-3/1795093459337-jk10od.jpg",
+      "w": 345846,
+      "t": 360256
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/vestido-vermelho/1795093388017-kn48vu.jpg",
+      "w": 273453,
+      "t": 284847
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/calca-blusa/1795093611708-jydoid.jpg",
+      "w": 270464,
+      "t": 281733
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/calca-blusa-bolsa/1795093867914-7cb9b4.jpg",
+      "w": 260773,
+      "t": 271639
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/site/1795103748420-ebczje.jpg",
+      "w": 86436,
+      "t": 210763
+     }
+    ]
+   },
+   {
+    "id": "legacy-javascript",
+    "t": "Avoid serving legacy JavaScript to modern browsers",
+    "v": "Est savings of 10 KiB",
+    "s": 0.5,
+    "itens": [
+     {
+      "u": "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+      "w": 10410,
+      "t": 0
+     }
+    ]
+   },
+   {
+    "id": "robots-txt",
+    "t": "robots.txt is not valid",
+    "v": "29 errors found",
+    "s": 0,
+    "itens": [
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {}
+    ]
+   },
+   {
+    "id": "cache-insight",
+    "t": "Use efficient cache lifetimes",
+    "v": "Est savings of 4 KiB",
+    "s": 0,
+    "itens": [
+     {
+      "u": "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+      "w": 4189.2,
+      "t": 10473
+     }
+    ]
+   },
+   {
+    "id": "image-delivery-insight",
+    "t": "Improve image delivery",
+    "v": "Est savings of 287 KiB",
+    "s": 0,
+    "itens": [
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/site/1795102011872-zca344.jpg",
+      "w": 110425,
+      "t": 199494
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/site/1795103748420-ebczje.jpg",
+      "w": 104325,
+      "t": 210763
+     },
+     {
+      "u": "https://eleganciamodass.com.br/videos/1795091993452-5nmch9.jpg",
+      "w": 35236,
+      "t": 42639
+     },
+     {
+      "u": "https://eleganciamodass.com.br/videos/1795092168520-nhq32t.jpg",
+      "w": 33328,
+      "t": 40329
+     },
+     {
+      "u": "https://eleganciamodass.com.br/logo.png",
+      "w": 11057,
+      "t": 12840
+     }
+    ]
+   },
+   {
+    "id": "network-dependency-tree-insight",
+    "t": "Network dependency tree",
+    "s": 0,
+    "itens": [
+     {},
+     {},
+     {}
+    ]
+   },
+   {
+    "id": "render-blocking-insight",
+    "t": "Render blocking requests",
+    "s": 0.5,
+    "itens": [
+     {
+      "u": "https://eleganciamodass.com.br/assets/main-DuFk4J2K.css",
+      "ms": 81,
+      "t": 8048
+     }
+    ]
+   }
+  ],
+  "rede": [
+   [
+    "https://eleganciamodass.com.br/",
+    3056,
+    "Document",
+    153
+   ],
+   [
+    "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap",
+    0,
+    "Stylesheet",
+    15
+   ],
+   [
+    "https://eleganciamodass.com.br/assets/main-cXvnE5Tj.js",
+    130148,
+    "Script",
+    71
+   ],
+   [
+    "https://eleganciamodass.com.br/assets/main-DuFk4J2K.css",
+    8048,
+    "Stylesheet",
+    66
+   ],
+   [
+    "https://eleganciamodass.com.br/midia/produtos/site/1795102011872-zca344.jpg",
+    200006,
+    "Image",
+    52
+   ],
+   [
+    "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+    10473,
+    "Script",
+    45
+   ],
+   [
+    "https://eleganciamodass.com.br/manifest.webmanifest",
+    858,
+    "Manifest",
+    75
+   ],
+   [
+    "https://eleganciamodass.com.br/logo.png",
+    13359,
+    "Image",
+    33
+   ],
+   [
+    "https://eleganciamodass.com.br/cdn-cgi/rum?",
+    457,
+    "XHR",
+    89
+   ],
+   [
+    "https://fonts.gstatic.com/s/cormorantgaramond/v21/co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtK.woff2",
+    37672,
+    "Font",
+    17
+   ],
+   [
+    "https://fonts.gstatic.com/s/jost/v20/92zatBhPNqw73oTd4g.woff2",
+    26605,
+    "Font",
+    12
+   ],
+   [
+    "https://zedphahdotsknjkmnnos.supabase.co/rest/v1/avisos?select=*&order=ordem.asc&ativo=eq.true",
+    0,
+    "Preflight",
+    29
+   ],
+   [
+    "https://zedphahdotsknjkmnnos.supabase.co/rest/v1/avisos?select=*&order=ordem.asc&ativo=eq.true",
+    1070,
+    "Fetch",
+    50
+   ],
+   [
+    "https://zedphahdotsknjkmnnos.supabase.co/rest/v1/categorias?select=id%2Cnome%2Cslug%2Cordem&ativo=eq.true&order=ordem.asc",
+    1138,
+    "Fetch",
+    57
+   ],
+   [
+    "https://zedphahdotsknjkmnnos.supabase.co/rest/v1/produtos?select=id%2Cnome%2Cslug%2Cdescricao%2Cpreco%2Cpreco_promocional%2Cpromo_inicio%2Cp",
+    2837,
+    "Fetch",
+    56
+   ],
+   [
+    "https://zedphahdotsknjkmnnos.supabase.co/rest/v1/banners?select=*&order=ordem.asc&ativo=eq.true",
+    1135,
+    "Fetch",
+    38
+   ],
+   [
+    "https://zedphahdotsknjkmnnos.supabase.co/rest/v1/videos?select=*&order=ordem.asc&ativo=eq.true",
+    1071,
+    "Fetch",
+    52
+   ],
+   [
+    "https://zedphahdotsknjkmnnos.supabase.co/rest/v1/configuracoes?select=*&id=eq.1",
+    1921,
+    "Fetch",
+    64
+   ],
+   [
+    "https://eleganciamodass.com.br/midia/produtos/site/1795103748420-ebczje.jpg",
+    211267,
+    "Image",
+    46
+   ],
+   [
+    "https://eleganciamodass.com.br/favicon.png",
+    8567,
+    "Other",
+    58
+   ],
+   [
+    "https://zedphahdotsknjkmnnos.supabase.co/rest/v1/categorias?select=id%2Cnome%2Cslug%2Cordem&ativo=eq.true&order=ordem.asc",
+    0,
+    "Preflight",
+    76
+   ],
+   [
+    "https://zedphahdotsknjkmnnos.supabase.co/rest/v1/produtos?select=id%2Cnome%2Cslug%2Cdescricao%2Cpreco%2Cpreco_promocional%2Cpromo_inicio%2Cp",
+    0,
+    "Preflight",
+    28
+   ],
+   [
+    "https://zedphahdotsknjkmnnos.supabase.co/rest/v1/banners?select=*&order=ordem.asc&ativo=eq.true",
+    0,
+    "Preflight",
+    25
+   ],
+   [
+    "https://zedphahdotsknjkmnnos.supabase.co/rest/v1/videos?select=*&order=ordem.asc&ativo=eq.true",
+    0,
+    "Preflight",
+    38
+   ],
+   [
+    "https://zedphahdotsknjkmnnos.supabase.co/rest/v1/configuracoes?select=*&id=eq.1",
+    0,
+    "Preflight",
+    25
+   ],
+   [
+    "https://eleganciamodass.com.br/icon-192.png",
+    31391,
+    "Other",
+    62
+   ],
+   [
+    "https://eleganciamodass.com.br/videos/1795091993452-5nmch9.jpg",
+    43164,
+    "Image",
+    92
+   ],
+   [
+    "https://eleganciamodass.com.br/videos/1795092168520-nhq32t.jpg",
+    40857,
+    "Image",
+    84
+   ],
+   [
+    "https://eleganciamodass.com.br/midia/produtos/calca-blusa/1795093611708-jydoid.jpg",
+    282255,
+    "Image",
+    68
+   ],
+   [
+    "https://eleganciamodass.com.br/midia/produtos/calca-blusa-2/1795093811311-z711br.jpg",
+    409700,
+    "Image",
+    86
+   ],
+   [
+    "https://eleganciamodass.com.br/midia/produtos/calca-blusa-bolsa/1795093867914-7cb9b4.jpg",
+    272170,
+    "Image",
+    78
+   ],
+   [
+    "https://eleganciamodass.com.br/midia/produtos/vestido/1795093147691-g5o6s2.jpg",
+    378388,
+    "Image",
+    82
+   ],
+   [
+    "https://eleganciamodass.com.br/midia/produtos/vestido-3/1795093459337-jk10od.jpg",
+    360782,
+    "Image",
+    44
+   ],
+   [
+    "https://eleganciamodass.com.br/midia/produtos/vestido-vermelho/1795093388017-kn48vu.jpg",
+    285363,
+    "Image",
+    84
+   ],
+   [
+    "https://eleganciamodass.com.br/midia/produtos/vestido-2/1795093236505-e04bu2.jpg",
+    423666,
+    "Image",
+    74
+   ],
+   [
+    "https://eleganciamodass.com.br/videos/1795091993452-5nmch9.mp4",
+    119112,
+    "Media",
+    43
+   ],
+   [
+    "https://eleganciamodass.com.br/videos/1795091993452-5nmch9.mp4",
+    65680,
+    "Media",
+    78
+   ],
+   [
+    "https://eleganciamodass.com.br/videos/1795091993452-5nmch9.mp4",
+    38930,
+    "Media",
+    68
+   ],
+   [
+    "https://eleganciamodass.com.br/videos/1795091993452-5nmch9.mp4",
+    499,
+    "Media",
+    36
+   ]
+  ]
+ },
+ "inicio-pc-2.json": {
+  "url": "https://eleganciamodass.com.br/",
+  "score": {
+   "performance": 99,
+   "accessibility": 92,
+   "best-practices": 100,
+   "seo": 92
+  },
+  "fcp": "0.7 s",
+  "lcp": "1.0 s",
+  "tbt": "0 ms",
+  "cls": "0.027",
+  "si": "0.7 s",
+  "ttfb": "Root document took 40 ms",
+  "peso": "Total size was 3,355 KiB",
+  "lcpEl": "<img src=\"/midia/produtos/site/1795102011872-zca344.jpg\" alt=\"\" class=\"absolute inset-0 w-full h-full object-cover capa-foto\" loading=\"eager\" fetchpriority=\"high\" style=\"--pos-mobile: center 9%; --pos-desk: center 15%;\">",
+  "lcpFases": [
+   {
+    "phase": "TTFB",
+    "timing": 141.539,
+    "percent": "15%"
+   },
+   {
+    "phase": "Load Delay",
+    "timing": 327.802886307617,
+    "percent": "34%"
+   },
+   {
+    "phase": "Load Time",
+    "timing": 70.98815429417868,
+    "percent": "7%"
+   },
+   {
+    "phase": "Render Delay",
+    "timing": 430.5329593982044,
+    "percent": "44%"
+   }
+  ],
+  "problemas": [
+   {
+    "id": "aria-prohibited-attr",
+    "t": "Elements use prohibited ARIA attributes",
+    "s": 0,
+    "itens": [
+     {
+      "u": "<div class=\"relative shrink-0 w-full snap-center aspect-[4/5] md:aspect-auto md:h-[80v…\" aria-roledescription=\"slide\" aria-label=\"1 de 2\" style=\"background: rgb(27, 26, 24);\">"
+     },
+     {
+      "u": "<div class=\"relative shrink-0 w-full snap-center aspect-[4/5] md:aspect-auto md:h-[80v…\" aria-roledescription=\"slide\" aria-label=\"2 de 2\" style=\"background: rgb(237, 234, 230);\">"
+     }
+    ]
+   },
+   {
+    "id": "color-contrast",
+    "t": "Background and foreground colors do not have a sufficient contrast ratio.",
+    "s": 0,
+    "itens": [
+     {
+      "u": "<a class=\"text-[#6F675C] underline min-h-[36px] inline-flex items-center mt-1\" href=\"/admin\">"
+     }
+    ]
+   },
+   {
+    "id": "label-content-name-mismatch",
+    "t": "Elements with visible text labels do not have matching accessible names.",
+    "s": 0,
+    "itens": [
+     {
+      "u": "<button type=\"button\" aria-label=\"Abertura da loja. Toque para pular\" class=\"abertura \">"
+     },
+     {
+      "u": "<a aria-label=\"Elegância Modas — página inicial\" class=\"flex items-center justify-center gap-2 min-w-0\" href=\"/\">"
+     },
+     {
+      "u": "<button type=\"button\" aria-label=\"Assistir vídeo\" class=\"relative shrink-0 snap-center w-[62vw] max-w-[300px] aspect-[9/16] overflo…\">"
+     },
+     {
+      "u": "<button type=\"button\" aria-label=\"Assistir vídeo\" class=\"relative shrink-0 snap-center w-[62vw] max-w-[300px] aspect-[9/16] overflo…\">"
+     }
+    ]
+   },
+   {
+    "id": "uses-long-cache-ttl",
+    "t": "Serve static assets with an efficient cache policy",
+    "v": "1 resource found",
+    "s": 0.5,
+    "itens": [
+     {
+      "u": "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+      "w": 4189.6,
+      "t": 10474
+     }
+    ]
+   },
+   {
+    "id": "total-byte-weight",
+    "t": "Avoid enormous network payloads",
+    "v": "Total size was 3,355 KiB",
+    "s": 0.5,
+    "itens": [
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/vestido-2/1795093236505-e04bu2.jpg",
+      "t": 423649
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/calca-blusa-2/1795093811311-z711br.jpg",
+      "t": 409696
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/vestido/1795093147691-g5o6s2.jpg",
+      "t": 378364
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/vestido-3/1795093459337-jk10od.jpg",
+      "t": 360791
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/vestido-vermelho/1795093388017-kn48vu.jpg",
+      "t": 285361
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/calca-blusa/1795093611708-jydoid.jpg",
+      "t": 282236
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/calca-blusa-bolsa/1795093867914-7cb9b4.jpg",
+      "t": 272144
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/site/1795103748420-ebczje.jpg",
+      "t": 211267
+     }
+    ]
+   },
+   {
+    "id": "render-blocking-resources",
+    "t": "Eliminate render-blocking resources",
+    "v": "Est savings of 60 ms",
+    "s": 0,
+    "itens": [
+     {
+      "u": "https://eleganciamodass.com.br/assets/main-DuFk4J2K.css",
+      "ms": 78,
+      "t": 8048
+     }
+    ]
+   },
+   {
+    "id": "unused-javascript",
+    "t": "Reduce unused JavaScript",
+    "v": "Est savings of 74 KiB",
+    "s": 0,
+    "itens": [
+     {
+      "u": "https://eleganciamodass.com.br/assets/main-cXvnE5Tj.js",
+      "w": 76003,
+      "t": 129586
+     }
+    ]
+   },
+   {
+    "id": "modern-image-formats",
+    "t": "Serve images in next-gen formats",
+    "v": "Est savings of 1,881 KiB",
+    "s": 0,
+    "itens": [
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/vestido-2/1795093236505-e04bu2.jpg",
+      "w": 284239.45,
+      "t": 423129
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/calca-blusa-2/1795093811311-z711br.jpg",
+      "w": 265913.75,
+      "t": 409165
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/vestido/1795093147691-g5o6s2.jpg",
+      "w": 256954.1,
+      "t": 377856
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/vestido-3/1795093459337-jk10od.jpg",
+      "w": 242869.85,
+      "t": 360256
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/vestido-vermelho/1795093388017-kn48vu.jpg",
+      "w": 193112.95,
+      "t": 284847
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/calca-blusa/1795093611708-jydoid.jpg",
+      "w": 191744.8,
+      "t": 281733
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/calca-blusa-bolsa/1795093867914-7cb9b4.jpg",
+      "w": 184401.05,
+      "t": 271639
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/site/1795103748420-ebczje.jpg",
+      "w": 144561.25,
+      "t": 210763
+     }
+    ]
+   },
+   {
+    "id": "uses-optimized-images",
+    "t": "Efficiently encode images",
+    "v": "Est savings of 521 KiB",
+    "s": 0,
+    "itens": [
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/calca-blusa-2/1795093811311-z711br.jpg",
+      "w": 74688,
+      "t": 409165
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/vestido-2/1795093236505-e04bu2.jpg",
+      "w": 71798,
+      "t": 423129
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/vestido-3/1795093459337-jk10od.jpg",
+      "w": 68161,
+      "t": 360256
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/vestido/1795093147691-g5o6s2.jpg",
+      "w": 63730,
+      "t": 377856
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/calca-blusa/1795093611708-jydoid.jpg",
+      "w": 56465,
+      "t": 281733
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/vestido-vermelho/1795093388017-kn48vu.jpg",
+      "w": 56362,
+      "t": 284847
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/calca-blusa-bolsa/1795093867914-7cb9b4.jpg",
+      "w": 54252,
+      "t": 271639
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/site/1795103748420-ebczje.jpg",
+      "w": 46708,
+      "t": 210763
+     }
+    ]
+   },
+   {
+    "id": "uses-responsive-images",
+    "t": "Properly size images",
+    "v": "Est savings of 2,490 KiB",
+    "s": 0,
+    "itens": [
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/vestido-2/1795093236505-e04bu2.jpg",
+      "w": 406204,
+      "t": 423129
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/calca-blusa-2/1795093811311-z711br.jpg",
+      "w": 392798,
+      "t": 409165
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/vestido/1795093147691-g5o6s2.jpg",
+      "w": 362742,
+      "t": 377856
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/vestido-3/1795093459337-jk10od.jpg",
+      "w": 345846,
+      "t": 360256
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/vestido-vermelho/1795093388017-kn48vu.jpg",
+      "w": 273453,
+      "t": 284847
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/calca-blusa/1795093611708-jydoid.jpg",
+      "w": 270464,
+      "t": 281733
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/calca-blusa-bolsa/1795093867914-7cb9b4.jpg",
+      "w": 260773,
+      "t": 271639
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/site/1795103748420-ebczje.jpg",
+      "w": 86436,
+      "t": 210763
+     }
+    ]
+   },
+   {
+    "id": "legacy-javascript",
+    "t": "Avoid serving legacy JavaScript to modern browsers",
+    "v": "Est savings of 10 KiB",
+    "s": 0.5,
+    "itens": [
+     {
+      "u": "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+      "w": 10410,
+      "t": 0
+     }
+    ]
+   },
+   {
+    "id": "robots-txt",
+    "t": "robots.txt is not valid",
+    "v": "29 errors found",
+    "s": 0,
+    "itens": [
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {}
+    ]
+   },
+   {
+    "id": "cache-insight",
+    "t": "Use efficient cache lifetimes",
+    "v": "Est savings of 4 KiB",
+    "s": 0.5,
+    "itens": [
+     {
+      "u": "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+      "w": 4189.6,
+      "t": 10474
+     }
+    ]
+   },
+   {
+    "id": "image-delivery-insight",
+    "t": "Improve image delivery",
+    "v": "Est savings of 287 KiB",
+    "s": 0,
+    "itens": [
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/site/1795102011872-zca344.jpg",
+      "w": 110425,
+      "t": 199494
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/site/1795103748420-ebczje.jpg",
+      "w": 104325,
+      "t": 210763
+     },
+     {
+      "u": "https://eleganciamodass.com.br/videos/1795091993452-5nmch9.jpg",
+      "w": 35236,
+      "t": 42639
+     },
+     {
+      "u": "https://eleganciamodass.com.br/videos/1795092168520-nhq32t.jpg",
+      "w": 33328,
+      "t": 40329
+     },
+     {
+      "u": "https://eleganciamodass.com.br/logo.png",
+      "w": 11057,
+      "t": 12840
+     }
+    ]
+   },
+   {
+    "id": "network-dependency-tree-insight",
+    "t": "Network dependency tree",
+    "s": 0,
+    "itens": [
+     {},
+     {},
+     {}
+    ]
+   },
+   {
+    "id": "render-blocking-insight",
+    "t": "Render blocking requests",
+    "v": "Est savings of 60 ms",
+    "s": 0,
+    "itens": [
+     {
+      "u": "https://eleganciamodass.com.br/assets/main-DuFk4J2K.css",
+      "ms": 78,
+      "t": 8048
+     }
+    ]
+   }
+  ],
+  "rede": [
+   [
+    "https://eleganciamodass.com.br/",
+    3049,
+    "Document",
+    146
+   ],
+   [
+    "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap",
+    0,
+    "Stylesheet",
+    12
+   ],
+   [
+    "https://eleganciamodass.com.br/assets/main-cXvnE5Tj.js",
+    130142,
+    "Script",
+    69
+   ],
+   [
+    "https://eleganciamodass.com.br/assets/main-DuFk4J2K.css",
+    8048,
+    "Stylesheet",
+    74
+   ],
+   [
+    "https://eleganciamodass.com.br/midia/produtos/site/1795102011872-zca344.jpg",
+    199991,
+    "Image",
+    26
+   ],
+   [
+    "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+    10474,
+    "Script",
+    41
+   ],
+   [
+    "https://eleganciamodass.com.br/manifest.webmanifest",
+    857,
+    "Manifest",
+    82
+   ],
+   [
+    "https://eleganciamodass.com.br/logo.png",
+    13359,
+    "Image",
+    48
+   ],
+   [
+    "https://eleganciamodass.com.br/cdn-cgi/rum?",
+    465,
+    "XHR",
+    80
+   ],
+   [
+    "https://fonts.gstatic.com/s/cormorantgaramond/v21/co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtK.woff2",
+    37672,
+    "Font",
+    16
+   ],
+   [
+    "https://fonts.gstatic.com/s/jost/v20/92zatBhPNqw73oTd4g.woff2",
+    26605,
+    "Font",
+    18
+   ],
+   [
+    "https://zedphahdotsknjkmnnos.supabase.co/rest/v1/avisos?select=*&order=ordem.asc&ativo=eq.true",
+    1071,
+    "Fetch",
+    63
+   ],
+   [
+    "https://zedphahdotsknjkmnnos.supabase.co/rest/v1/categorias?select=id%2Cnome%2Cslug%2Cordem&ativo=eq.true&order=ordem.asc",
+    1139,
+    "Fetch",
+    62
+   ],
+   [
+    "https://zedphahdotsknjkmnnos.supabase.co/rest/v1/produtos?select=id%2Cnome%2Cslug%2Cdescricao%2Cpreco%2Cpreco_promocional%2Cpromo_inicio%2Cp",
+    2840,
+    "Fetch",
+    517
+   ],
+   [
+    "https://zedphahdotsknjkmnnos.supabase.co/rest/v1/banners?select=*&order=ordem.asc&ativo=eq.true",
+    1136,
+    "Fetch",
+    509
+   ],
+   [
+    "https://zedphahdotsknjkmnnos.supabase.co/rest/v1/videos?select=*&order=ordem.asc&ativo=eq.true",
+    1071,
+    "Fetch",
+    59
+   ],
+   [
+    "https://zedphahdotsknjkmnnos.supabase.co/rest/v1/configuracoes?select=*&id=eq.1",
+    1925,
+    "Fetch",
+    505
+   ],
+   [
+    "https://eleganciamodass.com.br/favicon.png",
+    8567,
+    "Other",
+    86
+   ],
+   [
+    "https://zedphahdotsknjkmnnos.supabase.co/rest/v1/avisos?select=*&order=ordem.asc&ativo=eq.true",
+    0,
+    "Preflight",
+    26
+   ],
+   [
+    "https://zedphahdotsknjkmnnos.supabase.co/rest/v1/categorias?select=id%2Cnome%2Cslug%2Cordem&ativo=eq.true&order=ordem.asc",
+    0,
+    "Preflight",
+    30
+   ],
+   [
+    "https://eleganciamodass.com.br/midia/produtos/site/1795103748420-ebczje.jpg",
+    211267,
+    "Image",
+    46
+   ],
+   [
+    "https://zedphahdotsknjkmnnos.supabase.co/rest/v1/produtos?select=id%2Cnome%2Cslug%2Cdescricao%2Cpreco%2Cpreco_promocional%2Cpromo_inicio%2Cp",
+    0,
+    "Preflight",
+    29
+   ],
+   [
+    "https://zedphahdotsknjkmnnos.supabase.co/rest/v1/banners?select=*&order=ordem.asc&ativo=eq.true",
+    0,
+    "Preflight",
+    27
+   ],
+   [
+    "https://eleganciamodass.com.br/icon-192.png",
+    31391,
+    "Other",
+    64
+   ],
+   [
+    "https://zedphahdotsknjkmnnos.supabase.co/rest/v1/videos?select=*&order=ordem.asc&ativo=eq.true",
+    0,
+    "Preflight",
+    28
+   ],
+   [
+    "https://zedphahdotsknjkmnnos.supabase.co/rest/v1/configuracoes?select=*&id=eq.1",
+    0,
+    "Preflight",
+    28
+   ],
+   [
+    "https://eleganciamodass.com.br/videos/1795091993452-5nmch9.jpg",
+    43166,
+    "Image",
+    45
+   ],
+   [
+    "https://eleganciamodass.com.br/videos/1795092168520-nhq32t.jpg",
+    40852,
+    "Image",
+    64
+   ],
+   [
+    "https://eleganciamodass.com.br/midia/produtos/calca-blusa/1795093611708-jydoid.jpg",
+    282236,
+    "Image",
+    27
+   ],
+   [
+    "https://eleganciamodass.com.br/midia/produtos/calca-blusa-2/1795093811311-z711br.jpg",
+    409696,
+    "Image",
+    31
+   ],
+   [
+    "https://eleganciamodass.com.br/midia/produtos/calca-blusa-bolsa/1795093867914-7cb9b4.jpg",
+    272144,
+    "Image",
+    54
+   ],
+   [
+    "https://eleganciamodass.com.br/midia/produtos/vestido/1795093147691-g5o6s2.jpg",
+    378364,
+    "Image",
+    40
+   ],
+   [
+    "https://eleganciamodass.com.br/midia/produtos/vestido-3/1795093459337-jk10od.jpg",
+    360791,
+    "Image",
+    54
+   ],
+   [
+    "https://eleganciamodass.com.br/midia/produtos/vestido-vermelho/1795093388017-kn48vu.jpg",
+    285361,
+    "Image",
+    28
+   ],
+   [
+    "https://eleganciamodass.com.br/midia/produtos/vestido-2/1795093236505-e04bu2.jpg",
+    423649,
+    "Image",
+    50
+   ],
+   [
+    "https://eleganciamodass.com.br/videos/1795091993452-5nmch9.mp4",
+    546,
+    "Media",
+    59
+   ],
+   [
+    "https://eleganciamodass.com.br/videos/1795091993452-5nmch9.mp4",
+    131212,
+    "Media",
+    61
+   ],
+   [
+    "https://eleganciamodass.com.br/videos/1795091993452-5nmch9.mp4",
+    116144,
+    "Media",
+    48
+   ],
+   [
+    "https://eleganciamodass.com.br/videos/1795091993452-5nmch9.mp4",
+    499,
+    "Media",
+    20
+   ]
+  ]
+ },
+ "produto-celular-1.json": {
+  "url": "https://eleganciamodass.com.br/produto/calca-blusa",
+  "score": {
+   "performance": 78,
+   "accessibility": 92,
+   "best-practices": 100,
+   "seo": 92
+  },
+  "fcp": "3.1 s",
+  "lcp": "4.6 s",
+  "tbt": "10 ms",
+  "cls": "0",
+  "si": "3.1 s",
+  "ttfb": "Root document took 60 ms",
+  "peso": "Total size was 1,954 KiB",
+  "lcpEl": "<span class=\"font-serif text-[19px] md:text-2xl tracking-[0.14em] whitespace-nowrap\">",
+  "lcpFases": [
+   {
+    "phase": "TTFB",
+    "timing": 484.509,
+    "percent": "11%"
+   },
+   {
+    "phase": "Load Delay",
+    "timing": 0,
+    "percent": "0%"
+   },
+   {
+    "phase": "Load Time",
+    "timing": 0,
+    "percent": "0%"
+   },
+   {
+    "phase": "Render Delay",
+    "timing": 4101.9169999999995,
+    "percent": "89%"
+   }
+  ],
+  "problemas": [
+   {
+    "id": "first-contentful-paint",
+    "t": "First Contentful Paint",
+    "v": "3.1 s",
+    "s": 0.45,
+    "itens": []
+   },
+   {
+    "id": "largest-contentful-paint",
+    "t": "Largest Contentful Paint",
+    "v": "4.6 s",
+    "s": 0.35,
+    "itens": []
+   },
+   {
+    "id": "interactive",
+    "t": "Time to Interactive",
+    "v": "6.0 s",
+    "s": 0.64,
+    "itens": []
+   },
+   {
+    "id": "largest-contentful-paint-element",
+    "t": "Largest Contentful Paint element",
+    "v": "4,590 ms",
+    "s": 0,
+    "itens": [
+     {},
+     {}
+    ]
+   },
+   {
+    "id": "aria-hidden-focus",
+    "t": "`[aria-hidden=\"true\"]` elements contain focusable descendents",
+    "s": 0,
+    "itens": [
+     {
+      "u": "<div class=\"fixed inset-0 z-[80] pointer-events-none\" aria-hidden=\"true\">"
+     }
+    ]
+   },
+   {
+    "id": "color-contrast",
+    "t": "Background and foreground colors do not have a sufficient contrast ratio.",
+    "s": 0,
+    "itens": [
+     {
+      "u": "<a class=\"text-[#6F675C] underline min-h-[36px] inline-flex items-center mt-1\" href=\"/admin\">"
+     }
+    ]
+   },
+   {
+    "id": "label-content-name-mismatch",
+    "t": "Elements with visible text labels do not have matching accessible names.",
+    "s": 0,
+    "itens": [
+     {
+      "u": "<a aria-label=\"Elegância Modas — página inicial\" class=\"flex items-center justify-center gap-2 min-w-0\" href=\"/\">"
+     }
+    ]
+   },
+   {
+    "id": "uses-long-cache-ttl",
+    "t": "Serve static assets with an efficient cache policy",
+    "v": "1 resource found",
+    "s": 0.5,
+    "itens": [
+     {
+      "u": "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+      "w": 4189.6,
+      "t": 10474
+     }
+    ]
+   },
+   {
+    "id": "render-blocking-resources",
+    "t": "Eliminate render-blocking resources",
+    "v": "Est savings of 160 ms",
+    "s": 0,
+    "itens": [
+     {
+      "u": "https://eleganciamodass.com.br/assets/main-DuFk4J2K.css",
+      "ms": 359,
+      "t": 8048
+     }
+    ]
+   },
+   {
+    "id": "unused-javascript",
+    "t": "Reduce unused JavaScript",
+    "v": "Est savings of 75 KiB",
+    "s": 0,
+    "itens": [
+     {
+      "u": "https://eleganciamodass.com.br/assets/main-cXvnE5Tj.js",
+      "w": 77022,
+      "t": 129589
+     }
+    ]
+   },
+   {
+    "id": "modern-image-formats",
+    "t": "Serve images in next-gen formats",
+    "v": "Est savings of 1,125 KiB",
+    "s": 0,
+    "itens": [
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/vestido-4/1795093926403-04oc7l.jpg",
+      "w": 267451.1,
+      "t": 394933
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/calca-blusa-2/1795093811311-z711br.jpg",
+      "w": 265913.75,
+      "t": 409165
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/vestido-3/1795093459337-jk10od.jpg",
+      "w": 242869.85,
+      "t": 360256
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/calca-blusa/1795093611708-jydoid.jpg",
+      "w": 191744.8,
+      "t": 281733
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/calca-blusa-bolsa/1795093867914-7cb9b4.jpg",
+      "w": 184401.05,
+      "t": 271639
+     }
+    ]
+   },
+   {
+    "id": "uses-optimized-images",
+    "t": "Efficiently encode images",
+    "v": "Est savings of 313 KiB",
+    "s": 0,
+    "itens": [
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/calca-blusa-2/1795093811311-z711br.jpg",
+      "w": 74688,
+      "t": 409165
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/vestido-3/1795093459337-jk10od.jpg",
+      "w": 68161,
+      "t": 360256
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/vestido-4/1795093926403-04oc7l.jpg",
+      "w": 67063,
+      "t": 394933
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/calca-blusa/1795093611708-jydoid.jpg",
+      "w": 56465,
+      "t": 281733
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/calca-blusa-bolsa/1795093867914-7cb9b4.jpg",
+      "w": 54252,
+      "t": 271639
+     }
+    ]
+   },
+   {
+    "id": "uses-responsive-images",
+    "t": "Properly size images",
+    "v": "Est savings of 1,495 KiB",
+    "s": 0,
+    "itens": [
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/calca-blusa-2/1795093811311-z711br.jpg",
+      "w": 379744,
+      "t": 409165
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/vestido-4/1795093926403-04oc7l.jpg",
+      "w": 366535,
+      "t": 394933
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/vestido-3/1795093459337-jk10od.jpg",
+      "w": 334352,
+      "t": 360256
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/calca-blusa-bolsa/1795093867914-7cb9b4.jpg",
+      "w": 252107,
+      "t": 271639
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/calca-blusa/1795093611708-jydoid.jpg",
+      "w": 186384,
+      "t": 281733
+     },
+     {
+      "u": "https://eleganciamodass.com.br/logo.png",
+      "w": 11651,
+      "t": 12840
+     }
+    ]
+   },
+   {
+    "id": "legacy-javascript",
+    "t": "Avoid serving legacy JavaScript to modern browsers",
+    "v": "Est savings of 10 KiB",
+    "s": 0.5,
+    "itens": [
+     {
+      "u": "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+      "w": 10410,
+      "t": 0
+     }
+    ]
+   },
+   {
+    "id": "robots-txt",
+    "t": "robots.txt is not valid",
+    "v": "29 errors found",
+    "s": 0,
+    "itens": [
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {}
+    ]
+   },
+   {
+    "id": "cache-insight",
+    "t": "Use efficient cache lifetimes",
+    "v": "Est savings of 4 KiB",
+    "s": 0.5,
+    "itens": [
+     {
+      "u": "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+      "w": 4189.6,
+      "t": 10474
+     }
+    ]
+   },
+   {
+    "id": "image-delivery-insight",
+    "t": "Improve image delivery",
+    "v": "Est savings of 1,627 KiB",
+    "s": 0,
+    "itens": [
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/calca-blusa-2/1795093811311-z711br.jpg",
+      "w": 401642,
+      "t": 409165
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/vestido-4/1795093926403-04oc7l.jpg",
+      "w": 387410,
+      "t": 394933
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/vestido-3/1795093459337-jk10od.jpg",
+      "w": 352733,
+      "t": 360256
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/calca-blusa-bolsa/1795093867914-7cb9b4.jpg",
+      "w": 265253,
+      "t": 271639
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/calca-blusa/1795093611708-jydoid.jpg",
+      "w": 246331,
+      "t": 281733
+     },
+     {
+      "u": "https://eleganciamodass.com.br/logo.png",
+      "w": 12452,
+      "t": 12840
+     }
+    ]
+   },
+   {
+    "id": "network-dependency-tree-insight",
+    "t": "Network dependency tree",
+    "s": 0,
+    "itens": [
+     {},
+     {},
+     {}
+    ]
+   },
+   {
+    "id": "render-blocking-insight",
+    "t": "Render blocking requests",
+    "s": 0.5,
+    "itens": [
+     {
+      "u": "https://eleganciamodass.com.br/assets/main-DuFk4J2K.css",
+      "ms": 363,
+      "t": 8048
+     }
+    ]
+   }
+  ],
+  "rede": [
+   [
+    "https://eleganciamodass.com.br/produto/calca-blusa",
+    2777,
+    "Document",
+    349
+   ],
+   [
+    "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap",
+    1316,
+    "Stylesheet",
+    23
+   ],
+   [
+    "https://eleganciamodass.com.br/assets/main-cXvnE5Tj.js",
+    130145,
+    "Script",
+    37
+   ],
+   [
+    "https://eleganciamodass.com.br/assets/main-DuFk4J2K.css",
+    8048,
+    "Stylesheet",
+    67
+   ],
+   [
+    "https://eleganciamodass.com.br/midia/produtos/calca-blusa/1795093611708-jydoid.jpg",
+    282239,
+    "Image",
+    59
+   ],
+   [
+    "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+    10474,
+    "Script",
+    38
+   ],
+   [
+    "https://eleganciamodass.com.br/manifest.webmanifest",
+    854,
+    "Manifest",
+    122
+   ],
+   [
+    "https://eleganciamodass.com.br/logo.png",
+    13359,
+    "Image",
+    35
+   ],
+   [
+    "https://fonts.gstatic.com/s/jost/v20/92zatBhPNqw73oTd4jQmfxI.woff2",
+    26617,
+    "Font",
+    12
+   ],
+   [
+    "https://fonts.gstatic.com/s/cormorantgaramond/v21/co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtKky2F7g.woff2",
+    37808,
+    "Font",
+    16
+   ],
+   [
+    "https://eleganciamodass.com.br/cdn-cgi/rum?",
+    462,
+    "XHR",
+    116
+   ],
+   [
+    "https://zedphahdotsknjkmnnos.supabase.co/rest/v1/avisos?select=*&order=ordem.asc&ativo=eq.true",
+    1068,
+    "Fetch",
+    68
+   ],
+   [
+    "https://zedphahdotsknjkmnnos.supabase.co/rest/v1/categorias?select=id%2Cnome%2Cslug%2Cordem&ativo=eq.true&order=ordem.asc",
+    1139,
+    "Fetch",
+    68
+   ],
+   [
+    "https://zedphahdotsknjkmnnos.supabase.co/rest/v1/produtos?select=id%2Cnome%2Cslug%2Cdescricao%2Cpreco%2Cpreco_promocional%2Cpromo_inicio%2Cp",
+    2840,
+    "Fetch",
+    73
+   ],
+   [
+    "https://zedphahdotsknjkmnnos.supabase.co/rest/v1/produtos?select=id%2Cnome%2Cslug%2Cdescricao%2Cpreco%2Cpreco_promocional%2Cpromo_inicio%2Cp",
+    1541,
+    "Fetch",
+    157
+   ],
+   [
+    "https://zedphahdotsknjkmnnos.supabase.co/rest/v1/configuracoes?select=*&id=eq.1",
+    1924,
+    "Fetch",
+    64
+   ],
+   [
+    "https://eleganciamodass.com.br/favicon.png",
+    8567,
+    "Other",
+    61
+   ],
+   [
+    "https://zedphahdotsknjkmnnos.supabase.co/rest/v1/avisos?select=*&order=ordem.asc&ativo=eq.true",
+    0,
+    "Preflight",
+    36
+   ],
+   [
+    "https://zedphahdotsknjkmnnos.supabase.co/rest/v1/categorias?select=id%2Cnome%2Cslug%2Cordem&ativo=eq.true&order=ordem.asc",
+    0,
+    "Preflight",
+    38
+   ],
+   [
+    "https://zedphahdotsknjkmnnos.supabase.co/rest/v1/produtos?select=id%2Cnome%2Cslug%2Cdescricao%2Cpreco%2Cpreco_promocional%2Cpromo_inicio%2Cp",
+    0,
+    "Preflight",
+    37
+   ],
+   [
+    "https://zedphahdotsknjkmnnos.supabase.co/rest/v1/produtos?select=id%2Cnome%2Cslug%2Cdescricao%2Cpreco%2Cpreco_promocional%2Cpromo_inicio%2Cp",
+    0,
+    "Preflight",
+    25
+   ],
+   [
+    "https://zedphahdotsknjkmnnos.supabase.co/rest/v1/configuracoes?select=*&id=eq.1",
+    0,
+    "Preflight",
+    33
+   ],
+   [
+    "https://eleganciamodass.com.br/icon-192.png",
+    31391,
+    "Other",
+    42
+   ],
+   [
+    "https://eleganciamodass.com.br/midia/produtos/vestido-4/1795093926403-04oc7l.jpg",
+    395457,
+    "Image",
+    101
+   ],
+   [
+    "https://eleganciamodass.com.br/midia/produtos/calca-blusa-bolsa/1795093867914-7cb9b4.jpg",
+    272142,
+    "Image",
+    36
+   ],
+   [
+    "https://eleganciamodass.com.br/midia/produtos/calca-blusa-2/1795093811311-z711br.jpg",
+    409684,
+    "Image",
+    43
+   ],
+   [
+    "https://eleganciamodass.com.br/midia/produtos/vestido-3/1795093459337-jk10od.jpg",
+    360771,
+    "Image",
+    20
+   ]
+  ]
+ },
+ "produto-celular-2.json": {
+  "url": "https://eleganciamodass.com.br/produto/calca-blusa",
+  "score": {
+   "performance": 86,
+   "accessibility": 92,
+   "best-practices": 100,
+   "seo": 92
+  },
+  "fcp": "2.3 s",
+  "lcp": "3.8 s",
+  "tbt": "10 ms",
+  "cls": "0",
+  "si": "2.3 s",
+  "ttfb": "Root document took 40 ms",
+  "peso": "Total size was 1,952 KiB",
+  "lcpEl": "<span class=\"font-serif text-[19px] md:text-2xl tracking-[0.14em] whitespace-nowrap\">",
+  "lcpFases": [
+   {
+    "phase": "TTFB",
+    "timing": 483.285,
+    "percent": "13%"
+   },
+   {
+    "phase": "Load Delay",
+    "timing": 0,
+    "percent": "0%"
+   },
+   {
+    "phase": "Load Time",
+    "timing": 0,
+    "percent": "0%"
+   },
+   {
+    "phase": "Render Delay",
+    "timing": 3327.579,
+    "percent": "87%"
+   }
+  ],
+  "problemas": [
+   {
+    "id": "first-contentful-paint",
+    "t": "First Contentful Paint",
+    "v": "2.3 s",
+    "s": 0.73,
+    "itens": []
+   },
+   {
+    "id": "largest-contentful-paint",
+    "t": "Largest Contentful Paint",
+    "v": "3.8 s",
+    "s": 0.55,
+    "itens": []
+   },
+   {
+    "id": "interactive",
+    "t": "Time to Interactive",
+    "v": "5.5 s",
+    "s": 0.7,
+    "itens": []
+   },
+   {
+    "id": "largest-contentful-paint-element",
+    "t": "Largest Contentful Paint element",
+    "v": "3,810 ms",
+    "s": 0,
+    "itens": [
+     {},
+     {}
+    ]
+   },
+   {
+    "id": "aria-hidden-focus",
+    "t": "`[aria-hidden=\"true\"]` elements contain focusable descendents",
+    "s": 0,
+    "itens": [
+     {
+      "u": "<div class=\"fixed inset-0 z-[80] pointer-events-none\" aria-hidden=\"true\">"
+     }
+    ]
+   },
+   {
+    "id": "color-contrast",
+    "t": "Background and foreground colors do not have a sufficient contrast ratio.",
+    "s": 0,
+    "itens": [
+     {
+      "u": "<a class=\"text-[#6F675C] underline min-h-[36px] inline-flex items-center mt-1\" href=\"/admin\">"
+     }
+    ]
+   },
+   {
+    "id": "label-content-name-mismatch",
+    "t": "Elements with visible text labels do not have matching accessible names.",
+    "s": 0,
+    "itens": [
+     {
+      "u": "<a aria-label=\"Elegância Modas — página inicial\" class=\"flex items-center justify-center gap-2 min-w-0\" href=\"/\">"
+     }
+    ]
+   },
+   {
+    "id": "uses-long-cache-ttl",
+    "t": "Serve static assets with an efficient cache policy",
+    "v": "1 resource found",
+    "s": 0.5,
+    "itens": [
+     {
+      "u": "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+      "w": 4189.6,
+      "t": 10474
+     }
+    ]
+   },
+   {
+    "id": "render-blocking-resources",
+    "t": "Eliminate render-blocking resources",
+    "v": "Est savings of 160 ms",
+    "s": 0,
+    "itens": [
+     {
+      "u": "https://eleganciamodass.com.br/assets/main-DuFk4J2K.css",
+      "ms": 361,
+      "t": 8048
+     }
+    ]
+   },
+   {
+    "id": "unused-javascript",
+    "t": "Reduce unused JavaScript",
+    "v": "Est savings of 75 KiB",
+    "s": 0,
+    "itens": [
+     {
+      "u": "https://eleganciamodass.com.br/assets/main-cXvnE5Tj.js",
+      "w": 77027,
+      "t": 129598
+     }
+    ]
+   },
+   {
+    "id": "modern-image-formats",
+    "t": "Serve images in next-gen formats",
+    "v": "Est savings of 1,125 KiB",
+    "s": 0,
+    "itens": [
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/vestido-4/1795093926403-04oc7l.jpg",
+      "w": 267451.1,
+      "t": 394933
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/calca-blusa-2/1795093811311-z711br.jpg",
+      "w": 265913.75,
+      "t": 409165
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/vestido-3/1795093459337-jk10od.jpg",
+      "w": 242869.85,
+      "t": 360256
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/calca-blusa/1795093611708-jydoid.jpg",
+      "w": 191744.8,
+      "t": 281733
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/calca-blusa-bolsa/1795093867914-7cb9b4.jpg",
+      "w": 184401.05,
+      "t": 271639
+     }
+    ]
+   },
+   {
+    "id": "uses-optimized-images",
+    "t": "Efficiently encode images",
+    "v": "Est savings of 313 KiB",
+    "s": 0,
+    "itens": [
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/calca-blusa-2/1795093811311-z711br.jpg",
+      "w": 74688,
+      "t": 409165
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/vestido-3/1795093459337-jk10od.jpg",
+      "w": 68161,
+      "t": 360256
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/vestido-4/1795093926403-04oc7l.jpg",
+      "w": 67063,
+      "t": 394933
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/calca-blusa/1795093611708-jydoid.jpg",
+      "w": 56465,
+      "t": 281733
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/calca-blusa-bolsa/1795093867914-7cb9b4.jpg",
+      "w": 54252,
+      "t": 271639
+     }
+    ]
+   },
+   {
+    "id": "uses-responsive-images",
+    "t": "Properly size images",
+    "v": "Est savings of 1,495 KiB",
+    "s": 0,
+    "itens": [
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/calca-blusa-2/1795093811311-z711br.jpg",
+      "w": 379744,
+      "t": 409165
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/vestido-4/1795093926403-04oc7l.jpg",
+      "w": 366535,
+      "t": 394933
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/vestido-3/1795093459337-jk10od.jpg",
+      "w": 334352,
+      "t": 360256
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/calca-blusa-bolsa/1795093867914-7cb9b4.jpg",
+      "w": 252107,
+      "t": 271639
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/calca-blusa/1795093611708-jydoid.jpg",
+      "w": 186384,
+      "t": 281733
+     },
+     {
+      "u": "https://eleganciamodass.com.br/logo.png",
+      "w": 11651,
+      "t": 12840
+     }
+    ]
+   },
+   {
+    "id": "legacy-javascript",
+    "t": "Avoid serving legacy JavaScript to modern browsers",
+    "v": "Est savings of 10 KiB",
+    "s": 0.5,
+    "itens": [
+     {
+      "u": "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+      "w": 10410,
+      "t": 0
+     }
+    ]
+   },
+   {
+    "id": "robots-txt",
+    "t": "robots.txt is not valid",
+    "v": "29 errors found",
+    "s": 0,
+    "itens": [
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {}
+    ]
+   },
+   {
+    "id": "cache-insight",
+    "t": "Use efficient cache lifetimes",
+    "v": "Est savings of 4 KiB",
+    "s": 0,
+    "itens": [
+     {
+      "u": "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+      "w": 4189.6,
+      "t": 10474
+     }
+    ]
+   },
+   {
+    "id": "image-delivery-insight",
+    "t": "Improve image delivery",
+    "v": "Est savings of 1,627 KiB",
+    "s": 0,
+    "itens": [
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/calca-blusa-2/1795093811311-z711br.jpg",
+      "w": 401642,
+      "t": 409165
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/vestido-4/1795093926403-04oc7l.jpg",
+      "w": 387410,
+      "t": 394933
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/vestido-3/1795093459337-jk10od.jpg",
+      "w": 352733,
+      "t": 360256
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/calca-blusa-bolsa/1795093867914-7cb9b4.jpg",
+      "w": 265253,
+      "t": 271639
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/calca-blusa/1795093611708-jydoid.jpg",
+      "w": 246331,
+      "t": 281733
+     },
+     {
+      "u": "https://eleganciamodass.com.br/logo.png",
+      "w": 12452,
+      "t": 12840
+     }
+    ]
+   },
+   {
+    "id": "network-dependency-tree-insight",
+    "t": "Network dependency tree",
+    "s": 0,
+    "itens": [
+     {},
+     {},
+     {}
+    ]
+   },
+   {
+    "id": "render-blocking-insight",
+    "t": "Render blocking requests",
+    "v": "Est savings of 160 ms",
+    "s": 0,
+    "itens": [
+     {
+      "u": "https://eleganciamodass.com.br/assets/main-DuFk4J2K.css",
+      "ms": 361,
+      "t": 8048
+     }
+    ]
+   }
+  ],
+  "rede": [
+   [
+    "https://eleganciamodass.com.br/produto/calca-blusa",
+    2899,
+    "Document",
+    444
+   ],
+   [
+    "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap",
+    0,
+    "Stylesheet",
+    1
+   ],
+   [
+    "https://eleganciamodass.com.br/assets/main-cXvnE5Tj.js",
+    130154,
+    "Script",
+    56
+   ],
+   [
+    "https://eleganciamodass.com.br/assets/main-DuFk4J2K.css",
+    8048,
+    "Stylesheet",
+    63
+   ],
+   [
+    "https://eleganciamodass.com.br/midia/produtos/calca-blusa/1795093611708-jydoid.jpg",
+    282292,
+    "Image",
+    65
+   ],
+   [
+    "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+    10474,
+    "Script",
+    37
+   ],
+   [
+    "https://eleganciamodass.com.br/manifest.webmanifest",
+    858,
+    "Manifest",
+    116
+   ],
+   [
+    "https://eleganciamodass.com.br/logo.png",
+    13359,
+    "Image",
+    61
+   ],
+   [
+    "https://fonts.gstatic.com/l/font?kit=92z8tBhPNqw79Ij1E865zBUv7mz9JWdNHHnUBkLNPUtG8P1mPRTI&skey=4145fd5d1d5ac665&v=v20",
+    25316,
+    "Font",
+    14
+   ],
+   [
+    "https://fonts.gstatic.com/l/font?kit=co3hmX5slCNuHLi8bLeY9MK7whWMhyjypVO7abI26QOD_v86eHjmeyOkkv20ULzqxhhXP9w&skey=a863d1376a24bd7a&v=v21",
+    38731,
+    "Font",
+    17
+   ],
+   [
+    "https://eleganciamodass.com.br/cdn-cgi/rum?",
+    463,
+    "XHR",
+    80
+   ],
+   [
+    "https://zedphahdotsknjkmnnos.supabase.co/rest/v1/avisos?select=*&order=ordem.asc&ativo=eq.true",
+    0,
+    "Preflight",
+    23
+   ],
+   [
+    "https://zedphahdotsknjkmnnos.supabase.co/rest/v1/categorias?select=id%2Cnome%2Cslug%2Cordem&ativo=eq.true&order=ordem.asc",
+    0,
+    "Preflight",
+    39
+   ],
+   [
+    "https://zedphahdotsknjkmnnos.supabase.co/rest/v1/produtos?select=id%2Cnome%2Cslug%2Cdescricao%2Cpreco%2Cpreco_promocional%2Cpromo_inicio%2Cp",
+    0,
+    "Preflight",
+    22
+   ],
+   [
+    "https://zedphahdotsknjkmnnos.supabase.co/rest/v1/produtos?select=id%2Cnome%2Cslug%2Cdescricao%2Cpreco%2Cpreco_promocional%2Cpromo_inicio%2Cp",
+    0,
+    "Preflight",
+    22
+   ],
+   [
+    "https://zedphahdotsknjkmnnos.supabase.co/rest/v1/avisos?select=*&order=ordem.asc&ativo=eq.true",
+    1066,
+    "Fetch",
+    62
+   ],
+   [
+    "https://zedphahdotsknjkmnnos.supabase.co/rest/v1/categorias?select=id%2Cnome%2Cslug%2Cordem&ativo=eq.true&order=ordem.asc",
+    1137,
+    "Fetch",
+    46
+   ],
+   [
+    "https://zedphahdotsknjkmnnos.supabase.co/rest/v1/produtos?select=id%2Cnome%2Cslug%2Cdescricao%2Cpreco%2Cpreco_promocional%2Cpromo_inicio%2Cp",
+    2841,
+    "Fetch",
+    54
+   ],
+   [
+    "https://zedphahdotsknjkmnnos.supabase.co/rest/v1/produtos?select=id%2Cnome%2Cslug%2Cdescricao%2Cpreco%2Cpreco_promocional%2Cpromo_inicio%2Cp",
+    1541,
+    "Fetch",
+    62
+   ],
+   [
+    "https://zedphahdotsknjkmnnos.supabase.co/rest/v1/configuracoes?select=*&id=eq.1",
+    1921,
+    "Fetch",
+    52
+   ],
+   [
+    "https://eleganciamodass.com.br/favicon.png",
+    8567,
+    "Other",
+    54
+   ],
+   [
+    "https://zedphahdotsknjkmnnos.supabase.co/rest/v1/configuracoes?select=*&id=eq.1",
+    0,
+    "Preflight",
+    21
+   ],
+   [
+    "https://eleganciamodass.com.br/icon-192.png",
+    31391,
+    "Other",
+    43
+   ],
+   [
+    "https://eleganciamodass.com.br/midia/produtos/vestido-4/1795093926403-04oc7l.jpg",
+    395457,
+    "Image",
+    27
+   ],
+   [
+    "https://eleganciamodass.com.br/midia/produtos/calca-blusa-bolsa/1795093867914-7cb9b4.jpg",
+    272142,
+    "Image",
+    30
+   ],
+   [
+    "https://eleganciamodass.com.br/midia/produtos/calca-blusa-2/1795093811311-z711br.jpg",
+    409683,
+    "Image",
+    40
+   ],
+   [
+    "https://eleganciamodass.com.br/midia/produtos/vestido-3/1795093459337-jk10od.jpg",
+    360773,
+    "Image",
+    41
+   ]
+  ]
+ },
+ "produto-pc-1.json": {
+  "url": "https://eleganciamodass.com.br/produto/calca-blusa",
+  "score": {
+   "performance": 98,
+   "accessibility": 92,
+   "best-practices": 100,
+   "seo": 92
+  },
+  "fcp": "0.7 s",
+  "lcp": "1.0 s",
+  "tbt": "0 ms",
+  "cls": "0.044",
+  "si": "0.7 s",
+  "ttfb": "Root document took 30 ms",
+  "peso": "Total size was 1,952 KiB",
+  "lcpEl": "<span class=\"font-serif text-[19px] md:text-2xl tracking-[0.14em] whitespace-nowrap\">",
+  "lcpFases": [
+   {
+    "phase": "TTFB",
+    "timing": 146.66,
+    "percent": "15%"
+   },
+   {
+    "phase": "Load Delay",
+    "timing": 0,
+    "percent": "0%"
+   },
+   {
+    "phase": "Load Time",
+    "timing": 0,
+    "percent": "0%"
+   },
+   {
+    "phase": "Render Delay",
+    "timing": 812.707,
+    "percent": "85%"
+   }
+  ],
+  "problemas": [
+   {
+    "id": "aria-hidden-focus",
+    "t": "`[aria-hidden=\"true\"]` elements contain focusable descendents",
+    "s": 0,
+    "itens": [
+     {
+      "u": "<div class=\"fixed inset-0 z-[80] pointer-events-none\" aria-hidden=\"true\">"
+     }
+    ]
+   },
+   {
+    "id": "color-contrast",
+    "t": "Background and foreground colors do not have a sufficient contrast ratio.",
+    "s": 0,
+    "itens": [
+     {
+      "u": "<a class=\"text-[#6F675C] underline min-h-[36px] inline-flex items-center mt-1\" href=\"/admin\">"
+     }
+    ]
+   },
+   {
+    "id": "label-content-name-mismatch",
+    "t": "Elements with visible text labels do not have matching accessible names.",
+    "s": 0,
+    "itens": [
+     {
+      "u": "<a aria-label=\"Elegância Modas — página inicial\" class=\"flex items-center justify-center gap-2 min-w-0\" href=\"/\">"
+     }
+    ]
+   },
+   {
+    "id": "uses-long-cache-ttl",
+    "t": "Serve static assets with an efficient cache policy",
+    "v": "1 resource found",
+    "s": 0.5,
+    "itens": [
+     {
+      "u": "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+      "w": 4189.6,
+      "t": 10474
+     }
+    ]
+   },
+   {
+    "id": "render-blocking-resources",
+    "t": "Eliminate render-blocking resources",
+    "v": "Est savings of 50 ms",
+    "s": 0,
+    "itens": [
+     {
+      "u": "https://eleganciamodass.com.br/assets/main-DuFk4J2K.css",
+      "ms": 75,
+      "t": 8048
+     }
+    ]
+   },
+   {
+    "id": "unused-javascript",
+    "t": "Reduce unused JavaScript",
+    "v": "Est savings of 75 KiB",
+    "s": 0,
+    "itens": [
+     {
+      "u": "https://eleganciamodass.com.br/assets/main-cXvnE5Tj.js",
+      "w": 76830,
+      "t": 129586
+     }
+    ]
+   },
+   {
+    "id": "modern-image-formats",
+    "t": "Serve images in next-gen formats",
+    "v": "Est savings of 1,125 KiB",
+    "s": 0,
+    "itens": [
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/vestido-4/1795093926403-04oc7l.jpg",
+      "w": 267451.1,
+      "t": 394933
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/calca-blusa-2/1795093811311-z711br.jpg",
+      "w": 265913.75,
+      "t": 409165
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/vestido-3/1795093459337-jk10od.jpg",
+      "w": 242869.85,
+      "t": 360256
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/calca-blusa/1795093611708-jydoid.jpg",
+      "w": 191744.8,
+      "t": 281733
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/calca-blusa-bolsa/1795093867914-7cb9b4.jpg",
+      "w": 184401.05,
+      "t": 271639
+     }
+    ]
+   },
+   {
+    "id": "uses-optimized-images",
+    "t": "Efficiently encode images",
+    "v": "Est savings of 313 KiB",
+    "s": 0,
+    "itens": [
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/calca-blusa-2/1795093811311-z711br.jpg",
+      "w": 74688,
+      "t": 409165
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/vestido-3/1795093459337-jk10od.jpg",
+      "w": 68161,
+      "t": 360256
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/vestido-4/1795093926403-04oc7l.jpg",
+      "w": 67063,
+      "t": 394933
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/calca-blusa/1795093611708-jydoid.jpg",
+      "w": 56465,
+      "t": 281733
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/calca-blusa-bolsa/1795093867914-7cb9b4.jpg",
+      "w": 54252,
+      "t": 271639
+     }
+    ]
+   },
+   {
+    "id": "uses-responsive-images",
+    "t": "Properly size images",
+    "v": "Est savings of 1,570 KiB",
+    "s": 0,
+    "itens": [
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/calca-blusa-2/1795093811311-z711br.jpg",
+      "w": 389230,
+      "t": 409165
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/vestido-4/1795093926403-04oc7l.jpg",
+      "w": 375691,
+      "t": 394933
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/vestido-3/1795093459337-jk10od.jpg",
+      "w": 342704,
+      "t": 360256
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/calca-blusa-bolsa/1795093867914-7cb9b4.jpg",
+      "w": 258404,
+      "t": 271639
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/calca-blusa/1795093611708-jydoid.jpg",
+      "w": 229037,
+      "t": 281733
+     },
+     {
+      "u": "https://eleganciamodass.com.br/logo.png",
+      "w": 12452,
+      "t": 12840
+     }
+    ]
+   },
+   {
+    "id": "legacy-javascript",
+    "t": "Avoid serving legacy JavaScript to modern browsers",
+    "v": "Est savings of 10 KiB",
+    "s": 0.5,
+    "itens": [
+     {
+      "u": "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+      "w": 10410,
+      "t": 0
+     }
+    ]
+   },
+   {
+    "id": "robots-txt",
+    "t": "robots.txt is not valid",
+    "v": "29 errors found",
+    "s": 0,
+    "itens": [
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {}
+    ]
+   },
+   {
+    "id": "cache-insight",
+    "t": "Use efficient cache lifetimes",
+    "v": "Est savings of 4 KiB",
+    "s": 0.5,
+    "itens": [
+     {
+      "u": "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+      "w": 4189.6,
+      "t": 10474
+     }
+    ]
+   },
+   {
+    "id": "image-delivery-insight",
+    "t": "Improve image delivery",
+    "v": "Est savings of 1,356 KiB",
+    "s": 0.5,
+    "itens": [
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/calca-blusa-2/1795093811311-z711br.jpg",
+      "w": 393560,
+      "t": 409165
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/vestido-4/1795093926403-04oc7l.jpg",
+      "w": 379328,
+      "t": 394933
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/vestido-3/1795093459337-jk10od.jpg",
+      "w": 344651,
+      "t": 360256
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/calca-blusa-bolsa/1795093867914-7cb9b4.jpg",
+      "w": 258392,
+      "t": 271639
+     },
+     {
+      "u": "https://eleganciamodass.com.br/logo.png",
+      "w": 12452,
+      "t": 12840
+     }
+    ]
+   },
+   {
+    "id": "network-dependency-tree-insight",
+    "t": "Network dependency tree",
+    "s": 0,
+    "itens": [
+     {},
+     {},
+     {}
+    ]
+   },
+   {
+    "id": "render-blocking-insight",
+    "t": "Render blocking requests",
+    "v": "Est savings of 50 ms",
+    "s": 0,
+    "itens": [
+     {
+      "u": "https://eleganciamodass.com.br/assets/main-DuFk4J2K.css",
+      "ms": 75,
+      "t": 8048
+     }
+    ]
+   }
+  ],
+  "rede": [
+   [
+    "https://eleganciamodass.com.br/produto/calca-blusa",
+    2904,
+    "Document",
+    145
+   ],
+   [
+    "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap",
+    0,
+    "Stylesheet",
+    13
+   ],
+   [
+    "https://eleganciamodass.com.br/assets/main-cXvnE5Tj.js",
+    130142,
+    "Script",
+    71
+   ],
+   [
+    "https://eleganciamodass.com.br/assets/main-DuFk4J2K.css",
+    8048,
+    "Stylesheet",
+    66
+   ],
+   [
+    "https://eleganciamodass.com.br/midia/produtos/calca-blusa/1795093611708-jydoid.jpg",
+    282245,
+    "Image",
+    46
+   ],
+   [
+    "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+    10474,
+    "Script",
+    35
+   ],
+   [
+    "https://eleganciamodass.com.br/manifest.webmanifest",
+    854,
+    "Manifest",
+    92
+   ],
+   [
+    "https://eleganciamodass.com.br/logo.png",
+    13359,
+    "Image",
+    68
+   ],
+   [
+    "https://eleganciamodass.com.br/cdn-cgi/rum?",
+    463,
+    "XHR",
+    11
+   ],
+   [
+    "https://fonts.gstatic.com/l/font?kit=co3hmX5slCNuHLi8bLeY9MK7whWMhyjypVO7abI26QOD_v86eHjmeyOkkv20ULzqxhhXP9w&skey=a863d1376a24bd7a&v=v21",
+    38731,
+    "Font",
+    17
+   ],
+   [
+    "https://fonts.gstatic.com/l/font?kit=92z8tBhPNqw79Ij1E865zBUv7mz9JWdNHHnUBkLNPUtG8P1mPRTI&skey=4145fd5d1d5ac665&v=v20",
+    25316,
+    "Font",
+    18
+   ],
+   [
+    "https://zedphahdotsknjkmnnos.supabase.co/rest/v1/avisos?select=*&order=ordem.asc&ativo=eq.true",
+    0,
+    "Preflight",
+    24
+   ],
+   [
+    "https://zedphahdotsknjkmnnos.supabase.co/rest/v1/categorias?select=id%2Cnome%2Cslug%2Cordem&ativo=eq.true&order=ordem.asc",
+    0,
+    "Preflight",
+    40
+   ],
+   [
+    "https://zedphahdotsknjkmnnos.supabase.co/rest/v1/produtos?select=id%2Cnome%2Cslug%2Cdescricao%2Cpreco%2Cpreco_promocional%2Cpromo_inicio%2Cp",
+    0,
+    "Preflight",
+    26
+   ],
+   [
+    "https://zedphahdotsknjkmnnos.supabase.co/rest/v1/produtos?select=id%2Cnome%2Cslug%2Cdescricao%2Cpreco%2Cpreco_promocional%2Cpromo_inicio%2Cp",
+    0,
+    "Preflight",
+    27
+   ],
+   [
+    "https://zedphahdotsknjkmnnos.supabase.co/rest/v1/avisos?select=*&order=ordem.asc&ativo=eq.true",
+    1068,
+    "Fetch",
+    55
+   ],
+   [
+    "https://zedphahdotsknjkmnnos.supabase.co/rest/v1/categorias?select=id%2Cnome%2Cslug%2Cordem&ativo=eq.true&order=ordem.asc",
+    1139,
+    "Fetch",
+    35
+   ],
+   [
+    "https://zedphahdotsknjkmnnos.supabase.co/rest/v1/produtos?select=id%2Cnome%2Cslug%2Cdescricao%2Cpreco%2Cpreco_promocional%2Cpromo_inicio%2Cp",
+    2835,
+    "Fetch",
+    69
+   ],
+   [
+    "https://zedphahdotsknjkmnnos.supabase.co/rest/v1/produtos?select=id%2Cnome%2Cslug%2Cdescricao%2Cpreco%2Cpreco_promocional%2Cpromo_inicio%2Cp",
+    1540,
+    "Fetch",
+    48
+   ],
+   [
+    "https://zedphahdotsknjkmnnos.supabase.co/rest/v1/configuracoes?select=*&id=eq.1",
+    1923,
+    "Fetch",
+    48
+   ],
+   [
+    "https://eleganciamodass.com.br/favicon.png",
+    8564,
+    "Other",
+    36
+   ],
+   [
+    "https://zedphahdotsknjkmnnos.supabase.co/rest/v1/configuracoes?select=*&id=eq.1",
+    0,
+    "Preflight",
+    25
+   ],
+   [
+    "https://eleganciamodass.com.br/icon-192.png",
+    31389,
+    "Other",
+    38
+   ],
+   [
+    "https://eleganciamodass.com.br/midia/produtos/vestido-4/1795093926403-04oc7l.jpg",
+    395457,
+    "Image",
+    30
+   ],
+   [
+    "https://eleganciamodass.com.br/midia/produtos/calca-blusa-bolsa/1795093867914-7cb9b4.jpg",
+    272147,
+    "Image",
+    29
+   ],
+   [
+    "https://eleganciamodass.com.br/midia/produtos/calca-blusa-2/1795093811311-z711br.jpg",
+    409685,
+    "Image",
+    40
+   ],
+   [
+    "https://eleganciamodass.com.br/midia/produtos/vestido-3/1795093459337-jk10od.jpg",
+    360795,
+    "Image",
+    31
+   ]
+  ]
+ },
+ "produto-pc-2.json": {
+  "url": "https://eleganciamodass.com.br/produto/calca-blusa",
+  "score": {
+   "performance": 98,
+   "accessibility": 92,
+   "best-practices": 100,
+   "seo": 92
+  },
+  "fcp": "0.7 s",
+  "lcp": "0.9 s",
+  "tbt": "0 ms",
+  "cls": "0.039",
+  "si": "1.1 s",
+  "ttfb": "Root document took 30 ms",
+  "peso": "Total size was 1,952 KiB",
+  "lcpEl": "<span class=\"font-serif text-[19px] md:text-2xl tracking-[0.14em] whitespace-nowrap\">",
+  "lcpFases": [
+   {
+    "phase": "TTFB",
+    "timing": 148.572,
+    "percent": "16%"
+   },
+   {
+    "phase": "Load Delay",
+    "timing": 0,
+    "percent": "0%"
+   },
+   {
+    "phase": "Load Time",
+    "timing": 0,
+    "percent": "0%"
+   },
+   {
+    "phase": "Render Delay",
+    "timing": 760.6360000000001,
+    "percent": "84%"
+   }
+  ],
+  "problemas": [
+   {
+    "id": "aria-hidden-focus",
+    "t": "`[aria-hidden=\"true\"]` elements contain focusable descendents",
+    "s": 0,
+    "itens": [
+     {
+      "u": "<div class=\"fixed inset-0 z-[80] pointer-events-none\" aria-hidden=\"true\">"
+     }
+    ]
+   },
+   {
+    "id": "color-contrast",
+    "t": "Background and foreground colors do not have a sufficient contrast ratio.",
+    "s": 0,
+    "itens": [
+     {
+      "u": "<a class=\"text-[#6F675C] underline min-h-[36px] inline-flex items-center mt-1\" href=\"/admin\">"
+     }
+    ]
+   },
+   {
+    "id": "label-content-name-mismatch",
+    "t": "Elements with visible text labels do not have matching accessible names.",
+    "s": 0,
+    "itens": [
+     {
+      "u": "<a aria-label=\"Elegância Modas — página inicial\" class=\"flex items-center justify-center gap-2 min-w-0\" href=\"/\">"
+     }
+    ]
+   },
+   {
+    "id": "uses-long-cache-ttl",
+    "t": "Serve static assets with an efficient cache policy",
+    "v": "1 resource found",
+    "s": 0.5,
+    "itens": [
+     {
+      "u": "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+      "w": 4189.6,
+      "t": 10474
+     }
+    ]
+   },
+   {
+    "id": "render-blocking-resources",
+    "t": "Eliminate render-blocking resources",
+    "v": "Est savings of 50 ms",
+    "s": 0,
+    "itens": [
+     {
+      "u": "https://eleganciamodass.com.br/assets/main-DuFk4J2K.css",
+      "ms": 77,
+      "t": 8051
+     }
+    ]
+   },
+   {
+    "id": "unused-javascript",
+    "t": "Reduce unused JavaScript",
+    "v": "Est savings of 75 KiB",
+    "s": 0,
+    "itens": [
+     {
+      "u": "https://eleganciamodass.com.br/assets/main-cXvnE5Tj.js",
+      "w": 77038,
+      "t": 129615
+     }
+    ]
+   },
+   {
+    "id": "modern-image-formats",
+    "t": "Serve images in next-gen formats",
+    "v": "Est savings of 1,125 KiB",
+    "s": 0,
+    "itens": [
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/vestido-4/1795093926403-04oc7l.jpg",
+      "w": 267451.1,
+      "t": 394933
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/calca-blusa-2/1795093811311-z711br.jpg",
+      "w": 265913.75,
+      "t": 409165
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/vestido-3/1795093459337-jk10od.jpg",
+      "w": 242869.85,
+      "t": 360256
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/calca-blusa/1795093611708-jydoid.jpg",
+      "w": 191744.8,
+      "t": 281733
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/calca-blusa-bolsa/1795093867914-7cb9b4.jpg",
+      "w": 184401.05,
+      "t": 271639
+     }
+    ]
+   },
+   {
+    "id": "uses-optimized-images",
+    "t": "Efficiently encode images",
+    "v": "Est savings of 313 KiB",
+    "s": 0.5,
+    "itens": [
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/calca-blusa-2/1795093811311-z711br.jpg",
+      "w": 74688,
+      "t": 409165
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/vestido-3/1795093459337-jk10od.jpg",
+      "w": 68161,
+      "t": 360256
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/vestido-4/1795093926403-04oc7l.jpg",
+      "w": 67063,
+      "t": 394933
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/calca-blusa/1795093611708-jydoid.jpg",
+      "w": 56465,
+      "t": 281733
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/calca-blusa-bolsa/1795093867914-7cb9b4.jpg",
+      "w": 54252,
+      "t": 271639
+     }
+    ]
+   },
+   {
+    "id": "uses-responsive-images",
+    "t": "Properly size images",
+    "v": "Est savings of 1,570 KiB",
+    "s": 0,
+    "itens": [
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/calca-blusa-2/1795093811311-z711br.jpg",
+      "w": 389230,
+      "t": 409165
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/vestido-4/1795093926403-04oc7l.jpg",
+      "w": 375691,
+      "t": 394933
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/vestido-3/1795093459337-jk10od.jpg",
+      "w": 342704,
+      "t": 360256
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/calca-blusa-bolsa/1795093867914-7cb9b4.jpg",
+      "w": 258404,
+      "t": 271639
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/calca-blusa/1795093611708-jydoid.jpg",
+      "w": 229037,
+      "t": 281733
+     },
+     {
+      "u": "https://eleganciamodass.com.br/logo.png",
+      "w": 12452,
+      "t": 12840
+     }
+    ]
+   },
+   {
+    "id": "legacy-javascript",
+    "t": "Avoid serving legacy JavaScript to modern browsers",
+    "v": "Est savings of 10 KiB",
+    "s": 0.5,
+    "itens": [
+     {
+      "u": "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+      "w": 10410,
+      "t": 0
+     }
+    ]
+   },
+   {
+    "id": "robots-txt",
+    "t": "robots.txt is not valid",
+    "v": "29 errors found",
+    "s": 0,
+    "itens": [
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {},
+     {}
+    ]
+   },
+   {
+    "id": "cache-insight",
+    "t": "Use efficient cache lifetimes",
+    "v": "Est savings of 4 KiB",
+    "s": 0.5,
+    "itens": [
+     {
+      "u": "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+      "w": 4189.6,
+      "t": 10474
+     }
+    ]
+   },
+   {
+    "id": "image-delivery-insight",
+    "t": "Improve image delivery",
+    "v": "Est savings of 1,572 KiB",
+    "s": 0,
+    "itens": [
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/calca-blusa-2/1795093811311-z711br.jpg",
+      "w": 393560,
+      "t": 409165
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/vestido-4/1795093926403-04oc7l.jpg",
+      "w": 379328,
+      "t": 394933
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/vestido-3/1795093459337-jk10od.jpg",
+      "w": 344651,
+      "t": 360256
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/calca-blusa-bolsa/1795093867914-7cb9b4.jpg",
+      "w": 258392,
+      "t": 271639
+     },
+     {
+      "u": "https://eleganciamodass.com.br/midia/produtos/calca-blusa/1795093611708-jydoid.jpg",
+      "w": 221834,
+      "t": 281733
+     },
+     {
+      "u": "https://eleganciamodass.com.br/logo.png",
+      "w": 12452,
+      "t": 12840
+     }
+    ]
+   },
+   {
+    "id": "network-dependency-tree-insight",
+    "t": "Network dependency tree",
+    "s": 0,
+    "itens": [
+     {},
+     {},
+     {}
+    ]
+   },
+   {
+    "id": "render-blocking-insight",
+    "t": "Render blocking requests",
+    "v": "Est savings of 50 ms",
+    "s": 0,
+    "itens": [
+     {
+      "u": "https://eleganciamodass.com.br/assets/main-DuFk4J2K.css",
+      "ms": 77,
+      "t": 8051
+     }
+    ]
+   }
+  ],
+  "rede": [
+   [
+    "https://eleganciamodass.com.br/produto/calca-blusa",
+    2907,
+    "Document",
+    440
+   ],
+   [
+    "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap",
+    0,
+    "Stylesheet",
+    11
+   ],
+   [
+    "https://eleganciamodass.com.br/assets/main-cXvnE5Tj.js",
+    130171,
+    "Script",
+    54
+   ],
+   [
+    "https://eleganciamodass.com.br/assets/main-DuFk4J2K.css",
+    8051,
+    "Stylesheet",
+    48
+   ],
+   [
+    "https://eleganciamodass.com.br/midia/produtos/calca-blusa/1795093611708-jydoid.jpg",
+    282269,
+    "Image",
+    56
+   ],
+   [
+    "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+    10474,
+    "Script",
+    33
+   ],
+   [
+    "https://eleganciamodass.com.br/manifest.webmanifest",
+    855,
+    "Manifest",
+    106
+   ],
+   [
+    "https://eleganciamodass.com.br/logo.png",
+    13359,
+    "Image",
+    36
+   ],
+   [
+    "https://eleganciamodass.com.br/cdn-cgi/rum?",
+    463,
+    "XHR",
+    79
+   ],
+   [
+    "https://fonts.gstatic.com/s/cormorantgaramond/v21/co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtK.woff2",
+    37672,
+    "Font",
+    16
+   ],
+   [
+    "https://fonts.gstatic.com/s/jost/v20/92zatBhPNqw73oTd4g.woff2",
+    26605,
+    "Font",
+    21
+   ],
+   [
+    "https://zedphahdotsknjkmnnos.supabase.co/rest/v1/avisos?select=*&order=ordem.asc&ativo=eq.true",
+    1071,
+    "Fetch",
+    108
+   ],
+   [
+    "https://zedphahdotsknjkmnnos.supabase.co/rest/v1/categorias?select=id%2Cnome%2Cslug%2Cordem&ativo=eq.true&order=ordem.asc",
+    1142,
+    "Fetch",
+    91
+   ],
+   [
+    "https://zedphahdotsknjkmnnos.supabase.co/rest/v1/produtos?select=id%2Cnome%2Cslug%2Cdescricao%2Cpreco%2Cpreco_promocional%2Cpromo_inicio%2Cp",
+    2838,
+    "Fetch",
+    117
+   ],
+   [
+    "https://zedphahdotsknjkmnnos.supabase.co/rest/v1/produtos?select=id%2Cnome%2Cslug%2Cdescricao%2Cpreco%2Cpreco_promocional%2Cpromo_inicio%2Cp",
+    1540,
+    "Fetch",
+    127
+   ],
+   [
+    "https://zedphahdotsknjkmnnos.supabase.co/rest/v1/configuracoes?select=*&id=eq.1",
+    1923,
+    "Fetch",
+    95
+   ],
+   [
+    "https://eleganciamodass.com.br/favicon.png",
+    8567,
+    "Other",
+    39
+   ],
+   [
+    "https://zedphahdotsknjkmnnos.supabase.co/rest/v1/avisos?select=*&order=ordem.asc&ativo=eq.true",
+    0,
+    "Preflight",
+    52
+   ],
+   [
+    "https://zedphahdotsknjkmnnos.supabase.co/rest/v1/categorias?select=id%2Cnome%2Cslug%2Cordem&ativo=eq.true&order=ordem.asc",
+    0,
+    "Preflight",
+    52
+   ],
+   [
+    "https://zedphahdotsknjkmnnos.supabase.co/rest/v1/produtos?select=id%2Cnome%2Cslug%2Cdescricao%2Cpreco%2Cpreco_promocional%2Cpromo_inicio%2Cp",
+    0,
+    "Preflight",
+    44
+   ],
+   [
+    "https://zedphahdotsknjkmnnos.supabase.co/rest/v1/produtos?select=id%2Cnome%2Cslug%2Cdescricao%2Cpreco%2Cpreco_promocional%2Cpromo_inicio%2Cp",
+    0,
+    "Preflight",
+    47
+   ],
+   [
+    "https://zedphahdotsknjkmnnos.supabase.co/rest/v1/configuracoes?select=*&id=eq.1",
+    0,
+    "Preflight",
+    47
+   ],
+   [
+    "https://eleganciamodass.com.br/icon-192.png",
+    31389,
+    "Other",
+    20
+   ],
+   [
+    "https://eleganciamodass.com.br/midia/produtos/vestido-4/1795093926403-04oc7l.jpg",
+    395455,
+    "Image",
+    23
+   ],
+   [
+    "https://eleganciamodass.com.br/midia/produtos/calca-blusa-bolsa/1795093867914-7cb9b4.jpg",
+    272142,
+    "Image",
+    47
+   ],
+   [
+    "https://eleganciamodass.com.br/midia/produtos/calca-blusa-2/1795093811311-z711br.jpg",
+    409684,
+    "Image",
+    32
+   ],
+   [
+    "https://eleganciamodass.com.br/midia/produtos/vestido-3/1795093459337-jk10od.jpg",
+    360771,
+    "Image",
+    37
+   ]
+  ]
+ }
+}
