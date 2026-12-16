@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#000000" />
+    <title>Elegância Modas · Atendimento</title>
+    <meta name="description" content="Loja online e atendimento pelo WhatsApp da Elegância Modas, Pontalina-GO." />
+    <meta property="og:title" content="Elegância Modas" />
+    <meta property="og:description" content="Compre pelo site ou fale com a gente no WhatsApp." />
+    <meta property="og:image" content="/logo.png" />
+    <link rel="icon" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Jost:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --ouro: #c9a961;
+        --ouro-claro: #e6cf9a;
+        --tinta: #0d0c0b;
+      }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body { min-height: 100%; }
+      body {
+        font-family: 'Jost', system-ui, sans-serif;
+        color: #f4efe6;
+        background:
+          radial-gradient(120% 70% at 50% -10%, rgba(201, 169, 97, 0.22), transparent 60%),
+          radial-gradient(80% 50% at 50% 110%, rgba(201, 169, 97, 0.12), transparent 70%),
+          var(--tinta);
+        display: flex;
+        justify-content: center;
+        padding: max(40px, env(safe-area-inset-top)) 20px max(32px, env(safe-area-inset-bottom));
+        -webkit-font-smoothing: antialiased;
+      }
+      main { width: 100%; max-width: 440px; display: flex; flex-direction: column; align-items: center; }
+
+      .logo {
+        width: 104px; height: 104px; border-radius: 50%;
+        box-shadow: 0 0 0 1px rgba(201, 169, 97, 0.5), 0 18px 50px rgba(0, 0, 0, 0.6), 0 0 60px rgba(201, 169, 97, 0.18);
+        animation: surge 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+      }
+      h1 {
+        font-family: 'Cormorant Garamond', serif; font-weight: 500;
+        font-size: 38px; letter-spacing: 0.22em; margin: 22px 0 0 0.22em;
+        animation: surge 0.9s 0.1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+      }
+      .sub {
+        font-size: 11px; letter-spacing: 0.42em; text-transform: uppercase; color: var(--ouro);
+        margin: 6px 0 0 0.42em;
+        animation: surge 0.9s 0.18s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+      }
+      .frase { margin-top: 16px; font-size: 14px; color: rgba(244, 239, 230, 0.75); text-align: center; letter-spacing: 0.02em; animation: surge 0.9s 0.22s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+      .extras { width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 18px; animation: surge 0.8s 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+      .extra {
+        display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 12px 4px;
+        border: 1px solid rgba(201, 169, 97, 0.22); border-radius: 12px; background: rgba(255, 255, 255, 0.025);
+        color: rgba(244, 239, 230, 0.85); text-decoration: none; font: inherit; font-size: 12px; cursor: pointer;
+      }
+      .extra svg { color: var(--ouro); }
+      .extra:hover { border-color: var(--ouro); }
+      .traco { width: 44px; height: 1px; background: var(--ouro); opacity: 0.7; margin: 22px 0 26px; }
+
+      nav { width: 100%; display: flex; flex-direction: column; gap: 12px; }
+      .botao {
+        position: relative; display: flex; align-items: center; gap: 14px;
+        min-height: 70px; padding: 12px 62px;
+        border: 1px solid rgba(201, 169, 97, 0.35); border-radius: 14px;
+        background: rgba(255, 255, 255, 0.035);
+        color: inherit; text-decoration: none; overflow: hidden;
+        transition: transform 0.2s, border-color 0.2s, background 0.2s;
+        animation: surge 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+      }
+      .botao:nth-child(1) { animation-delay: 0.25s; }
+      .botao:nth-child(2) { animation-delay: 0.32s; }
+      .botao:nth-child(3) { animation-delay: 0.39s; }
+      .botao:nth-child(4) { animation-delay: 0.46s; }
+      .botao:hover { border-color: var(--ouro); background: rgba(201, 169, 97, 0.08); }
+      .botao:active { transform: scale(0.98); }
+      .botao::after {
+        content: ''; position: absolute; inset: 0;
+        background: linear-gradient(105deg, transparent 35%, rgba(230, 207, 154, 0.12) 50%, transparent 65%);
+        transform: translateX(-100%); animation: brilho 5s 1.5s infinite;
+      }
+      .botao.principal {
+        background: linear-gradient(135deg, #d8bc7a, var(--ouro) 55%, #a88a46);
+        border-color: transparent; color: var(--tinta);
+      }
+      .botao.principal .icone { background: rgba(13, 12, 11, 0.12); color: var(--tinta); }
+      .botao.principal small { color: rgba(13, 12, 11, 0.7); }
+      .icone {
+        width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0; position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+        display: grid; place-items: center;
+        background: rgba(201, 169, 97, 0.12); color: var(--ouro-claro);
+      }
+      .botao { justify-content: center; text-align: center; }
+      .texto { display: flex; flex-direction: column; align-items: center; min-width: 0; }
+      .texto strong { font-weight: 500; font-size: 16px; letter-spacing: 0.02em; }
+      .texto small { font-size: 12.5px; color: rgba(244, 239, 230, 0.62); margin-top: 2px; }
+
+      footer { margin-top: 34px; text-align: center; font-size: 11.5px; line-height: 1.7; color: rgba(244, 239, 230, 0.45); letter-spacing: 0.04em; }
+
+      @keyframes surge { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+      @keyframes brilho { 0% { transform: translateX(-100%); } 22%, 100% { transform: translateX(100%); } }
+      @media (prefers-reduced-motion: reduce) { *, *::after { animation: none !important; } }
+    </style>
+  </head>
+  <body>
+    <main>
+      <img class="logo" src="/logo.png" alt="Elegância Modas" width="104" height="104" />
+      <h1>ELEGÂNCIA</h1>
+      <p class="sub">Modas</p>
+      <p class="frase">Você sempre ELEGANTE ✨ 14 anos de história</p>
+      <span class="traco" aria-hidden="true"></span>
+
+      <nav>
+        <a class="botao principal" href="/">
+          <span class="icone" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7L6 7z" /><path d="M9 7a3 3 0 0 1 6 0" /></svg>
+          </span>
+          <span class="texto"><strong>Comprar no site</strong><small>Veja todas as peças e compre online</small></span>
+        </a>
+
+        <a class="botao" href="https://wa.me/5564992450160?text=Ol%C3%A1%20Nilva!%20Vim%20pelo%20Instagram%20da%20Eleg%C3%A2ncia." target="_blank" rel="noopener">
+          <span class="icone" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s1 2.6 1.1 2.8c.1.2 1.9 2.9 4.6 4 1.7.7 2.4.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.2z" /></svg>
+          </span>
+          <span class="texto"><strong>Nilva</strong><small>Vendedora · WhatsApp</small></span>
+        </a>
+
+        <a class="botao" href="https://wa.me/5564992771447?text=Ol%C3%A1%20Analice!%20Vim%20pelo%20Instagram%20da%20Eleg%C3%A2ncia." target="_blank" rel="noopener">
+          <span class="icone" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s1 2.6 1.1 2.8c.1.2 1.9 2.9 4.6 4 1.7.7 2.4.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.2z" /></svg>
+          </span>
+          <span class="texto"><strong>Analice</strong><small>Vendedora · WhatsApp</small></span>
+        </a>
+
+        <a class="botao" href="https://wa.me/5564993433744?text=Ol%C3%A1!%20Gostaria%20de%20falar%20com%20o%20financeiro%20da%20Eleg%C3%A2ncia." target="_blank" rel="noopener">
+          <span class="icone" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2" /><path d="M3 10h18M7 14h3" /></svg>
+          </span>
+          <span class="texto"><strong>Financeiro</strong><small>Pagamentos · WhatsApp</small></span>
+        </a>
+      </nav>
+
+      <div class="extras">
+        <a class="extra" href="https://www.google.com/maps/search/?api=1&query=Avenida+Comercial+1465+Pontalina+GO" target="_blank" rel="noopener">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z" /><circle cx="12" cy="9.5" r="2.5" /></svg>
+          Ir até a loja
+        </a>
+        <a class="extra" href="https://instagram.com/eleganciaa_modass" target="_blank" rel="noopener">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" fill="currentColor" /></svg>
+          Instagram
+        </a>
+        <button class="extra" type="button" id="compartilhar">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.5" /><circle cx="6" cy="12" r="2.5" /><circle cx="18" cy="19" r="2.5" /><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4" /></svg>
+          <span>Compartilhar</span>
+        </button>
+      </div>
+
+      <footer>
+        Elegância Confecções · Pontalina-GO<br />
+        Avenida Comercial, 1465
+      </footer>
+    </main>
+    <script>
+      document.getElementById('compartilhar').addEventListener('click', async function () {
+        var dados = { title: 'Elegância Modas', text: 'Você sempre ELEGANTE ✨', url: location.href }
+        try {
+          if (navigator.share) return await navigator.share(dados)
+          await navigator.clipboard.writeText(location.href)
+          this.querySelector('span').textContent = 'Link copiado!'
+        } catch (e) {}
+      })
+    </script>
+  </body>
+</html>
