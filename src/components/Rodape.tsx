@@ -1,4 +1,3 @@
-import { Link } from 'react-router-dom'
 import { useConfig } from '../context/ConfigContext'
 import { linkWhats } from '../lib/whatsapp'
 
@@ -71,9 +70,14 @@ export default function Rodape() {
             © {new Date().getFullYear()} {config.nome_loja || 'Elegância Confecções'} · Pontalina-GO
           </span>
           {config.cnpj && <span>CNPJ {config.cnpj}</span>}
-          <Link to="/admin" className="text-[#6F675C] underline min-h-[36px] inline-flex items-center mt-1">
-            Área da loja
-          </Link>
+          <a
+            href="https://zyoncodee.com.br"
+            target="_blank"
+            rel="noopener"
+            className="text-[9px] tracking-[0.14em] text-[#6F675C] min-h-[32px] inline-flex items-center mt-1 hover:text-[#A79E90]"
+          >
+            feito por zyoncodee
+          </a>
         </div>
       </div>
     </footer>
